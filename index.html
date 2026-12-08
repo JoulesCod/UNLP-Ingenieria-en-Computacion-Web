@@ -693,7 +693,6 @@
 
 
         // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
-
         const yearStyles = {
             0: { card: 'approved-y0', text: 'text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
             1: { card: 'approved-y1', text: 'text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
@@ -703,7 +702,6 @@
             5: { card: 'approved-y5', text: 'text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
         };
         
-        // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
         const curriculumData = [
             {
                 period: "CURSO INTRODUCTORIO",
@@ -779,7 +777,8 @@
                     { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] },
                     { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
                     { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
-                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] }
+                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] },
+                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true }
                 ]
             },
             {
@@ -789,7 +788,8 @@
                     { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] },
                     { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] },
                     { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] },
-                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] }
+                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] },
+                    { id: "afc2", code: "AFC 2", name: "Actividades de Formación Complementaria 2", prereqs: [], isPassFail: true }
                 ]
             },
             {
@@ -799,15 +799,18 @@
                     { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
                     { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
                     { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] },
+                    { id: "optativa1", code: "Optativa / Hum.", name: "Optativa / Electiva Humanística 1", prereqs: [] },
+                    { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true }
                 ]
-            }
+            },
             {
                 period: "5º AÑO — 2º SEMESTRE",
                 year: 5,
                 subjects: [
                     { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] },
                     { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
-                    { id: "electiva", code: "Electiva", name: "Electiva Humanística (Metodología / Redacción)", prereqs: [] }
+                    { id: "electiva2", code: "Optativa / Hum.", name: "Optativa / Electiva Humanística 2", prereqs: [] },
+                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }
                 ]
             }
         ];
@@ -858,13 +861,18 @@
         });
 
         function isSubjectPassed(id) {
-            const num = parseFloat(savedGrades[id]);
+            const val = savedGrades[id];
+            if (val === true) return true;
+            const num = parseFloat(val);
             return !isNaN(num) && num >= 4;
         }
 
         function updateGrade(id, value) {
             if (value === '' || value === null) {
                 delete savedGrades[id];
+            } else if (typeof value === 'boolean') {
+                if (value) savedGrades[id] = true;
+                else delete savedGrades[id];
             } else {
                 let num = parseFloat(value);
                 if (isNaN(num)) {
@@ -903,8 +911,10 @@
 
                     if (passed) {
                         totalPassedCount++;
-                        sumNumericGrades += parseFloat(savedGrades[sub.id]);
-                        totalNumericGrades++;
+                        if (!sub.isPassFail && typeof savedGrades[sub.id] === 'number') {
+                            sumNumericGrades += parseFloat(savedGrades[sub.id]);
+                            totalNumericGrades++;
+                        }
                     }
 
                     // Determinar clase visual según estado
@@ -917,7 +927,7 @@
                         cardClass = yStyle.card;
                         inputBorderClass = yStyle.inputBorder;
                         noteTextClass = yStyle.text;
-                        statusBadge = `<span class="text-[10px] font-mono border px-1.5 py-0.5 ${yStyle.badge}">APROBADA</span>`;
+                        statusBadge = `<span class="text-[10px] font-mono border px-1.5 py-0.5 ${yStyle.badge}">${sub.isPassFail ? 'ACREDITADA' : 'APROBADA'}</span>`;
                     } else if (unlocked) {
                         cardClass = 'subject-unlocked';
                         inputBorderClass = 'border-neonCyan/40';
@@ -930,15 +940,25 @@
                         statusBadge = `<span class="text-[10px] font-mono text-gray-500 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Req: ${missing}</span>`;
                     }
 
-                    const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
-                    const inputHtml = `
-                        <div class="flex items-center bg-black/90 border ${inputBorderClass} px-2 py-1">
-                            <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
-                            <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
-                                   onchange="updateGrade('${sub.id}', this.value)"
-                                   class="w-9 bg-transparent text-right font-mono text-xs font-bold ${noteTextClass} focus:outline-none">
-                        </div>
-                    `;
+                    let inputHtml = '';
+                    if (sub.isPassFail) {
+                        inputHtml = `
+                            <label class="flex items-center gap-1.5 cursor-pointer select-none font-mono text-xs bg-black/90 border ${inputBorderClass} px-2.5 py-1 hover:border-neonCyan transition-colors">
+                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" class="accent-[#fb923c] w-3.5 h-3.5 cursor-pointer">
+                                <span class="${passed ? noteTextClass + ' font-bold' : 'text-gray-400'}">${passed ? 'HECHA' : 'MARCAR'}</span>
+                            </label>
+                        `;
+                    } else {
+                        const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
+                        inputHtml = `
+                            <div class="flex items-center bg-black/90 border ${inputBorderClass} px-2 py-1">
+                                <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
+                                <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
+                                       onchange="updateGrade('${sub.id}', this.value)"
+                                       class="w-9 bg-transparent text-right font-mono text-xs font-bold ${noteTextClass} focus:outline-none">
+                            </div>
+                        `;
+                    }
 
                     return `
                         <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
@@ -970,7 +990,7 @@
                 `;
             }).join('');
 
-            // Actualizar contadores superiores
+            // Actualizar contadores superiores (ahora son 41 instancias en total: 37 con nota + 4 AFC)
             const gpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades).toFixed(2) : '0.00';
             document.getElementById('stat-gpa').textContent = gpa;
             document.getElementById('stat-passed').textContent = `${totalPassedCount} / ${totalSubjectsCount}`;
@@ -979,7 +999,6 @@
         }
 
 
-        
 
         function renderResources() {
             const listContainer = document.getElementById('resources-list');
