@@ -152,10 +152,36 @@
 
         
         /* Estilos para el Plan de Estudios Interactivo */
-        .subject-unlocked {
-            border-color: rgba(5, 217, 232, 0.65);
-            background: linear-gradient(135deg, rgba(5, 217, 232, 0.08) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 14px rgba(5, 217, 232, 0.22), inset 0 0 8px rgba(5, 217, 232, 0.08);
+        /* Iluminado por año para materias habilitadas */
+        .unlocked-y0 {
+            border-color: rgba(255, 214, 10, 0.7);
+            background: linear-gradient(135deg, rgba(255, 214, 10, 0.09) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(255, 214, 10, 0.25), inset 0 0 8px rgba(255, 214, 10, 0.1);
+        }
+        .unlocked-y1 {
+            border-color: rgba(5, 217, 232, 0.7);
+            background: linear-gradient(135deg, rgba(5, 217, 232, 0.09) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(5, 217, 232, 0.25), inset 0 0 8px rgba(5, 217, 232, 0.1);
+        }
+        .unlocked-y2 {
+            border-color: rgba(168, 85, 247, 0.7);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.28), inset 0 0 8px rgba(168, 85, 247, 0.1);
+        }
+        .unlocked-y3 {
+            border-color: rgba(16, 185, 129, 0.7);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.25), inset 0 0 8px rgba(16, 185, 129, 0.1);
+        }
+        .unlocked-y4 {
+            border-color: rgba(251, 146, 60, 0.7);
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.09) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(251, 146, 60, 0.25), inset 0 0 8px rgba(251, 146, 60, 0.1);
+        }
+        .unlocked-y5 {
+            border-color: rgba(255, 42, 109, 0.7);
+            background: linear-gradient(135deg, rgba(255, 42, 109, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(255, 42, 109, 0.28), inset 0 0 8px rgba(255, 42, 109, 0.1);
         }
         .subject-approved {
             border-color: rgba(255, 122, 122, 0.6);
@@ -668,10 +694,20 @@
 
 
         // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
+
+        const yearStyles = {
+            0: { card: 'unlocked-y0', text: 'text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', dot: 'bg-[#ffd60a]', inputBorder: 'border-[#ffd60a]/50' },
+            1: { card: 'unlocked-y1', text: 'text-[#05d9e8]', badge: 'border-[#05d9e8]/40 bg-[#05d9e8]/10 text-[#05d9e8]', dot: 'bg-[#05d9e8]', inputBorder: 'border-[#05d9e8]/50' },
+            2: { card: 'unlocked-y2', text: 'text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', dot: 'bg-[#c084fc]', inputBorder: 'border-[#a855f7]/50' },
+            3: { card: 'unlocked-y3', text: 'text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', dot: 'bg-[#34d399]', inputBorder: 'border-[#10b981]/50' },
+            4: { card: 'unlocked-y4', text: 'text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', dot: 'bg-[#fb923c]', inputBorder: 'border-[#fb923c]/50' },
+            5: { card: 'unlocked-y5', text: 'text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', dot: 'bg-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/50' }
+        };
+        
         const curriculumData = [
             {
                 period: "CURSO INTRODUCTORIO",
-                badge: "INGRESO",
+                year: 0,
                 subjects: [
                     { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [] },
                     { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [] }
@@ -679,7 +715,7 @@
             },
             {
                 period: "1º AÑO — 1º SEMESTRE",
-                badge: "AÑO 1 • SEM 1",
+                year: 1,
                 subjects: [
                     { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"] },
                     { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"] },
@@ -688,7 +724,7 @@
             },
             {
                 period: "1º AÑO — 2º SEMESTRE",
-                badge: "AÑO 1 • SEM 2",
+                year: 1,
                 subjects: [
                     { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"] },
                     { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"] },
@@ -697,7 +733,7 @@
             },
             {
                 period: "2º AÑO — 1º SEMESTRE",
-                badge: "AÑO 2 • SEM 1",
+                year: 2,
                 subjects: [
                     { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [] },
                     { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"] },
@@ -708,7 +744,7 @@
             },
             {
                 period: "2º AÑO — 2º SEMESTRE",
-                badge: "AÑO 2 • SEM 2",
+                year: 2,
                 subjects: [
                     { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"] },
                     { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"] },
@@ -718,7 +754,7 @@
             },
             {
                 period: "3º AÑO — 1º SEMESTRE",
-                badge: "AÑO 3 • SEM 1",
+                year: 3,
                 subjects: [
                     { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"] },
                     { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"] },
@@ -728,7 +764,7 @@
             },
             {
                 period: "3º AÑO — 2º SEMESTRE",
-                badge: "AÑO 3 • SEM 2",
+                year: 3,
                 subjects: [
                     { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] },
                     { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] },
@@ -738,7 +774,7 @@
             },
             {
                 period: "4º AÑO — 1º SEMESTRE",
-                badge: "AÑO 4 • SEM 1",
+                year: 4,
                 subjects: [
                     { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] },
                     { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
@@ -748,7 +784,7 @@
             },
             {
                 period: "4º AÑO — 2º SEMESTRE",
-                badge: "AÑO 4 • SEM 2",
+                year: 4,
                 subjects: [
                     { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] },
                     { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] },
@@ -758,7 +794,7 @@
             },
             {
                 period: "5º AÑO",
-                badge: "AÑO 5 • FINAL",
+                year: 5,
                 subjects: [
                     { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
                     { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
@@ -852,6 +888,8 @@
             let totalSubjectsCount = 0;
 
             container.innerHTML = curriculumData.map(group => {
+                const yStyle = yearStyles[group.year];
+
                 const cardsHtml = group.subjects.map(sub => {
                     totalSubjectsCount++;
                     const passed = isSubjectPassed(sub.id);
@@ -863,16 +901,18 @@
                         totalNumericGrades++;
                     }
 
-                    // Determinar clase visual según estado
                     let cardClass = 'subject-locked';
                     let statusBadge = '';
+                    let inputBorderClass = 'border-gray-800';
 
                     if (passed) {
                         cardClass = 'subject-approved';
+                        inputBorderClass = 'border-neonSalmon/60';
                         statusBadge = `<span class="text-[10px] font-mono text-neonSalmon bg-neonSalmon/10 border border-neonSalmon/30 px-1.5 py-0.5">APROBADA</span>`;
                     } else if (unlocked) {
-                        cardClass = 'subject-unlocked';
-                        statusBadge = `<span class="text-[10px] font-mono text-neonCyan bg-neonCyan/10 border border-neonCyan/40 px-1.5 py-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-ping"></span> HABILITADA</span>`;
+                        cardClass = yStyle.card;
+                        inputBorderClass = yStyle.inputBorder;
+                        statusBadge = `<span class="text-[10px] font-mono border px-1.5 py-0.5 flex items-center gap-1 ${yStyle.badge}"><span class="w-1.5 h-1.5 rounded-full animate-ping ${yStyle.dot}"></span> HABILITADA</span>`;
                     } else {
                         const missing = sub.prereqs
                             .filter(reqId => !isSubjectPassed(reqId))
@@ -883,7 +923,7 @@
 
                     const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
                     const inputHtml = `
-                        <div class="flex items-center bg-black/90 border ${passed ? 'border-neonSalmon/60' : (unlocked ? 'border-neonCyan/40' : 'border-gray-800')} px-2 py-1">
+                        <div class="flex items-center bg-black/90 border ${inputBorderClass} px-2 py-1">
                             <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
                             <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
                                    onchange="updateGrade('${sub.id}', this.value)"
@@ -895,8 +935,8 @@
                         <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-[10px] font-mono text-gray-400 font-bold tracking-wider">${sub.code}</span>
-                                    <h4 class="text-xs sm:text-sm font-bold ${passed ? 'text-white' : (unlocked ? 'text-white' : 'text-gray-400')} leading-snug mt-0.5">
+                                    <span class="text-[10px] font-mono ${unlocked && !passed ? yStyle.text : 'text-gray-400'} font-bold tracking-wider">${sub.code}</span>
+                                    <h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
                                         ${sub.name}
                                     </h4>
                                 </div>
@@ -921,7 +961,6 @@
                 `;
             }).join('');
 
-            // Actualizar contadores superiores
             const gpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades).toFixed(2) : '0.00';
             document.getElementById('stat-gpa').textContent = gpa;
             document.getElementById('stat-passed').textContent = `${totalPassedCount} / ${totalSubjectsCount}`;
