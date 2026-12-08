@@ -943,8 +943,9 @@
                     let inputHtml = '';
                     if (sub.isPassFail) {
                         inputHtml = `
-                            <label class="flex items-center gap-1.5 cursor-pointer select-none font-mono text-xs bg-black/90 border ${inputBorderClass} px-2.5 py-1 hover:border-neonCyan transition-colors">
-                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" class="accent-[#fb923c] w-3.5 h-3.5 cursor-pointer">
+                            <label class="flex items-center gap-2 cursor-pointer select-none font-mono text-xs bg-black/90 border ${inputBorderClass} px-2.5 py-1 hover:border-neonCyan transition-colors">
+                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" 
+                                       class="appearance-none w-3.5 h-3.5 bg-black border ${passed ? 'border-current ' + noteTextClass : 'border-gray-600'} checked:bg-current relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[10px] after:font-black after:text-black after:hidden checked:after:block">
                                 <span class="${passed ? noteTextClass + ' font-bold' : 'text-gray-400'}">${passed ? 'HECHA' : 'MARCAR'}</span>
                             </label>
                         `;
