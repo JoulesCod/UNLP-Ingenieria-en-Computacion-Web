@@ -149,6 +149,38 @@
             transform: translateY(-2px);
         }
 
+
+        
+        /* Estilos para el Plan de Estudios Interactivo */
+        .subject-unlocked {
+            border-color: rgba(5, 217, 232, 0.65);
+            background: linear-gradient(135deg, rgba(5, 217, 232, 0.08) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 14px rgba(5, 217, 232, 0.22), inset 0 0 8px rgba(5, 217, 232, 0.08);
+        }
+        .subject-approved {
+            border-color: rgba(255, 122, 122, 0.6);
+            background: linear-gradient(135deg, rgba(255, 122, 122, 0.09) 0%, rgba(10, 14, 23, 0.95) 100%);
+            box-shadow: 0 0 10px rgba(255, 122, 122, 0.15);
+        }
+        .subject-locked {
+            border-color: rgba(30, 38, 56, 0.7);
+            background: rgba(8, 10, 15, 0.65);
+            opacity: 0.65;
+        }
+
+        /* Ocultar flechas de input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+
+        
+
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -443,6 +475,62 @@
             </div>
         </section>
 
+
+        
+        <!-- Plan de Estudios Interactivo & Calculadora de Promedio -->
+        <section class="bg-cyberCard border border-cyberBorder p-5 sm:p-6 space-y-6 cyber-corner" id="plan-estudios-section">
+            
+            <!-- Header del Plan con Stats en Tiempo Real -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-neonCyan"></i>
+                        <span>PLAN DE ESTUDIOS & CORRELATIVAS</span>
+                    </h2>
+                    <p class="text-xs text-gray-400 font-mono mt-1">
+                        Ingresá tus notas finales (≥ 4) para iluminar las materias habilitadas y calcular tu promedio.
+                    </p>
+                </div>
+
+                <!-- Panel de Métricas (Promedio, Aprobadas, Reset) -->
+                <div class="flex flex-wrap items-center gap-3 font-mono">
+                    <div class="bg-black/90 border border-neonCyan/40 px-3.5 py-2 flex flex-col">
+                        <span class="text-[10px] text-gray-400">PROMEDIO</span>
+                        <span id="stat-gpa" class="text-lg font-extrabold text-neonCyan leading-tight">0.00</span>
+                    </div>
+                    <div class="bg-black/90 border border-neonSalmon/40 px-3.5 py-2 flex flex-col">
+                        <span class="text-[10px] text-gray-400">APROBADAS</span>
+                        <span id="stat-passed" class="text-lg font-extrabold text-neonSalmon leading-tight">0 / 36</span>
+                    </div>
+                    <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas"
+                            class="px-3 py-2.5 bg-black border border-gray-800 hover:border-neonPink hover:text-neonPink text-gray-400 text-xs transition-colors flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">REINICIAR</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Leyenda de Estados -->
+            <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono bg-black/60 border border-gray-800/80 px-3.5 py-2">
+                <span class="flex items-center gap-1.5 text-neonSalmon">
+                    <span class="w-2.5 h-2.5 bg-neonSalmon/30 border border-neonSalmon inline-block"></span> Aprobada (Nota ≥ 4)
+                </span>
+                <span class="flex items-center gap-1.5 text-neonCyan">
+                    <span class="w-2.5 h-2.5 bg-neonCyan/30 border border-neonCyan shadow-[0_0_8px_#05d9e8] inline-block"></span> Habilitada para cursar
+                </span>
+                <span class="flex items-center gap-1.5 text-gray-500">
+                    <span class="w-2.5 h-2.5 bg-gray-900 border border-gray-700 inline-block"></span> Bloqueada (Faltan correlativas)
+                </span>
+            </div>
+
+            <!-- Contenedor Vertical por Años y Semestres -->
+            <div id="curriculum-container" class="space-y-8">
+                <!-- Renderizado dinámico por JS -->
+            </div>
+        </section>
+
+        
+
     </main>
 
     <!-- Footer -->
@@ -578,6 +666,121 @@
             }
         ];
 
+
+        // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
+        const curriculumData = [
+            {
+                period: "CURSO INTRODUCTORIO",
+                badge: "INGRESO",
+                subjects: [
+                    { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], isPassFail: true },
+                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], isPassFail: true }
+                ]
+            },
+            {
+                period: "1º AÑO — 1º SEMESTRE",
+                badge: "AÑO 1 • SEM 1",
+                subjects: [
+                    { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"] },
+                    { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"] },
+                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"] }
+                ]
+            },
+            {
+                period: "1º AÑO — 2º SEMESTRE",
+                badge: "AÑO 1 • SEM 2",
+                subjects: [
+                    { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"] },
+                    { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"] },
+                    { id: "p2", code: "P2", name: "Programación 2", prereqs: ["p1"] }
+                ]
+            },
+            {
+                period: "2º AÑO — 1º SEMESTRE",
+                badge: "AÑO 2 • SEM 1",
+                subjects: [
+                    { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [], isPassFail: true },
+                    { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"] },
+                    { id: "p3", code: "P3", name: "Programación 3", prereqs: ["p2"] },
+                    { id: "tl1", code: "TL1", name: "Taller de Lenguajes 1", prereqs: ["p2"] },
+                    { id: "arqui", code: "Arqui", name: "Arquitectura en Computadoras", prereqs: ["fac"] }
+                ]
+            },
+            {
+                period: "2º AÑO — 2º SEMESTRE",
+                badge: "AÑO 2 • SEM 2",
+                subjects: [
+                    { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"] },
+                    { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"] },
+                    { id: "cso", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["p2", "arqui"] },
+                    { id: "tl2", code: "TL2", name: "Taller de Lenguajes 2", prereqs: ["tl1"] }
+                ]
+            },
+            {
+                period: "3º AÑO — 1º SEMESTRE",
+                badge: "AÑO 3 • SEM 1",
+                subjects: [
+                    { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"] },
+                    { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"] },
+                    { id: "proba", code: "Proba", name: "Probabilidades y Estadística", prereqs: ["mate_b"] },
+                    { id: "cbd", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["p2"] }
+                ]
+            },
+            {
+                period: "3º AÑO — 2º SEMESTRE",
+                badge: "AÑO 3 • SEM 2",
+                subjects: [
+                    { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] },
+                    { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] },
+                    { id: "ta", code: "TA", name: "Taller de Arquitectura", prereqs: ["idl"] },
+                    { id: "ing_s", code: "Ing S", name: "Ingeniería de Software", prereqs: ["p2"] }
+                ]
+            },
+            {
+                period: "4º AÑO — 1º SEMESTRE",
+                badge: "AÑO 4 • SEM 1",
+                subjects: [
+                    { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] },
+                    { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
+                    { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
+                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] }
+                ]
+            },
+            {
+                period: "4º AÑO — 2º SEMESTRE",
+                badge: "AÑO 4 • SEM 2",
+                subjects: [
+                    { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] },
+                    { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] },
+                    { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] },
+                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] }
+                ]
+            },
+            {
+                period: "5º AÑO",
+                badge: "AÑO 5 • FINAL",
+                subjects: [
+                    { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
+                    { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
+                    { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] },
+                    { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] },
+                    { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
+                    { id: "electiva", code: "Electiva", name: "Electiva Humanística (Metodología / Redacción)", prereqs: [] }
+                ]
+            }
+        ];
+
+        // Mapa rápido de código -> nombre corto para mostrar qué correlativa falta
+        const subjectCodeMap = {};
+        curriculumData.forEach(group => {
+            group.subjects.forEach(sub => {
+                subjectCodeMap[sub.id] = sub.code;
+            });
+        });
+
+        let savedGrades = JSON.parse(localStorage.getItem('joulescod_unlp_grades')) || {};
+
+
         let currentFilter = 'all';
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -588,6 +791,7 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
 
             renderResources();
+            renderCurriculum();
 
             searchInput.addEventListener('input', (e) => {
                 const query = e.target.value;
@@ -614,6 +818,140 @@
                 });
             });
         });
+
+
+
+        function isSubjectPassed(id) {
+            const val = savedGrades[id];
+            if (val === true) return true; // Para materias de tipo Aprobado/Desaprobado (Intro / Inglés)
+            const num = parseFloat(val);
+            return !isNaN(num) && num >= 4;
+        }
+
+        function updateGrade(id, value) {
+            if (value === '' || value === null) {
+                delete savedGrades[id];
+            } else if (typeof value === 'boolean') {
+                if (value) savedGrades[id] = true;
+                else delete savedGrades[id];
+            } else {
+                let num = parseFloat(value);
+                if (num > 10) num = 10;
+                if (num < 1) num = 1;
+                savedGrades[id] = num;
+            }
+            localStorage.setItem('joulescod_unlp_grades', JSON.stringify(savedGrades));
+            renderCurriculum();
+        }
+
+        function resetCurriculum() {
+            savedGrades = {};
+            localStorage.removeItem('joulescod_unlp_grades');
+            renderCurriculum();
+            showToast("Historial de notas reiniciado");
+        }
+
+        function renderCurriculum() {
+            const container = document.getElementById('curriculum-container');
+            let totalNumericGrades = 0;
+            let sumNumericGrades = 0;
+            let totalPassedCount = 0;
+            let totalSubjectsCount = 0;
+
+            container.innerHTML = curriculumData.map(group => {
+                const cardsHtml = group.subjects.map(sub => {
+                    totalSubjectsCount++;
+                    const passed = isSubjectPassed(sub.id);
+                    const unlocked = sub.prereqs.every(reqId => isSubjectPassed(reqId));
+
+                    if (passed) {
+                        totalPassedCount++;
+                        if (!sub.isPassFail && typeof savedGrades[sub.id] === 'number') {
+                            sumNumericGrades += savedGrades[sub.id];
+                            totalNumericGrades++;
+                        }
+                    }
+
+                    // Determinar clase visual según estado
+                    let cardClass = 'subject-locked';
+                    let statusBadge = '';
+
+                    if (passed) {
+                        cardClass = 'subject-approved';
+                        statusBadge = `<span class="text-[10px] font-mono text-neonSalmon bg-neonSalmon/10 border border-neonSalmon/30 px-1.5 py-0.5">APROBADA</span>`;
+                    } else if (unlocked) {
+                        cardClass = 'subject-unlocked';
+                        statusBadge = `<span class="text-[10px] font-mono text-neonCyan bg-neonCyan/10 border border-neonCyan/40 px-1.5 py-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-ping"></span> HABILITADA</span>`;
+                    } else {
+                        const missing = sub.prereqs
+                            .filter(reqId => !isSubjectPassed(reqId))
+                            .map(reqId => subjectCodeMap[reqId])
+                            .join(', ');
+                        statusBadge = `<span class="text-[10px] font-mono text-gray-500 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Req: ${missing}</span>`;
+                    }
+
+                    // Control de entrada (Checkbox para Intro/Inglés o Input numérico para notas 4-10)
+                    let inputHtml = '';
+                    if (sub.isPassFail) {
+                        inputHtml = `
+                            <label class="flex items-center gap-1.5 cursor-pointer select-none font-mono text-xs bg-black/80 border border-gray-800 px-2.5 py-1.5 hover:border-neonCyan transition-colors">
+                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" class="accent-neonSalmon w-3.5 h-3.5 cursor-pointer">
+                                <span class="${passed ? 'text-neonSalmon font-bold' : 'text-gray-400'}">${passed ? 'OK' : 'Aprobar'}</span>
+                            </label>
+                        `;
+                    } else {
+                        const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
+                        inputHtml = `
+                            <div class="flex items-center bg-black/90 border ${passed ? 'border-neonSalmon/60' : (unlocked ? 'border-neonCyan/40' : 'border-gray-800')} px-2 py-1">
+                                <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
+                                <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
+                                       onchange="updateGrade('${sub.id}', this.value)"
+                                       class="w-9 bg-transparent text-right font-mono text-xs font-bold ${passed ? 'text-neonSalmon' : 'text-white'} focus:outline-none">
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-[10px] font-mono text-gray-400 font-bold tracking-wider">${sub.code}</span>
+                                    <h4 class="text-xs sm:text-sm font-bold ${passed ? 'text-white' : (unlocked ? 'text-white' : 'text-gray-400')} leading-snug mt-0.5">
+                                        ${sub.name}
+                                    </h4>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-gray-800/60 gap-2">
+                                ${statusBadge}
+                                ${inputHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-l-2 border-neonSalmon pl-3">
+                            <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide">${group.period}</h3>
+                            <span class="text-[10px] font-mono text-gray-400 bg-black border border-gray-800 px-2 py-0.5">${group.badge}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Actualizar contadores superiores
+            const gpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades).toFixed(2) : '0.00';
+            document.getElementById('stat-gpa').textContent = gpa;
+            document.getElementById('stat-passed').textContent = `${totalPassedCount} / ${totalSubjectsCount}`;
+
+            lucide.createIcons();
+        }
+
+
+        
 
         function renderResources() {
             const listContainer = document.getElementById('resources-list');
