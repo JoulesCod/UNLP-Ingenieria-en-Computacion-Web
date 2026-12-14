@@ -94,6 +94,43 @@
             background-attachment: fixed;
         }
 
+        #curriculum-container {
+            position: relative;
+        }
+
+        @keyframes hudBlockIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-14px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .curriculum-block-enter {
+            opacity: 0;
+            animation: hudBlockIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes hudTextFlash {
+            0% {
+                opacity: 0.3;
+                transform: translateY(-3px);
+                text-shadow: 0 0 12px #f5fe00;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                text-shadow: none;
+            }
+        }
+
+        .hud-stat-flash {
+            animation: hudTextFlash 240ms ease-out;
+        }
+
         /* Esquinas técnicas HUD */
         .cyber-corner {
             position: relative;
@@ -530,10 +567,10 @@
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                         <i data-lucide="graduation-cap" class="w-5 h-5 text-neonCyan"></i>
-                        <span>PLAN DE ESTUDIOS 2024 & CORRELATIVAS</span>
+                        <span>PLAN DE ESTUDIOS & CORRELATIVAS</span>
                     </h2>
                     <p class="text-xs text-gray-400 font-mono mt-1">
-                        <h8>Ingresá tus notas finales (≥ 4) para iluminar las materias habilitadas y calcular tu promedio, <br> si tu plan no es el de 2024 permití poner tu nota aunque la materia no figure como habilitada.</h8>
+                        Ingresá tus notas finales (≥ 4) para iluminar las materias habilitadas y calcular tu promedio.
                     </p>
                 </div>
 
@@ -547,7 +584,7 @@
                         <span class="text-[10px] text-gray-400">APROBADAS</span>
                         <span id="stat-passed" class="text-lg font-extrabold text-neonSalmon leading-tight">0 / 42</span>
                     </div>
-                    <!-- Cuadradito de Porcentaje + Barrita Cian Sólida -->
+                    <!-- Cuadradito de Porcentaje + Barrita -->
                     <div class="bg-black/90 border border-neonCyan/40 px-3.5 py-2 flex flex-col min-w-[115px] justify-between">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[10px] text-gray-400">PROGRESO</span>
@@ -557,7 +594,7 @@
                             <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon to-neonCyan transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
-                    <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas"
+                    <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas del plan activo"
                             class="px-3 py-2.5 bg-black border border-gray-800 hover:border-neonPink hover:text-neonPink text-gray-400 text-xs transition-colors flex items-center gap-1.5">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">REINICIAR</span>
@@ -576,6 +613,18 @@
                 <span class="flex items-center gap-1.5 text-gray-500">
                     <span class="w-2.5 h-2.5 bg-gray-900 border border-gray-700 inline-block"></span> Bloqueada (Faltan correlativas)
                 </span>
+            </div>
+
+            <!-- Pestañas de Selección de Plan -->
+            <div class="relative flex items-end border-b border-neonYellow font-mono text-xs select-none pt-1">
+                <button id="tab-2011" onclick="switchPlan('2011')"
+                        class="px-4 py-2 border border-b-0 border-transparent bg-transparent text-gray-400 hover:text-white transition-colors duration-200 relative z-10">
+                    Plan 2011
+                </button>
+                <button id="tab-2024" onclick="switchPlan('2024')"
+                        class="px-4 py-2 border border-b-0 border-neonYellow bg-[#0f121c] text-neonYellow font-bold transition-colors duration-200 relative -mb-px z-10">
+                    Plan 2024
+                </button>
             </div>
 
             <!-- Contenedor Vertical por Años y Semestres -->
@@ -749,7 +798,7 @@
             }
         ];
 
-        // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
+        // ESTILOS POR AÑO
         const yearStyles = {
             0: { card: 'approved-y0', text: 'text-[#ffd60a]', hoverText: 'hover:text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
             1: { card: 'approved-y1', text: 'text-[#ff7a7a]', hoverText: 'hover:text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
@@ -759,131 +808,248 @@
             5: { card: 'approved-y5', text: 'text-[#ff2a6d]', hoverText: 'hover:text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
         };
         
-        const curriculumData = [
-            {
-                period: "CURSO INTRODUCTORIO",
-                year: 0,
-                subjects: [
-                    { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20Pi" },
-                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
-                ]
-            },
-            {
-                period: "1º AÑO — 1º SEMESTRE",
-                year: 1,
-                subjects: [
-                    { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A" },
-                    { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I" },
-                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Fundamentos%20de%20Arquitectura%20de%20Computadoras%20(FAC)" }
-                ]
-            },
-            {
-                period: "1º AÑO — 2º SEMESTRE",
-                year: 1,
-                subjects: [
-                    { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20B" },
-                    { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20I" },
-                    { id: "p2", code: "P2", name: "Programación 2", prereqs: ["p1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20II%20" }
-                ]
-            },
-            {
-                period: "2º AÑO — 1º SEMESTRE",
-                year: 2,
-                subjects: [
-                    { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Prueba%20de%20Suficiencia%20de%20Ingl%C3%A9s%20(Z1001)" },
-                    { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20C" },
-                    { id: "p3", code: "P3", name: "Programación 3", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20III" },
-                    { id: "tl1", code: "TL1", name: "Taller de Lenguajes 1", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20I%20" },
-                    { id: "arqui", code: "Arqui", name: "Arquitectura en Computadoras", prereqs: ["fac"], url: "https://github.com/JoulesCod/UNLP/tree/main/Arquitecturas%20de%20Computadoras%20(ACIC%20-%20CAC)%20" }
-                ]
-            },
-            {
-                period: "2º AÑO — 2º SEMESTRE",
-                year: 2,
-                subjects: [
-                    { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20D" },
-                    { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20II" },
-                    { id: "cso", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["p2", "arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)" },
-                    { id: "tl2", code: "TL2", name: "Taller de Lenguajes 2", prereqs: ["tl1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20II" }
-                ]
-            },
-            {
-                period: "3º AÑO — 1º SEMESTRE",
-                year: 3,
-                subjects: [
-                    { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia" },
-                    { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)" },
-                    { id: "proba", code: "Proba", name: "Probabilidades y Estadística", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" },
-                    { id: "cbd", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)" }
-                ]
-            },
-            {
-                period: "3º AÑO — 2º SEMESTRE",
-                year: 3,
-                subjects: [
-                    { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] }, //AGREGO URLCUANDO LA CURSE
-                    { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "ta", code: "TA", name: "Taller de Arquitectura", prereqs: ["idl"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "ing_s", code: "Ing S", name: "Ingeniería de Software", prereqs: ["p2"] } //AGREGO URL CUANDO LA CURSE
-                ]
-            },
-            {
-                period: "4º AÑO — 1º SEMESTRE",
-                year: 4,
-                subjects: [
-                    { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
-                ]
-            },
-            {
-                period: "4º AÑO — 2º SEMESTRE",
-                year: 4,
-                subjects: [
-                    { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "afc2", code: "AFC 2", name: "Actividades de Formación Complementaria 2", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
-                ]
-            },
-            {
-                period: "5º AÑO — 1º SEMESTRE",
-                year: 5,
-                subjects: [
-                    { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "optativa1", code: "Optativa1", name: "Optativa 1", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
-                ]
-            },
-            {
-                period: "5º AÑO — 2º SEMESTRE",
-                year: 5,
-                subjects: [
-                    { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
-                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }, //AGREGO URL CUANDO LA CURSE
-                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], minPassed: 20, isPassFail: true } //AGREGO URL CUANDO LA CURSE
+        // PLANES DE ESTUDIOS (2024 Y 2011)
+        const curriculumPlans = {
+            '2024': [
+                {
+                    period: "CURSO INTRODUCTORIO",
+                    year: 0,
+                    subjects: [
+                        { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20Pi" },
+                        { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
+                    ]
+                },
+                {
+                    period: "1º AÑO — 1º SEMESTRE",
+                    year: 1,
+                    subjects: [
+                        { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A" },
+                        { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I" },
+                        { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Fundamentos%20de%20Arquitectura%20de%20Computadoras%20(FAC)" }
+                    ]
+                },
+                {
+                    period: "1º AÑO — 2º SEMESTRE",
+                    year: 1,
+                    subjects: [
+                        { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20B" },
+                        { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20I" },
+                        { id: "p2", code: "P2", name: "Programación 2", prereqs: ["p1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20II%20" }
+                    ]
+                },
+                {
+                    period: "2º AÑO — 1º SEMESTRE",
+                    year: 2,
+                    subjects: [
+                        { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Prueba%20de%20Suficiencia%20de%20Ingl%C3%A9s%20(Z1001)" },
+                        { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20C" },
+                        { id: "p3", code: "P3", name: "Programación 3", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20III" },
+                        { id: "tl1", code: "TL1", name: "Taller de Lenguajes 1", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20I%20" },
+                        { id: "arqui", code: "Arqui", name: "Arquitectura en Computadoras", prereqs: ["fac"], url: "https://github.com/JoulesCod/UNLP/tree/main/Arquitecturas%20de%20Computadoras%20(ACIC%20-%20CAC)%20" }
+                    ]
+                },
+                {
+                    period: "2º AÑO — 2º SEMESTRE",
+                    year: 2,
+                    subjects: [
+                        { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20D" },
+                        { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20II" },
+                        { id: "cso", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["p2", "arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)" },
+                        { id: "tl2", code: "TL2", name: "Taller de Lenguajes 2", prereqs: ["tl1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20II" }
+                    ]
+                },
+                {
+                    period: "3º AÑO — 1º SEMESTRE",
+                    year: 3,
+                    subjects: [
+                        { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia" },
+                        { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)" },
+                        { id: "proba", code: "Proba", name: "Probabilidades y Estadística", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" },
+                        { id: "cbd", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)" }
+                    ]
+                },
+                {
+                    period: "3º AÑO — 2º SEMESTRE",
+                    year: 3,
+                    subjects: [
+                        { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] },
+                        { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] },
+                        { id: "ta", code: "TA", name: "Taller de Arquitectura", prereqs: ["idl"] },
+                        { id: "ing_s", code: "Ing S", name: "Ingeniería de Software", prereqs: ["p2"] }
+                    ]
+                },
+                {
+                    period: "4º AÑO — 1º SEMESTRE",
+                    year: 4,
+                    subjects: [
+                        { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] },
+                        { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
+                        { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
+                        { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] },
+                        { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true }
+                    ]
+                },
+                {
+                    period: "4º AÑO — 2º SEMESTRE",
+                    year: 4,
+                    subjects: [
+                        { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] },
+                        { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] },
+                        { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] },
+                        { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] },
+                        { id: "afc2", code: "AFC 2", name: "Actividades de Formación Complementaria 2", prereqs: [], isPassFail: true }
+                    ]
+                },
+                {
+                    period: "5º AÑO — 1º SEMESTRE",
+                    year: 5,
+                    subjects: [
+                        { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
+                        { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
+                        { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] },
+                        { id: "optativa1", code: "Optativa1", name: "Optativa 1", prereqs: [] },
+                        { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true }
+                    ]
+                },
+                {
+                    period: "5º AÑO — 2º SEMESTRE",
+                    year: 5,
+                    subjects: [
+                        { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] },
+                        { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
+                        { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] },
+                        { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] },
+                        { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true },
+                        { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], minPassed: 20, isPassFail: true }
+                    ]
+                }
+            ],
+            
+            '2011': [
+                {
+                    period: "CURSO INTRODUCTORIO",
+                    year: 0,
+                    subjects: [
+                        { id: "mate_pi_11", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20Pi" },
+                        { id: "iai_11", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
+                    ]
+                },
+                {
+                    period: "1º AÑO — 1º SEMESTRE",
+                    year: 1,
+                    subjects: [
+                        { id: "F0301", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi_11"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A" },
+                        { id: "I101", code: "P1", name: "Programación I", prereqs: ["iai_11"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I" },
+                        { id: "U0902", code: "Química", name: "Química", prereqs: [] }
+                    ]
+                },
+                {
+                    period: "1º AÑO — 2º SEMESTRE",
+                    year: 1,
+                    subjects: [
+                        { id: "F0302", code: "Mate B", name: "Matemática B", prereqs: ["F0301"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20B" },
+                        { id: "I102", code: "P2", name: "Programación II", prereqs: ["I101"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20II%20" },
+                        { id: "M0670", code: "Sist. Rep.", name: "Sistemas de Representación", prereqs: [] }
+                    ]
+                },
+                {
+                    period: "2º AÑO — 1º SEMESTRE",
+                    year: 2,
+                    subjects: [
+                        { id: "INFIN", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [], isPassFail: true, url: "https://github.com/JoulesCod/UNLP/tree/main/Prueba%20de%20Suficiencia%20de%20Ingl%C3%A9s%20(Z1001)" },
+                        { id: "F0316", code: "F1", name: "Física I", prereqs: ["F0301"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20I" },
+                        { id: "I103", code: "P3", name: "Programación III", prereqs: ["I102"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20III" },
+                        { id: "I104", code: "TL1", name: "Taller de Lenguajes I", prereqs: ["I102"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20I%20" },
+                        { id: "I105", code: "CAC", name: "Conceptos de Arquitectura de Computadoras", prereqs: ["I102"], url: "https://github.com/JoulesCod/UNLP/tree/main/Arquitecturas%20de%20Computadoras%20(ACIC%20-%20CAC)%20" }
+                    ]
+                },
+                {
+                    period: "2º AÑO — 2º SEMESTRE",
+                    year: 2,
+                    subjects: [
+                        { id: "F0304", code: "Mate C", name: "Matemática C", prereqs: ["F0302"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20C" },
+                        { id: "F0317", code: "F2", name: "Física II", prereqs: ["F0302", "F0316"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20II" },
+                        { id: "I106", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["I102", "I105"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)" },
+                        { id: "I107", code: "TL2", name: "Taller de Lenguajes II", prereqs: ["I104"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20II" },
+                        { id: "F0312", code: "Proba", name: "Probabilidades", prereqs: ["F0302"], url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" }
+                    ]
+                },
+                {
+                    period: "3º AÑO — 1º SEMESTRE",
+                    year: 3,
+                    subjects: [
+                        { id: "F0310", code: "Mate D1", name: "Matemática D1", prereqs: ["F0304"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20D" },
+                        { id: "E0282", code: "Electro", name: "Electrotecnia y Electrónica", prereqs: ["F0304", "F0317"], url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia" },
+                        { id: "I108", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["I103"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)" },
+                        { id: "E0301", code: "IDL", name: "Introducción al Diseño Lógico", prereqs: ["I105"], url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)" },
+                        { id: "F0307", code: "Estadística", name: "Estadística", prereqs: ["F0304", "F0312"], url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" }
+                    ]
+                },
+                {
+                    period: "3º AÑO — 2º SEMESTRE",
+                    year: 3,
+                    subjects: [
+                        { id: "E0302", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["F0310", "F0307"] },
+                        { id: "I109", code: "TA", name: "Taller de Arquitectura", prereqs: ["E0301"] },
+                        { id: "I110", code: "Ing S", name: "Ingeniería de Software", prereqs: ["I108"] },
+                        { id: "E0303", code: "RD1", name: "Redes de Datos 1", prereqs: ["I106"] }
+                    ]
+                },
+                {
+                    period: "4º AÑO — 1º SEMESTRE",
+                    year: 4,
+                    subjects: [
+                        { id: "I111", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["I107", "I106"] },
+                        { id: "E0304", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["E0282", "E0302"] },
+                        { id: "I112", code: "BD", name: "Bases de Datos", prereqs: ["I108", "I110"] },
+                        { id: "E0305", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["I109"] },
+                        { id: "I113", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["F0304"] }
+                    ]
+                },
+                {
+                    period: "4º AÑO — 2º SEMESTRE",
+                    year: 4,
+                    subjects: [
+                        { id: "I114", code: "RD2", name: "Redes de Datos II", prereqs: ["E0303"] },
+                        { id: "I115", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["I110", "I111"] },
+                        { id: "E0306", code: "TP1", name: "Taller de Proyecto I", prereqs: ["I110", "E0305"] },
+                        { id: "OPT1_11", code: "Optativa 1", name: "Optativa 1", prereqs: [] }
+                    ]
+                },
+                {
+                    period: "5º AÑO — 1º SEMESTRE",
+                    year: 5,
+                    subjects: [
+                        { id: "I116", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["I111"] },
+                        { id: "I117", code: "Legales", name: "Aspectos Legales Ingeniería Informática", prereqs: ["I113"] },
+                        { id: "OPT2_11", code: "Optativa 2", name: "Optativa 2", prereqs: [] },
+                        { id: "OPT3_11", code: "Optativa 3", name: "Optativa 3", prereqs: [] }
+                    ]
+                },
+                {
+                    period: "5º AÑO — 2º SEMESTRE",
+                    year: 5,
+                    subjects: [
+                        { id: "I118", code: "TP2", name: "Taller de Proyecto II", prereqs: ["I110"] },
+                        { id: "S0012", code: "Seminario", name: "Seminario de Redacción de Textos Profesionales", prereqs: [], minPassed: 15 },
+                        { id: "OPT4_11", code: "Optativa 4", name: "Optativa 4", prereqs: [] },
+                        { id: "E0228", code: "PPS", name: "Práctica Profesional Supervisada", prereqs: [], minPassed: 20, isPassFail: true }
+                    ]
+                }
+            ]
+        };
 
-                ]
-            }
-        ];
+        // Determinar plan activo (por defecto 2024; si ya completaron notas en 2011 o lo eligieron, abre en 2011)
+        const storedGrades2011 = JSON.parse(localStorage.getItem('joulescod_unlp_grades_2011')) || {};
+        const storedActivePlan = localStorage.getItem('joulescod_unlp_active_plan');
+        let activePlan = storedActivePlan ? storedActivePlan : (Object.keys(storedGrades2011).length > 0 ? '2011' : '2024');
 
-        // Mapa rápido de código -> nombre corto para mostrar qué correlativa falta
-        const subjectCodeMap = {};
-        curriculumData.forEach(group => {
-            group.subjects.forEach(sub => {
-                subjectCodeMap[sub.id] = sub.code;
-            });
-        });
+        // Cargar notas independientes por plan (migrando las previas de 2024 si existían)
+        let savedGradesByPlan = {
+            '2024': JSON.parse(localStorage.getItem('joulescod_unlp_grades_2024')) || JSON.parse(localStorage.getItem('joulescod_unlp_grades')) || {},
+            '2011': storedGrades2011
+        };
 
-        let savedGrades = JSON.parse(localStorage.getItem('joulescod_unlp_grades')) || {};
         let currentFilter = 'all';
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -894,6 +1060,7 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
 
             renderResources();
+            updatePlanTabsUI();
             renderCurriculum();
             setupFloatingHud();
 
@@ -921,6 +1088,54 @@
             });
         });
 
+        function animateStatNumber(el, targetValue, decimals = 0, suffix = '') {
+            if (!el) return;
+            const startValue = parseFloat(el.textContent) || 0;
+            const duration = 260;
+            const startTime = performance.now();
+
+            el.classList.remove('hud-stat-flash');
+            void el.offsetWidth;
+            el.classList.add('hud-stat-flash');
+
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = startValue + (targetValue - startValue) * eased;
+                el.textContent = current.toFixed(decimals) + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = targetValue.toFixed(decimals) + suffix;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function switchPlan(planKey) {
+            if (activePlan === planKey) return;
+            activePlan = planKey;
+            localStorage.setItem('joulescod_unlp_active_plan', planKey);
+            updatePlanTabsUI();
+            renderCurriculum(true);
+        }
+
+        function updatePlanTabsUI() {
+            const tab2011 = document.getElementById('tab-2011');
+            const tab2024 = document.getElementById('tab-2024');
+
+            const activeClasses = "px-4 py-2 border border-b-0 border-neonYellow bg-[#0f121c] text-neonYellow font-bold transition-all duration-200 relative -mb-px z-10";
+            const inactiveClasses = "px-4 py-2 border border-b-0 border-transparent bg-transparent text-gray-400 hover:text-white transition-all duration-200 relative";
+
+            if (activePlan === '2011') {
+                tab2011.className = activeClasses;
+                tab2024.className = inactiveClasses;
+            } else {
+                tab2024.className = activeClasses;
+                tab2011.className = inactiveClasses;
+            }
+        }
+
         // Controlar aparición del HUD lateral cuando el encabezado del Plan queda arriba fuera de pantalla
         function setupFloatingHud() {
             const headerEl = document.getElementById('plan-stats-header');
@@ -947,41 +1162,64 @@
         }
 
         function isSubjectPassed(id) {
-            const val = savedGrades[id];
+            const val = savedGradesByPlan[activePlan][id];
             if (val === true) return true;
             const num = parseFloat(val);
             return !isNaN(num) && num >= 4;
         }
 
         function updateGrade(id, value) {
+            const currentGrades = savedGradesByPlan[activePlan];
             if (value === '' || value === null) {
-                delete savedGrades[id];
+                delete currentGrades[id];
             } else if (typeof value === 'boolean') {
-                if (value) savedGrades[id] = true;
-                else delete savedGrades[id];
+                if (value) currentGrades[id] = true;
+                else delete currentGrades[id];
             } else {
                 let num = parseFloat(value);
                 if (isNaN(num)) {
-                    delete savedGrades[id];
+                    delete currentGrades[id];
                 } else {
                     if (num > 10) num = 10;
                     if (num < 1) num = 1;
-                    savedGrades[id] = num;
+                    currentGrades[id] = num;
                 }
             }
-            localStorage.setItem('joulescod_unlp_grades', JSON.stringify(savedGrades));
+
+            localStorage.setItem(`joulescod_unlp_grades_${activePlan}`, JSON.stringify(currentGrades));
+            if (activePlan === '2024') {
+                localStorage.setItem('joulescod_unlp_grades', JSON.stringify(currentGrades));
+            }
+            if (Object.keys(currentGrades).length > 0) {
+                localStorage.setItem('joulescod_unlp_active_plan', activePlan);
+            }
+
             renderCurriculum();
         }
 
         function resetCurriculum() {
-            savedGrades = {};
-            localStorage.removeItem('joulescod_unlp_grades');
+            savedGradesByPlan[activePlan] = {};
+            localStorage.removeItem(`joulescod_unlp_grades_${activePlan}`);
+            if (activePlan === '2024') {
+                localStorage.removeItem('joulescod_unlp_grades');
+            }
             renderCurriculum();
-            showToast("Historial de notas reiniciado");
+            showToast(`Historial del Plan ${activePlan} reiniciado`);
         }
 
-        function renderCurriculum() {
+        function renderCurriculum(animate = false) {
             const container = document.getElementById('curriculum-container');
+            const activeCurriculum = curriculumPlans[activePlan];
+            const currentGrades = savedGradesByPlan[activePlan];
+
+            // Mapa rápido de id -> abreviación para el plan activo
+            const subjectCodeMap = {};
+            activeCurriculum.forEach(group => {
+                group.subjects.forEach(sub => {
+                    subjectCodeMap[sub.id] = sub.code;
+                });
+            });
+
             let totalNumericGrades = 0;
             let sumNumericGrades = 0;
             let totalPassedCount = 0;
@@ -989,13 +1227,13 @@
 
             // Contar cuántas materias hay aprobadas en total antes de dibujar las tarjetas
             let globalPassedCount = 0;
-            curriculumData.forEach(g => {
+            activeCurriculum.forEach(g => {
                 g.subjects.forEach(s => {
                     if (isSubjectPassed(s.id)) globalPassedCount++;
                 });
             });
 
-            container.innerHTML = curriculumData.map(group => {
+            container.innerHTML = activeCurriculum.map((group, groupIdx) => {
                 const yStyle = yearStyles[group.year];
 
                 const cardsHtml = group.subjects.map(sub => {
@@ -1007,8 +1245,8 @@
 
                     if (passed) {
                         totalPassedCount++;
-                        if (!sub.isPassFail && typeof savedGrades[sub.id] === 'number') {
-                            sumNumericGrades += parseFloat(savedGrades[sub.id]);
+                        if (!sub.isPassFail && typeof currentGrades[sub.id] === 'number') {
+                            sumNumericGrades += parseFloat(currentGrades[sub.id]);
                             totalNumericGrades++;
                         }
                     }
@@ -1051,7 +1289,7 @@
                             </label>
                         `;
                     } else {
-                        const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
+                        const gradeVal = currentGrades[sub.id] !== undefined ? currentGrades[sub.id] : '';
                         inputHtml = `
                             <div class="flex items-center bg-black/90 border ${inputBorderClass} px-2 py-1">
                                 <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
@@ -1087,8 +1325,11 @@
                     `;
                 }).join('');
 
+                const animClass = animate ? 'curriculum-block-enter' : '';
+                const animDelay = animate ? `style="animation-delay: ${groupIdx * 32}ms"` : '';
+
                 return `
-                    <div class="space-y-3">
+                    <div class="space-y-3 ${animClass}" ${animDelay}>
                         <div class="flex items-center justify-between border-l-2 border-neonSalmon pl-3">
                             <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide">${group.period}</h3>
                         </div>
@@ -1100,18 +1341,27 @@
             }).join('');
 
             // Actualizar contadores superiores y HUD flotante
-            const gpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades).toFixed(2) : '0.00';
+            const numericGpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades) : 0;
+            const gpa = numericGpa.toFixed(2);
             const passedText = `${totalPassedCount} / ${totalSubjectsCount}`;
             const percentage = totalSubjectsCount > 0 ? Math.round((totalPassedCount / totalSubjectsCount) * 100) : 0;
 
-            document.getElementById('stat-gpa').textContent = gpa;
+            if (animate) {
+                animateStatNumber(document.getElementById('stat-gpa'), numericGpa, 2);
+                animateStatNumber(document.getElementById('stat-percent'), percentage, 0, '%');
+                animateStatNumber(document.getElementById('float-gpa'), numericGpa, 2);
+                animateStatNumber(document.getElementById('float-percent'), percentage, 0, '%');
+            } else {
+                document.getElementById('stat-gpa').textContent = gpa;
+                document.getElementById('stat-percent').textContent = `${percentage}%`;
+                document.getElementById('float-gpa').textContent = gpa;
+                document.getElementById('float-percent').textContent = `${percentage}%`;
+            }
+
             document.getElementById('stat-passed').textContent = passedText;
-            document.getElementById('stat-percent').textContent = `${percentage}%`;
             document.getElementById('stat-progress-bar').style.width = `${percentage}%`;
 
-            document.getElementById('float-gpa').textContent = gpa;
             document.getElementById('float-passed').textContent = passedText;
-            document.getElementById('float-percent').textContent = `${percentage}%`;
             document.getElementById('float-progress-bar').style.width = `${percentage}%`;
 
             lucide.createIcons();
