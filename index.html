@@ -835,8 +835,7 @@
                     { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
                     { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
                     { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] },
-                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true },
-                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], isPassFail: true }
+                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true }
                 ]
             },
             {
@@ -869,7 +868,9 @@
                     { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
                     { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] },
                     { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] },
-                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }
+                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }.
+                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], minPassed: 20, isPassFail: true }
+
                 ]
             }
         ];
@@ -986,13 +987,23 @@
             let totalPassedCount = 0;
             let totalSubjectsCount = 0;
 
+            // Contar cuántas materias hay aprobadas en total antes de dibujar las tarjetas
+            let globalPassedCount = 0;
+            curriculumData.forEach(g => {
+                g.subjects.forEach(s => {
+                    if (isSubjectPassed(s.id)) globalPassedCount++;
+                });
+            });
+
             container.innerHTML = curriculumData.map(group => {
                 const yStyle = yearStyles[group.year];
 
                 const cardsHtml = group.subjects.map(sub => {
                     totalSubjectsCount++;
                     const passed = isSubjectPassed(sub.id);
-                    const unlocked = sub.prereqs.every(reqId => isSubjectPassed(reqId));
+                    const meetsPrereqs = sub.prereqs.every(reqId => isSubjectPassed(reqId));
+                    const meetsMinPassed = !sub.minPassed || globalPassedCount >= sub.minPassed;
+                    const unlocked = meetsPrereqs && meetsMinPassed;
 
                     if (passed) {
                         totalPassedCount++;
@@ -1018,11 +1029,16 @@
                         inputBorderClass = 'border-neonCyan/40';
                         statusBadge = `<span class="text-[10px] font-mono text-neonCyan bg-neonCyan/10 border border-neonCyan/40 px-1.5 py-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-ping"></span> HABILITADA</span>`;
                     } else {
-                        const missing = sub.prereqs
+                        const missingList = sub.prereqs
                             .filter(reqId => !isSubjectPassed(reqId))
-                            .map(reqId => subjectCodeMap[reqId])
-                            .join(', ');
-                        statusBadge = `<span class="text-[10px] font-mono text-gray-500 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Req: ${missing}</span>`;
+                            .map(reqId => subjectCodeMap[reqId]);
+
+                        if (sub.minPassed && globalPassedCount < sub.minPassed) {
+                            const faltan = sub.minPassed - globalPassedCount;
+                            missingList.push(`${faltan} ${faltan === 1 ? 'materia' : 'materias'} (${globalPassedCount}/${sub.minPassed})`);
+                        }
+
+                        statusBadge = `<span class="text-[10px] font-mono text-gray-500 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0"></i> Req: ${missingList.join(', ')}</span>`;
                     }
 
                     let inputHtml = '';
