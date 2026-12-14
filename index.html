@@ -94,6 +94,14 @@
             background-attachment: fixed;
         }
 
+        /* Deslizamiento de pestaña con efecto velocidad y afterimage */
+        #tab-slider {
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #tab-afterimage {
+            transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1), width 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms ease;
+        }
+
         #curriculum-container {
             position: relative;
         }
@@ -615,14 +623,24 @@
                 </span>
             </div>
 
-            <!-- Pestañas de Selección de Plan -->
-            <div class="relative flex items-end border-b border-neonYellow font-mono text-xs select-none pt-1">
+            <!-- Pestañas de Selección de Plan (Con Deslizamiento y Afterimage) -->
+            <div id="plan-tabs-wrapper" class="relative flex items-end border-b border-neonYellow font-mono text-xs select-none pt-1">
+                <!-- Estela fantasma (Afterimage) -->
+                <div id="tab-afterimage"
+                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow/50 bg-neonYellow/15 shadow-[0_0_14px_rgba(245,254,0,0.45)] pointer-events-none opacity-0 z-0">
+                </div>
+
+                <!-- Caja activa que se desliza y tapa la línea inferior -->
+                <div id="tab-slider"
+                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow bg-[#0f121c] pointer-events-none z-10">
+                </div>
+
                 <button id="tab-2011" onclick="switchPlan('2011')"
-                        class="px-4 py-2 border border-b-0 border-transparent bg-transparent text-gray-400 hover:text-white transition-colors duration-200 relative z-10">
+                        class="px-4 py-2 bg-transparent text-gray-400 hover:text-white transition-colors duration-150 relative z-20">
                     Plan 2011
                 </button>
                 <button id="tab-2024" onclick="switchPlan('2024')"
-                        class="px-4 py-2 border border-b-0 border-neonYellow bg-[#0f121c] text-neonYellow font-bold transition-colors duration-200 relative -mb-px z-10">
+                        class="px-4 py-2 bg-transparent text-neonYellow font-bold transition-colors duration-150 relative z-20">
                     Plan 2024
                 </button>
             </div>
@@ -1116,25 +1134,60 @@
             if (activePlan === planKey) return;
             activePlan = planKey;
             localStorage.setItem('joulescod_unlp_active_plan', planKey);
-            updatePlanTabsUI();
+            updatePlanTabsUI(true);
             renderCurriculum(true);
         }
 
-        function updatePlanTabsUI() {
+        let afterimageTimer = null;
+
+        function updatePlanTabsUI(animateTrail = false) {
             const tab2011 = document.getElementById('tab-2011');
             const tab2024 = document.getElementById('tab-2024');
+            const slider = document.getElementById('tab-slider');
+            const afterimage = document.getElementById('tab-afterimage');
 
-            const activeClasses = "px-4 py-2 border border-b-0 border-neonYellow bg-[#0f121c] text-neonYellow font-bold transition-all duration-200 relative -mb-px z-10";
-            const inactiveClasses = "px-4 py-2 border border-b-0 border-transparent bg-transparent text-gray-400 hover:text-white transition-all duration-200 relative";
+            const activeTab = activePlan === '2011' ? tab2011 : tab2024;
+            const inactiveTab = activePlan === '2011' ? tab2024 : tab2011;
 
-            if (activePlan === '2011') {
-                tab2011.className = activeClasses;
-                tab2024.className = inactiveClasses;
-            } else {
-                tab2024.className = activeClasses;
-                tab2011.className = inactiveClasses;
+            activeTab.className = "px-4 py-2 bg-transparent text-neonYellow font-bold transition-colors duration-150 relative z-20";
+            inactiveTab.className = "px-4 py-2 bg-transparent text-gray-400 hover:text-white transition-colors duration-150 relative z-20";
+
+            const targetLeft = activeTab.offsetLeft;
+            const targetWidth = activeTab.offsetWidth;
+
+            if (!animateTrail) {
+                slider.style.transition = 'none';
+                afterimage.style.transition = 'none';
+                slider.style.transform = `translateX(${targetLeft}px)`;
+                slider.style.width = `${targetWidth}px`;
+                afterimage.style.transform = `translateX(${targetLeft}px)`;
+                afterimage.style.width = `${targetWidth}px`;
+                afterimage.style.opacity = '0';
+
+                requestAnimationFrame(() => {
+                    slider.style.transition = '';
+                    afterimage.style.transition = '';
+                });
+                return;
             }
+
+            // Encender la estela fantasma con ligero retraso respecto al slider principal
+            clearTimeout(afterimageTimer);
+            afterimage.style.opacity = '1';
+            slider.style.transform = `translateX(${targetLeft}px)`;
+            slider.style.width = `${targetWidth}px`;
+
+            requestAnimationFrame(() => {
+                afterimage.style.transform = `translateX(${targetLeft}px)`;
+                afterimage.style.width = `${targetWidth}px`;
+            });
+
+            afterimageTimer = setTimeout(() => {
+                afterimage.style.opacity = '0';
+            }, 180);
         }
+
+        window.addEventListener('resize', () => updatePlanTabsUI(false));
 
         // Controlar aparición del HUD lateral cuando el encabezado del Plan queda arriba fuera de pantalla
         function setupFloatingHud() {
