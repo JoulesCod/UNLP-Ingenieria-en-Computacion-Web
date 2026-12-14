@@ -530,10 +530,10 @@
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                         <i data-lucide="graduation-cap" class="w-5 h-5 text-neonCyan"></i>
-                        <span>PLAN DE ESTUDIOS & CORRELATIVAS</span>
+                        <span>PLAN DE ESTUDIOS 2024 & CORRELATIVAS</span>
                     </h2>
                     <p class="text-xs text-gray-400 font-mono mt-1">
-                        Ingresá tus notas finales (≥ 4) para iluminar las materias habilitadas y calcular tu promedio.
+                        Ingresá tus notas finales (≥ 4) para iluminar las materias habilitadas y calcular tu promedio, por si tu plan no es el de 2024 permití poner tu nota aunque la materia no figure como habilitada.
                     </p>
                 </div>
 
@@ -764,112 +764,112 @@
                 period: "CURSO INTRODUCTORIO",
                 year: 0,
                 subjects: [
-                    { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [] },
-                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [] }
+                    { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20Pi" },
+                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "" }
                 ]
             },
             {
                 period: "1º AÑO — 1º SEMESTRE",
                 year: 1,
                 subjects: [
-                    { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"] },
-                    { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"] },
-                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"] }
+                    { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A" },
+                    { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I" },
+                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
                 ]
             },
             {
                 period: "1º AÑO — 2º SEMESTRE",
                 year: 1,
                 subjects: [
-                    { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"] },
-                    { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"] },
-                    { id: "p2", code: "P2", name: "Programación 2", prereqs: ["p1"] }
+                    { id: "mate_b", code: "Mate B", name: "Matemática B", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20B" },
+                    { id: "f1", code: "F1", name: "Física 1", prereqs: ["mate_a"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20I" },
+                    { id: "p2", code: "P2", name: "Programación 2", prereqs: ["p1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20II%20" }
                 ]
             },
             {
                 period: "2º AÑO — 1º SEMESTRE",
                 year: 2,
                 subjects: [
-                    { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [] },
-                    { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"] },
-                    { id: "p3", code: "P3", name: "Programación 3", prereqs: ["p2"] },
-                    { id: "tl1", code: "TL1", name: "Taller de Lenguajes 1", prereqs: ["p2"] },
-                    { id: "arqui", code: "Arqui", name: "Arquitectura en Computadoras", prereqs: ["fac"] }
+                    { id: "ingles", code: "Inglés", name: "Prueba de Suficiencia de Inglés", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Prueba%20de%20Suficiencia%20de%20Ingl%C3%A9s%20(Z1001)" },
+                    { id: "mate_c", code: "Mate C", name: "Matemática C", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20C" },
+                    { id: "p3", code: "P3", name: "Programación 3", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20III" },
+                    { id: "tl1", code: "TL1", name: "Taller de Lenguajes 1", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20I%20" },
+                    { id: "arqui", code: "Arqui", name: "Arquitectura en Computadoras", prereqs: ["fac"], url: "https://github.com/JoulesCod/UNLP/tree/main/Arquitecturas%20de%20Computadoras%20(ACIC%20-%20CAC)%20" }
                 ]
             },
             {
                 period: "2º AÑO — 2º SEMESTRE",
                 year: 2,
                 subjects: [
-                    { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"] },
-                    { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"] },
-                    { id: "cso", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["p2", "arqui"] },
-                    { id: "tl2", code: "TL2", name: "Taller de Lenguajes 2", prereqs: ["tl1"] }
+                    { id: "mate_d", code: "Mate D", name: "Matemática D", prereqs: ["mate_c"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20D" },
+                    { id: "f2", code: "F2", name: "Física 2", prereqs: ["f1", "mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20II" },
+                    { id: "cso", code: "CSO", name: "Conceptos de Sistemas Operativos", prereqs: ["p2", "arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)" },
+                    { id: "tl2", code: "TL2", name: "Taller de Lenguajes 2", prereqs: ["tl1"], url: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20II" }
                 ]
             },
             {
                 period: "3º AÑO — 1º SEMESTRE",
                 year: 3,
                 subjects: [
-                    { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"] },
-                    { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"] },
-                    { id: "proba", code: "Proba", name: "Probabilidades y Estadística", prereqs: ["mate_b"] },
-                    { id: "cbd", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["p2"] }
+                    { id: "ee", code: "EE", name: "Electrónica y Electrotecnia", prereqs: ["mate_c", "f2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia" },
+                    { id: "idl", code: "IDL", name: "Introducción a Diseño Lógico", prereqs: ["arqui"], url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)" },
+                    { id: "proba", code: "Proba", name: "Probabilidades y Estadística", prereqs: ["mate_b"], url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" },
+                    { id: "cbd", code: "CBD", name: "Conceptos de Bases de Datos", prereqs: ["p2"], url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)" }
                 ]
             },
             {
                 period: "3º AÑO — 2º SEMESTRE",
                 year: 3,
                 subjects: [
-                    { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] },
-                    { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] },
-                    { id: "ta", code: "TA", name: "Taller de Arquitectura", prereqs: ["idl"] },
-                    { id: "ing_s", code: "Ing S", name: "Ingeniería de Software", prereqs: ["p2"] }
+                    { id: "ips", code: "IPS", name: "Introducción al Procesamiento de Señales", prereqs: ["mate_d"] }, //AGREGO URLCUANDO LA CURSE
+                    { id: "rd1", code: "RD1", name: "Redes de Datos 1", prereqs: ["cso"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "ta", code: "TA", name: "Taller de Arquitectura", prereqs: ["idl"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "ing_s", code: "Ing S", name: "Ingeniería de Software", prereqs: ["p2"] } //AGREGO URL CUANDO LA CURSE
                 ]
             },
             {
                 period: "4º AÑO — 1º SEMESTRE",
                 year: 4,
                 subjects: [
-                    { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] },
-                    { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
-                    { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
-                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] },
-                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true }
+                    { id: "ins_c", code: "Ins y C", name: "Instrumentación y Control", prereqs: ["ee", "ips"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
                 ]
             },
             {
                 period: "4º AÑO — 2º SEMESTRE",
                 year: 4,
                 subjects: [
-                    { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] },
-                    { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] },
-                    { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] },
-                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] },
-                    { id: "afc2", code: "AFC 2", name: "Actividades de Formación Complementaria 2", prereqs: [], isPassFail: true }
+                    { id: "tp1", code: "TP1", name: "Taller de Proyecto 1", prereqs: ["cdm", "ing_s"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "bd", code: "BD", name: "Bases de Datos", prereqs: ["cbd"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "rd2", code: "RD2", name: "Redes de Datos 2", prereqs: ["rd1"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "str", code: "STR", name: "Sistemas de Tiempo Real", prereqs: ["ing_s", "cyp"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "afc2", code: "AFC 2", name: "Actividades de Formación Complementaria 2", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
                 ]
             },
             {
                 period: "5º AÑO — 1º SEMESTRE",
                 year: 5,
                 subjects: [
-                    { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
-                    { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
-                    { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] },
-                    { id: "optativa1", code: "Optativa1", name: "Optativa 1", prereqs: [] },
-                    { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true }
+                    { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "optativa1", code: "Optativa1", name: "Optativa 1", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true } //AGREGO URL CUANDO LA CURSE
                 ]
             },
             {
                 period: "5º AÑO — 2º SEMESTRE",
                 year: 5,
                 subjects: [
-                    { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] },
-                    { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
-                    { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] },
-                    { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] },
-                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true },
-                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], minPassed: 20, isPassFail: true }
+                    { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] }, //AGREGO URL CUANDO LA CURSE
+                    { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }, //AGREGO URL CUANDO LA CURSE
+                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], minPassed: 20, isPassFail: true } //AGREGO URL CUANDO LA CURSE
 
                 ]
             }
@@ -1062,14 +1062,22 @@
                         `;
                     }
 
+                    const titleHtml = sub.url
+                        ? `<a href="${sub.url}" target="_blank" rel="noopener noreferrer" 
+                              class="group/link inline-flex items-start gap-1 text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} hover:text-neonCyan transition-colors leading-snug mt-0.5">
+                               <span>${sub.name}</span>
+                               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all mt-0.5"></i>
+                           </a>`
+                        : `<h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
+                               ${sub.name}
+                           </h4>`;
+
                     return `
                         <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <span class="text-[10px] font-mono ${passed ? yStyle.text : 'text-gray-400'} font-bold tracking-wider">${sub.code}</span>
-                                    <h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
-                                        ${sub.name}
-                                    </h4>
+                                    ${titleHtml}
                                 </div>
                             </div>
                             <div class="flex items-center justify-between pt-2 border-t border-gray-800/60 gap-2">
