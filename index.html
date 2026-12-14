@@ -6,31 +6,23 @@
     <meta name="description" content="GitHub de apuntes, parciales resueltos y guías de TP para Ingeniería en Computación de la Universidad Nacional de La Plata (UNLP).">
     <meta name="author" content="JoulesCod">
 
-    <!-- Open Graph / Redes Sociales (para que al mandar el link por WhatsApp aparezca lindo con tarjeta) -->
+    <!-- Open Graph / Redes Sociales -->
     <meta property="og:title" content="JoulesCod // UNLP Hub - Material de Ingeniería e Informática UNLP">
     <meta property="og:description" content="Apuntes, recomendaciones, parciales resueltos de Ingeniería en Computación UNLP.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://joulescod.github.io/UNLP/">
 
-    <!-- Google Favicon (Prioridad para los motores de búsqueda) -->
+    <!-- Google Favicon -->
     <link rel="shortcut icon" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png" type="image/png">
     <link rel="icon" type="image/png" sizes="192x192" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
     
-    <!-- Favicon secundario para navegadores (Flor de Cerezo 🌸) -->
+    <!-- Favicon secundario para navegadores (Flor de Cerezo) -->
     <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🌸</text></svg>">
     <link rel="apple-touch-icon" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png"> 
-    
-
-    <!-- Reemplazá tus líneas de favicons por estas 3 exactas 
-    <link rel="icon" type="image/png" sizes="192x192" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
-    <link rel="shortcut icon" type="image/png" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
-    <link rel="apple-touch-icon" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
-    -->
     
     <!-- Canonical -->
     <link rel="canonical" href="https://joulescod.github.io/UNLP/">
 
-    
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
         {
@@ -47,7 +39,6 @@
         "educationalCredentialAwarded": "Ingeniería en Computación"
         }
     </script>
-
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -149,8 +140,6 @@
             transform: translateY(-2px);
         }
 
-
-        
         /* Estilos para el Plan de Estudios Interactivo */
         .subject-unlocked {
             border-color: rgba(5, 217, 232, 0.65);
@@ -203,9 +192,6 @@
             -moz-appearance: textfield;
         }
 
-
-        
-
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -229,10 +215,7 @@
       "url": "https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/"
     }
     </script>
-    
 </head>
-
-
     
 <body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-neonSalmon selection:text-black relative">
 
@@ -243,6 +226,41 @@
             <span class="text-gray-400">[SYSTEM]:</span> <span id="toast-message" class="text-white font-bold">¡Copiado al portapapeles!</span>
         </div>
     </div>
+
+    <!-- HUD FLOTANTE LATERAL (Aparece al scrollear debajo del encabezado del Plan de Estudios) -->
+    <aside id="floating-stats-hud"
+           class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 shadow-cyber-card cyber-corner font-mono w-32 sm:w-36 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-gray-800 pb-1.5">
+            <span class="text-[9px] text-neonCyan font-bold tracking-widest flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span> HUD
+            </span>
+            <button onclick="document.getElementById('plan-estudios-section').scrollIntoView({ behavior: 'smooth' })"
+                    title="Volver arriba del plan"
+                    class="text-gray-400 hover:text-neonSalmon transition-colors">
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <div class="bg-black/80 border border-neonCyan/30 px-2.5 py-1.5">
+            <div class="text-[9px] text-gray-400">PROMEDIO</div>
+            <div id="float-gpa" class="text-sm sm:text-base font-extrabold text-neonCyan leading-tight">0.00</div>
+        </div>
+
+        <div class="bg-black/80 border border-neonSalmon/30 px-2.5 py-1.5">
+            <div class="text-[9px] text-gray-400">APROBADAS</div>
+            <div id="float-passed" class="text-sm sm:text-base font-extrabold text-neonSalmon leading-tight">0 / 42</div>
+        </div>
+
+        <div class="bg-black/80 border border-neonYellow/30 px-2.5 py-1.5 space-y-1">
+            <div class="flex items-center justify-between">
+                <span class="text-[9px] text-gray-400">AVANCE</span>
+                <span id="float-percent" class="text-xs font-extrabold text-neonYellow leading-none">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-gray-900 border border-gray-800 overflow-hidden">
+                <div id="float-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon via-neonYellow to-neonCyan transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </aside>
 
     <!-- Main Container -->
     <main class="w-full max-w-4xl mx-auto space-y-6 my-auto z-10">
@@ -503,13 +521,11 @@
             </div>
         </section>
 
-
-        
         <!-- Plan de Estudios Interactivo & Calculadora de Promedio -->
         <section class="bg-cyberCard border border-cyberBorder p-5 sm:p-6 space-y-6 cyber-corner" id="plan-estudios-section">
             
             <!-- Header del Plan con Stats en Tiempo Real -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-800 pb-4">
+            <div id="plan-stats-header" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-800 pb-4">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                         <i data-lucide="graduation-cap" class="w-5 h-5 text-neonCyan"></i>
@@ -520,7 +536,7 @@
                     </p>
                 </div>
 
-                <!-- Panel de Métricas (Promedio, Aprobadas, Reset) -->
+                <!-- Panel de Métricas (Promedio, Aprobadas, Progreso %, Reset) -->
                 <div class="flex flex-wrap items-center gap-3 font-mono">
                     <div class="bg-black/90 border border-neonCyan/40 px-3.5 py-2 flex flex-col">
                         <span class="text-[10px] text-gray-400">PROMEDIO</span>
@@ -528,7 +544,17 @@
                     </div>
                     <div class="bg-black/90 border border-neonSalmon/40 px-3.5 py-2 flex flex-col">
                         <span class="text-[10px] text-gray-400">APROBADAS</span>
-                        <span id="stat-passed" class="text-lg font-extrabold text-neonSalmon leading-tight">0 / 36</span>
+                        <span id="stat-passed" class="text-lg font-extrabold text-neonSalmon leading-tight">0 / 42</span>
+                    </div>
+                    <!-- Cuadradito de Porcentaje + Barrita -->
+                    <div class="bg-black/90 border border-neonYellow/40 px-3.5 py-2 flex flex-col min-w-[115px] justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] text-gray-400">PROGRESO</span>
+                            <span id="stat-percent" class="text-sm font-extrabold text-neonYellow leading-tight">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-900 border border-gray-800 mt-1.5 overflow-hidden">
+                            <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon via-neonYellow to-neonCyan transition-all duration-300" style="width: 0%"></div>
+                        </div>
                     </div>
                     <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas"
                             class="px-3 py-2.5 bg-black border border-gray-800 hover:border-neonPink hover:text-neonPink text-gray-400 text-xs transition-colors flex items-center gap-1.5">
@@ -556,8 +582,6 @@
                 <!-- Renderizado dinámico por JS -->
             </div>
         </section>
-
-        
 
     </main>
 
@@ -690,28 +714,28 @@
                 category: "3yo",
                 tags: ["3º Año - 1° semestre", "Circuitos", "Campo Electrico, Magnetico", "Electro"],
                 path: "3er-Año/Electro",
-                url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia" // MODIF A PAG WEB
+                url: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia"
             },
             {
                 title: "Conceptos de Bases de Datos",
                 category: ["3yo", "prog"],
                 tags: ["3º Año - 1° semestre", "Pascal", "Árboles", "hashing"],
                 path: "3er-Año/CBD",
-                url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)" // MODIF A PAG WEB
+                url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20Bases%20de%20Datos%20(CBD)"
             },
             {
                 title: "Introducción al Diseño Lógico",
                 category: "3yo",
                 tags: ["3º Año - 1° semestre", "IDL", "circuitos lógicos", "estilo FAC"],
                 path: "3er-Año/IDL",
-                url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)" // MODIF A PAG WEB
+                url: "https://github.com/JoulesCod/UNLP/tree/main/Introducci%C3%B3n%20al%20Dise%C3%B1o%20L%C3%B3gico%20(IDL)"
             },
             {
                 title: "Probabilidades y Estadística",
                 category: "3yo",
                 tags: ["3º Año - 1° semestre", "Proba"],
                 path: "3er-Año/Proba",
-                url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)" // MODIF A PAG WEB
+                url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)"
             },
 
             // Parciales 
@@ -723,7 +747,6 @@
                 url: "https://github.com/JoulesCod/UNLP/tree/main"
             }
         ];
-
 
         // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
         const yearStyles = {
@@ -811,9 +834,8 @@
                     { id: "cdm", code: "CDM", name: "Circuitos Digitales y Microcontroladores", prereqs: ["ta"] },
                     { id: "cyp", code: "CyP", name: "Concurrencia y Paralelismo", prereqs: ["cso", "tl2"] },
                     { id: "eco_e", code: "Eco y E", name: "Economía y Emprendedorismo", prereqs: ["mate_c"] },
-                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true }
-                    { id: "pps", code: "PPS", name: "Prácticas Profecionales Supervisadas", prereqs: [], isPassFail: true }
-
+                    { id: "afc1", code: "AFC 1", name: "Actividades de Formación Complementaria 1", prereqs: [], isPassFail: true },
+                    { id: "pps", code: "PPS", name: "Prácticas Profesionales Supervisadas", prereqs: [], isPassFail: true }
                 ]
             },
             {
@@ -834,7 +856,7 @@
                     { id: "arqui_c", code: "Arqui C", name: "Introducción a la Arqui de Compu Cuánticas", prereqs: ["tp1"] },
                     { id: "sdp", code: "SDP", name: "Sistemas Distribuidos y Paralelos", prereqs: ["cyp"] },
                     { id: "legales", code: "Legales", name: "Aspectos Legales de la Ing. Informática", prereqs: ["eco_e"] },
-                    { id: "optativa1", code: "Optativa1", name: "Optativa1", prereqs: [] },
+                    { id: "optativa1", code: "Optativa1", name: "Optativa 1", prereqs: [] },
                     { id: "afc3", code: "AFC 3", name: "Actividades de Formación Complementaria 3", prereqs: [], isPassFail: true }
                 ]
             },
@@ -844,7 +866,7 @@
                 subjects: [
                     { id: "tp2", code: "TP2", name: "Taller de Proyecto 2", prereqs: ["ing_s"] },
                     { id: "prog_c", code: "Prog C", name: "Introducción a la Programación Cuántica", prereqs: ["ing_s", "arqui_c"] },
-                    { id: "optativa2", code: "Optativa2", name: "Optativa2", prereqs: [] },
+                    { id: "optativa2", code: "Optativa2", name: "Optativa 2", prereqs: [] },
                     { id: "electiva", code: "Hum.", name: "Electiva Humanística", prereqs: [] },
                     { id: "afc4", code: "AFC 4", name: "Actividades de Formación Complementaria 4", prereqs: [], isPassFail: true }
                 ]
@@ -871,6 +893,7 @@
 
             renderResources();
             renderCurriculum();
+            setupFloatingHud();
 
             searchInput.addEventListener('input', (e) => {
                 const query = e.target.value;
@@ -895,6 +918,31 @@
                 });
             });
         });
+
+        // Controlar aparición del HUD lateral cuando el encabezado del Plan queda arriba fuera de pantalla
+        function setupFloatingHud() {
+            const headerEl = document.getElementById('plan-stats-header');
+            const planSection = document.getElementById('plan-estudios-section');
+            const hud = document.getElementById('floating-stats-hud');
+
+            const toggleHud = () => {
+                if (!headerEl || !planSection || !hud) return;
+                const headerRect = headerEl.getBoundingClientRect();
+                const sectionRect = planSection.getBoundingClientRect();
+                const shouldShow = headerRect.bottom < 20 && sectionRect.bottom > 180;
+
+                if (shouldShow) {
+                    hud.classList.remove('opacity-0', 'translate-x-12', 'pointer-events-none');
+                    hud.classList.add('opacity-100', 'translate-x-0');
+                } else {
+                    hud.classList.remove('opacity-100', 'translate-x-0');
+                    hud.classList.add('opacity-0', 'translate-x-12', 'pointer-events-none');
+                }
+            };
+
+            window.addEventListener('scroll', toggleHud, { passive: true });
+            toggleHud();
+        }
 
         function isSubjectPassed(id) {
             const val = savedGrades[id];
@@ -1027,15 +1075,23 @@
                 `;
             }).join('');
 
-            // Actualizar contadores superiores (ahora son 41 instancias en total: 37 con nota + 4 AFC)
+            // Actualizar contadores superiores y HUD flotante
             const gpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades).toFixed(2) : '0.00';
+            const passedText = `${totalPassedCount} / ${totalSubjectsCount}`;
+            const percentage = totalSubjectsCount > 0 ? Math.round((totalPassedCount / totalSubjectsCount) * 100) : 0;
+
             document.getElementById('stat-gpa').textContent = gpa;
-            document.getElementById('stat-passed').textContent = `${totalPassedCount} / ${totalSubjectsCount}`;
+            document.getElementById('stat-passed').textContent = passedText;
+            document.getElementById('stat-percent').textContent = `${percentage}%`;
+            document.getElementById('stat-progress-bar').style.width = `${percentage}%`;
+
+            document.getElementById('float-gpa').textContent = gpa;
+            document.getElementById('float-passed').textContent = passedText;
+            document.getElementById('float-percent').textContent = `${percentage}%`;
+            document.getElementById('float-progress-bar').style.width = `${percentage}%`;
 
             lucide.createIcons();
         }
-
-
 
         function renderResources() {
             const listContainer = document.getElementById('resources-list');
