@@ -273,10 +273,12 @@
         </div>
     </div>
 
-    <!-- HUD FLOTANTE LATERAL (Aparece al scrollear debajo del encabezado del Plan de Estudios) -->
+    <!-- HUD FLOTANTE LATERAL (Arrastrable con mouse o táctil) -->
     <aside id="floating-stats-hud"
-           class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 shadow-cyber-card cyber-corner font-mono w-32 sm:w-36 space-y-2.5">
-        <div class="flex items-center justify-between border-b border-gray-800 pb-1.5">
+           class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 shadow-cyber-card cyber-corner font-mono w-32 sm:w-36 space-y-2.5 select-none">
+        <div id="floating-hud-handle"
+             title="Arrastrar panel de estadísticas"
+             class="flex items-center justify-between border-b border-gray-800 pb-1.5 cursor-grab active:cursor-grabbing touch-none">
             <span class="text-[9px] text-neonCyan font-bold tracking-widest flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span> STATS
             </span>
@@ -1194,6 +1196,12 @@
             const headerEl = document.getElementById('plan-stats-header');
             const planSection = document.getElementById('plan-estudios-section');
             const hud = document.getElementById('floating-stats-hud');
+            const handle = document.getElementById('floating-hud-handle');
+
+            let hasCustomPos = false;
+            let isDragging = false;
+            let offsetX = 0;
+            let offsetY = 0;
 
             const toggleHud = () => {
                 if (!headerEl || !planSection || !hud) return;
@@ -1202,13 +1210,74 @@
                 const shouldShow = headerRect.bottom < 20 && sectionRect.bottom > 180;
 
                 if (shouldShow) {
-                    hud.classList.remove('opacity-0', 'translate-x-12', 'pointer-events-none');
-                    hud.classList.add('opacity-100', 'translate-x-0');
+                    hud.classList.remove('opacity-0', 'pointer-events-none');
+                    hud.classList.add('opacity-100');
+                    if (!hasCustomPos) {
+                        hud.classList.remove('translate-x-12');
+                        hud.classList.add('translate-x-0');
+                    }
                 } else {
-                    hud.classList.remove('opacity-100', 'translate-x-0');
-                    hud.classList.add('opacity-0', 'translate-x-12', 'pointer-events-none');
+                    hud.classList.remove('opacity-100');
+                    hud.classList.add('opacity-0', 'pointer-events-none');
+                    if (!hasCustomPos) {
+                        hud.classList.remove('translate-x-0');
+                        hud.classList.add('translate-x-12');
+                    }
                 }
             };
+
+            handle.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+
+                isDragging = true;
+                const rect = hud.getBoundingClientRect();
+
+                // Fijar coordenadas explícitas left/top la primera vez que se arrastra
+                if (!hasCustomPos) {
+                    hasCustomPos = true;
+                    hud.style.left = `${rect.left}px`;
+                    hud.style.top = `${rect.top}px`;
+                    hud.style.right = 'auto';
+                    hud.classList.remove('-translate-y-1/2', 'translate-x-0', 'translate-x-12');
+                }
+
+                hud.classList.remove('transition-all', 'duration-300');
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                handle.setPointerCapture(e.pointerId);
+            });
+
+            handle.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const maxX = window.innerWidth - hud.offsetWidth - 8;
+                const maxY = window.innerHeight - hud.offsetHeight - 8;
+                const nextX = Math.max(8, Math.min(e.clientX - offsetX, maxX));
+                const nextY = Math.max(8, Math.min(e.clientY - offsetY, maxY));
+
+                hud.style.left = `${nextX}px`;
+                hud.style.top = `${nextY}px`;
+            });
+
+            const stopDrag = (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                hud.classList.add('transition-all', 'duration-300');
+                if (handle.hasPointerCapture(e.pointerId)) {
+                    handle.releasePointerCapture(e.pointerId);
+                }
+            };
+
+            handle.addEventListener('pointerup', stopDrag);
+            handle.addEventListener('pointercancel', stopDrag);
+
+            // Reajustar dentro de pantalla si se achica la ventana
+            window.addEventListener('resize', () => {
+                if (!hasCustomPos) return;
+                const maxX = window.innerWidth - hud.offsetWidth - 8;
+                const maxY = window.innerHeight - hud.offsetHeight - 8;
+                hud.style.left = `${Math.max(8, Math.min(parseFloat(hud.style.left) || 0, maxX))}px`;
+                hud.style.top = `${Math.max(8, Math.min(parseFloat(hud.style.top) || 0, maxY))}px`;
+            });
 
             window.addEventListener('scroll', toggleHud, { passive: true });
             toggleHud();
