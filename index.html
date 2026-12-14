@@ -751,12 +751,12 @@
 
         // DATOS DEL PLAN DE ESTUDIOS Y CORRELATIVAS (Ingeniería en Computación UNLP)
         const yearStyles = {
-            0: { card: 'approved-y0', text: 'text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
-            1: { card: 'approved-y1', text: 'text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
-            2: { card: 'approved-y2', text: 'text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', inputBorder: 'border-[#a855f7]/60' },
-            3: { card: 'approved-y3', text: 'text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', inputBorder: 'border-[#10b981]/60' },
-            4: { card: 'approved-y4', text: 'text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', inputBorder: 'border-[#fb923c]/60' },
-            5: { card: 'approved-y5', text: 'text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
+            0: { card: 'approved-y0', text: 'text-[#ffd60a]', hoverText: 'hover:text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
+            1: { card: 'approved-y1', text: 'text-[#ff7a7a]', hoverText: 'hover:text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
+            2: { card: 'approved-y2', text: 'text-[#c084fc]', hoverText: 'hover:text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', inputBorder: 'border-[#a855f7]/60' },
+            3: { card: 'approved-y3', text: 'text-[#34d399]', hoverText: 'hover:text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', inputBorder: 'border-[#10b981]/60' },
+            4: { card: 'approved-y4', text: 'text-[#fb923c]', hoverText: 'hover:text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', inputBorder: 'border-[#fb923c]/60' },
+            5: { card: 'approved-y5', text: 'text-[#ff2a6d]', hoverText: 'hover:text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
         };
         
         const curriculumData = [
@@ -1064,7 +1064,7 @@
 
                     const titleHtml = sub.url
                         ? `<a href="${sub.url}" target="_blank" rel="noopener noreferrer" 
-                              class="block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} hover:text-neonCyan transition-colors duration-200 leading-snug mt-0.5 cursor-pointer">
+                              class="block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} ${yStyle.hoverText} transition-colors duration-200 leading-snug mt-0.5 cursor-pointer">
                                ${sub.name}
                            </a>`
                         : `<h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
