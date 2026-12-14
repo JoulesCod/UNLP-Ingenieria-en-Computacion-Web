@@ -765,7 +765,7 @@
                 year: 0,
                 subjects: [
                     { id: "mate_pi", code: "Mate Pi", name: "Matemática para Ingeniería", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20Pi" },
-                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "" }
+                    { id: "iai", code: "IAI", name: "Introducción a la Informática", prereqs: [], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
                 ]
             },
             {
@@ -774,7 +774,7 @@
                 subjects: [
                     { id: "mate_a", code: "Mate A", name: "Matemática A", prereqs: ["mate_pi"], url: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A" },
                     { id: "p1", code: "P1", name: "Programación 1", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I" },
-                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/IAI" }
+                    { id: "fac", code: "FAC", name: "Fundamentos de Arquitectura de Computadoras", prereqs: ["iai"], url: "https://github.com/JoulesCod/UNLP/tree/main/Fundamentos%20de%20Arquitectura%20de%20Computadoras%20(FAC)" }
                 ]
             },
             {
@@ -1064,7 +1064,7 @@
 
                     const titleHtml = sub.url
                         ? `<a href="${sub.url}" target="_blank" rel="noopener noreferrer" 
-                              class="block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} transition-colors leading-snug mt-0.5">
+                              class="block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} hover:text-neonCyan hover:drop-shadow-[0_0_8px_rgba(5,217,232,0.85)] transition-all duration-200 leading-snug mt-0.5 cursor-pointer">
                                ${sub.name}
                            </a>`
                         : `<h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
