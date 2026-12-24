@@ -453,36 +453,36 @@
 
     <!-- HUD FLOTANTE LATERAL (Arrastrable con mouse o táctil) -->
     <aside id="floating-stats-hud"
-           class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 shadow-cyber-card cyber-corner font-mono w-32 sm:w-36 space-y-2.5 select-none">
+           class="fixed right-2 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 sm:p-3.5 shadow-cyber-card cyber-corner font-mono w-36 sm:w-44 space-y-2.5 select-none">
         <div id="floating-hud-handle"
              title="Arrastrar panel de estadísticas"
              class="flex items-center justify-between border-b border-gray-800 pb-1.5 cursor-grab active:cursor-grabbing touch-none">
-            <span class="text-[9px] text-neonCyan font-bold tracking-widest flex items-center gap-1">
+            <span class="text-[10px] sm:text-xs text-neonCyan font-bold tracking-widest flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-neonCyan animate-pulse"></span> STATS
             </span>
             <button onclick="document.getElementById('plan-estudios-section').scrollIntoView({ behavior: 'smooth' })"
                     title="Volver arriba del plan"
                     class="text-gray-400 hover:text-neonSalmon transition-colors">
-                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                <i data-lucide="arrow-up" class="w-4 h-4"></i>
             </button>
         </div>
 
         <div class="bg-black/80 border border-neonCyan/30 px-2.5 py-1.5">
-            <div class="text-[9px] text-gray-400">PROMEDIO</div>
-            <div id="float-gpa" class="text-sm sm:text-base font-extrabold text-neonCyan leading-tight">0.00</div>
+            <div class="text-[10px] sm:text-xs text-gray-400">PROMEDIO</div>
+            <div id="float-gpa" class="text-base sm:text-xl font-extrabold text-neonCyan leading-tight">0.00</div>
         </div>
 
         <div class="bg-black/80 border border-neonSalmon/30 px-2.5 py-1.5">
-            <div class="text-[9px] text-gray-400">APROBADAS</div>
-            <div id="float-passed" class="text-sm sm:text-base font-extrabold text-neonSalmon leading-tight">0 / 42</div>
+            <div class="text-[10px] sm:text-xs text-gray-400">APROBADAS</div>
+            <div id="float-passed" class="text-base sm:text-xl font-extrabold text-neonSalmon leading-tight">0 / 42</div>
         </div>
 
         <div class="bg-black/80 border border-neonCyan/30 px-2.5 py-1.5 space-y-1">
             <div class="flex items-center justify-between">
-                <span class="text-[9px] text-gray-400">AVANCE</span>
-                <span id="float-percent" class="text-xs font-extrabold text-neonYellow leading-none">0%</span>
+                <span class="text-[10px] sm:text-xs text-gray-400">AVANCE</span>
+                <span id="float-percent" class="text-sm sm:text-base font-extrabold text-neonYellow leading-none">0%</span>
             </div>
-            <div class="w-full h-1.5 bg-gray-900 border border-gray-800 overflow-hidden">
+            <div class="w-full h-2 bg-gray-900 border border-gray-800 overflow-hidden">
                 <div id="float-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon to-neonCyan transition-all duration-300" style="width: 0%"></div>
             </div>
         </div>
@@ -503,6 +503,10 @@
                 <span>DEV: JoulesCod</span>
                 <span class="text-gray-600">•</span>
                 <span>ARGENTINA</span>
+                <button type="button" id="sound-toggle" class="p-1 text-neonCyan hover:text-neonSalmon transition-colors">
+                    <span class="sound-on"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
+                    <span class="sound-off hidden"><i data-lucide="volume-x" class="w-4 h-4"></i></span>
+                </button>
             </div>
         </div>
 
@@ -861,6 +865,128 @@
             class="mt-8 mb-2 px-4 py-2.5 font-mono text-xs text-gray-400 border border-gray-800 hover:border-neonPink hover:text-neonPink transition-colors z-10">
         ABANDONAR JUEGO (dejar la carrera)
     </button>
+
+    <!-- Sonidos (se generan en el navegador, no hay archivos de audio) -->
+    <script>
+        const SOUND_KEY = 'joulescod_unlp_sound';
+        const SOUND_VOLUME = 0.06; // volumen general, de 0 a 1
+
+        // Cada sonido es una lista de notas: [frecuencia, duración en segundos, fuerza de 0 a 1, retraso].
+        // Son notas graves y redondeadas que se apagan de a poco; pasar por encima suena mucho más bajo que presionar.
+        const sounds = {
+            // Carteles: intro, confirmaciones y despedida
+            dialogHover: [[330, 0.16, 0.35, 0]],
+            dialogPress: [[262, 0.4, 0.8, 0], [392, 0.5, 0.6, 0.09]],
+            // Explorador de materias y sus filtros
+            listHover: [[392, 0.14, 0.3, 0]],
+            listPress: [[392, 0.35, 0.8, 0]],
+            // Plan de estudios
+            planHover: [[294, 0.16, 0.35, 0]],
+            planLocked: [[196, 0.14, 0.3, 0]],
+            planPress: [[294, 0.35, 0.8, 0], [440, 0.45, 0.5, 0.08]],
+            // Resto de los botones
+            generalHover: [[262, 0.14, 0.3, 0]],
+            generalPress: [[330, 0.35, 0.8, 0]]
+        };
+        // Materias aprobadas: la nota sube apenas con cada año
+        const yearNotes = [262, 294, 330, 392, 440, 523];
+
+        let soundOn = true;
+        try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* sin almacenamiento */ }
+        let audioContext = null;
+        let lastHovered = null;
+
+        // Los navegadores solo permiten audio después del primer clic o tecla
+        function unlockAudio() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!soundOn || !AudioContextClass) return;
+            if (!audioContext) audioContext = new AudioContextClass();
+            if (audioContext.state === 'suspended') audioContext.resume();
+        }
+
+        function playNotes(notes) {
+            if (!soundOn || !audioContext) return;
+            notes.forEach(([frequency, duration, strength, delay]) => {
+                const start = audioContext.currentTime + delay;
+                const oscillator = audioContext.createOscillator();
+                const softener = audioContext.createBiquadFilter();
+                const gain = audioContext.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.value = frequency;
+                softener.type = 'lowpass';
+                softener.frequency.value = 800;
+                // Entra de a poco, sin golpe, y se desvanece
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.linearRampToValueAtTime(SOUND_VOLUME * strength, start + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+                oscillator.connect(softener).connect(gain).connect(audioContext.destination);
+                oscillator.start(start);
+                oscillator.stop(start + duration + 0.02);
+            });
+        }
+
+        function soundZone(el) {
+            if (el.closest('dialog')) return 'dialog';
+            if (el.closest('#resources-list, #filter-buttons, #clear-search, #search-input')) return 'list';
+            if (el.closest('#plan-estudios-section')) return 'plan';
+            return 'general';
+        }
+
+        function hoverNotes(el) {
+            const year = el.className.match(/approved-y(\d)/);
+            if (year) return [[yearNotes[year[1]], 0.18, 0.35, 0]];
+            if (el.classList.contains('subject-locked')) return sounds.planLocked;
+            return sounds[`${soundZone(el)}Hover`];
+        }
+
+        // Mientras se desplaza la página no suena lo que pasa por debajo del cursor
+        let lastScroll = -1000;
+        let lastHoverSound = -1000;
+        document.addEventListener('scroll', () => { lastScroll = performance.now(); }, { capture: true, passive: true });
+
+        // Al pasar por encima (solo con mouse; en pantallas táctiles no aplica)
+        document.addEventListener('pointerover', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const el = e.target.closest('.subject-card') || e.target.closest('a, button, .gender-option');
+            const isScrolling = performance.now() - lastScroll < 150;
+            const isReady = audioContext && audioContext.state === 'running';
+            // Al cruzar varios botones rápido no se amontonan los sonidos
+            const isTooSoon = performance.now() - lastHoverSound < 120;
+            if (el && el !== lastHovered && !isScrolling && !isTooSoon && isReady) {
+                lastHoverSound = performance.now();
+                playNotes(hoverNotes(el));
+            }
+            lastHovered = el;
+        });
+
+        ['pointerdown', 'keydown'].forEach(type => document.addEventListener(type, unlockAudio, true));
+
+        // Al presionar (mouse, táctil o teclado)
+        document.addEventListener('click', (e) => {
+            const el = e.target.closest('a, button, input');
+            if (!el) return;
+            unlockAudio();
+            playNotes(sounds[`${soundZone(el)}Press`]);
+        }, true);
+
+        const soundToggle = document.getElementById('sound-toggle');
+        function updateSoundToggle() {
+            soundToggle.querySelector('.sound-on').classList.toggle('hidden', !soundOn);
+            soundToggle.querySelector('.sound-off').classList.toggle('hidden', soundOn);
+            soundToggle.title = soundOn ? 'Silenciar sonidos' : 'Activar sonidos';
+            soundToggle.setAttribute('aria-label', soundToggle.title);
+        }
+        soundToggle.addEventListener('click', () => {
+            soundOn = !soundOn;
+            try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* sin almacenamiento */ }
+            updateSoundToggle();
+            if (soundOn) {
+                unlockAudio();
+                playNotes(sounds.generalPress);
+            }
+        });
+        updateSoundToggle();
+    </script>
 
     <!-- Jugador, cartel de inicio y carteles del juego -->
     <script>
