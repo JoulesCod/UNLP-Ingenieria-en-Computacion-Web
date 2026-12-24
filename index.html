@@ -10,18 +10,18 @@
     <meta property="og:title" content="JoulesCod // UNLP Hub - Material de Ingeniería e Informática UNLP">
     <meta property="og:description" content="Apuntes, recomendaciones, parciales resueltos de Ingeniería en Computación UNLP.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://joulescod.github.io/UNLP/">
+    <meta property="og:url" content="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/">
 
     <!-- Google Favicon -->
     <link rel="shortcut icon" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png" type="image/png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
+    <link rel="icon" type="image/png" sizes="1254x1254" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png">
     
     <!-- Favicon secundario para navegadores (Flor de Cerezo) -->
     <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🌸</text></svg>">
     <link rel="apple-touch-icon" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/logo.png"> 
     
     <!-- Canonical -->
-    <link rel="canonical" href="https://joulescod.github.io/UNLP/">
+    <link rel="canonical" href="https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -29,7 +29,7 @@
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "JoulesCod / UNLP Academic Hub",
-        "url": "https://joulescod.github.io/UNLP/",
+        "url": "https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/",
         "author": {
             "@type": "Person",
             "name": "JoulesCod",
@@ -78,7 +78,11 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
    
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.96.0"></script>
+    <script>
+        // Si la librería de íconos no carga, la página funciona igual (sin íconos)
+        window.lucide = window.lucide || { createIcons() {} };
+    </script>
     
     <style>
         body {
@@ -228,6 +232,95 @@
             opacity: 0.65;
         }
 
+        /* Hover de las materias: --glow es el color del año (aprobada), celeste (habilitada) o gris (bloqueada) */
+        .subject-unlocked { --glow: #05d9e8; }
+        .subject-locked { --glow: #cbd5e1; }
+        .approved-y0 { --glow: #ffd60a; }
+        .approved-y1 { --glow: #ff7a7a; }
+        .approved-y2 { --glow: #c084fc; }
+        .approved-y3 { --glow: #34d399; }
+        .approved-y4 { --glow: #fb923c; }
+        .approved-y5 { --glow: #ff2a6d; }
+
+        @media (hover: hover) {
+            .subject-card:hover {
+                position: relative;
+                z-index: 5;
+                transform: scale(1.02);
+                border-color: var(--glow);
+                box-shadow: 0 0 24px color-mix(in srgb, var(--glow) 50%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 14%, transparent);
+            }
+            .subject-card.subject-locked:hover {
+                border-color: #64748b;
+                box-shadow: 0 0 12px rgba(148, 163, 184, 0.18);
+            }
+            .subject-title:hover {
+                color: var(--glow);
+            }
+        }
+
+        /* Carteles (intro, confirmaciones y felicitación final) */
+        html:has(dialog[open]) { overflow: hidden; }
+        .hud-dialog {
+            width: calc(100% - 32px);
+            max-width: 520px;
+            max-height: calc(100% - 32px);
+            margin: auto;
+            padding: 1px;
+            overflow-y: auto;
+            background: transparent;
+            color: #e2e8f0;
+            transition: opacity 400ms ease;
+        }
+        .hud-dialog::backdrop { background: rgba(3, 4, 8, 0.8); transition: opacity 400ms ease; }
+        .hud-dialog[open], .hud-dialog[open]::backdrop { animation: dialogIn 300ms ease-out; }
+        .hud-dialog.leaving, .hud-dialog.leaving::backdrop { opacity: 0; }
+        .hud-dialog h2:focus { outline: none; }
+        .hud-dialog button:focus-visible, .gender-option input:focus-visible + span { outline: 2px solid #05d9e8; outline-offset: 3px; }
+        @keyframes dialogIn { from { opacity: 0; } }
+
+        .gender-option input:checked + span { background: #ff7a7a; border-color: #ff7a7a; color: #000; }
+
+        #intro-loading { display: none; }
+        #intro-dialog.loading #intro-loading { display: block; }
+        #intro-dialog.loading #intro-form { display: none; }
+        .intro-bar { height: 16px; padding: 2px; border: 1px solid #05d9e8; background: #080a0f; }
+        .intro-bar span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff7a7a, #05d9e8);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        #intro-dialog.loading .intro-bar span { animation: introLoad 1800ms steps(14) forwards; }
+        @keyframes introLoad { to { transform: scaleX(1); } }
+
+        /* Pétalos del cartel final */
+        .petals { display: none; }
+        .celebrate .petals { display: block; }
+        .petals i {
+            position: absolute;
+            top: -12px;
+            width: 9px;
+            height: 9px;
+            background: #ff7a7a;
+            border-radius: 90% 0 90% 0;
+            opacity: 0.7;
+            animation: petalFall 8s linear infinite;
+        }
+        @keyframes petalFall { to { transform: translate(-70px, 620px) rotate(420deg); } }
+
+        /* Barra de avance de cada semestre */
+        .semester-bar { flex: 1; height: 6px; background: #1a2030; }
+        .semester-bar span { display: block; height: 100%; background: var(--c); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .subject-card:hover { transform: none; }
+            .celebrate .petals { display: none; }
+            .hud-dialog[open], .hud-dialog[open]::backdrop { animation: none; }
+        }
+
         /* Ocultar flechas de input number */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
@@ -264,6 +357,91 @@
 </head>
     
 <body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-neonSalmon selection:text-black relative">
+
+    <!-- CARTEL DE INICIO (primera visita, o desde "VER INTRO") -->
+    <dialog id="intro-dialog" class="hud-dialog" aria-labelledby="intro-title">
+        <div class="relative bg-cyberDark border border-cyberBorder cyber-corner p-6 sm:p-8">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl"></div>
+                <svg class="absolute -right-10 -top-6 -rotate-[30deg] w-[250px] text-neonSalmon opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
+            </div>
+            <div class="relative space-y-6">
+                <div class="space-y-2">
+                    <div class="text-xs font-mono flex items-center gap-2">
+                        <span class="bg-neonCyan/10 text-neonCyan px-2 py-0.5 border border-neonCyan/30">NUEVA PARTIDA</span>
+                        <span class="text-gray-600">//</span>
+                        <span class="text-gray-400">UNLP</span>
+                    </div>
+                    <h2 id="intro-title" tabindex="-1" autofocus class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-3">
+                        Nivel: Universidad
+                        <svg class="w-7 h-7 text-neonSalmon shrink-0" width="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sakura-art"/></svg>
+                    </h2>
+                </div>
+
+                <form id="intro-form" class="space-y-5">
+                    <div class="space-y-2">
+                        <label for="intro-nick" class="block font-mono text-xs text-neonCyan">APODO</label>
+                        <input type="text" id="intro-nick" maxlength="20" autocomplete="off" placeholder="¿Cómo te decimos?"
+                               class="w-full px-3.5 py-3 bg-black/90 border border-gray-800 text-base text-white placeholder-gray-500 focus:outline-none focus:border-neonCyan transition-colors font-mono">
+                    </div>
+                    <fieldset class="space-y-2">
+                        <legend class="font-mono text-xs text-neonCyan">GÉNERO</legend>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="gender-option cursor-pointer text-center">
+                                <input type="radio" name="gender" value="f" class="sr-only">
+                                <span class="flex flex-col items-center gap-1.5 py-3 bg-black/90 border border-gray-800 text-gray-300 hover:border-neonSalmon transition-colors font-mono text-xs">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 19h6"/></svg>
+                                    Ella
+                                </span>
+                            </label>
+                            <label class="gender-option cursor-pointer text-center">
+                                <input type="radio" name="gender" value="m" class="sr-only">
+                                <span class="flex flex-col items-center gap-1.5 py-3 bg-black/90 border border-gray-800 text-gray-300 hover:border-neonSalmon transition-colors font-mono text-xs">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3M15.5 3H21v5.5"/></svg>
+                                    Él
+                                </span>
+                            </label>
+                            <label class="gender-option cursor-pointer text-center">
+                                <input type="radio" name="gender" value="x" class="sr-only" checked>
+                                <span class="flex flex-col items-center gap-1.5 py-3 bg-black/90 border border-gray-800 text-gray-300 hover:border-neonSalmon transition-colors font-mono text-xs">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                                    Sin elegir
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="submit" class="px-5 py-3 bg-neonSalmon/20 hover:bg-neonSalmon hover:text-black text-neonSalmon border border-neonSalmon transition-colors text-sm font-mono font-bold active:scale-95">EMPEZAR JUEGO</button>
+                        <button type="button" id="intro-skip" class="px-3 py-3 text-gray-400 hover:text-neonCyan transition-colors text-xs font-mono">Saltar</button>
+                    </div>
+                </form>
+
+                <div id="intro-loading">
+                    <div class="intro-bar"><span></span></div>
+                    <p id="intro-msg" role="status" class="mt-3 text-center text-sm font-mono text-neonCyan"></p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- CARTEL GENERAL: confirmaciones, despedida y felicitación final (lo completa showDialog) -->
+    <dialog id="game-dialog" class="hud-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+        <div class="relative bg-cyberDark border border-cyberBorder cyber-corner p-6 sm:p-8">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl"></div>
+                <svg class="absolute -right-10 -top-6 -rotate-[30deg] w-[250px] text-neonSalmon opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
+                <div class="petals"><i style="left:8%;animation-duration:8s;animation-delay:-1s"></i><i style="left:20%;animation-duration:10s;animation-delay:-6s"></i><i style="left:33%;animation-duration:7s;animation-delay:-3s"></i><i style="left:46%;animation-duration:9s;animation-delay:-8s"></i><i style="left:58%;animation-duration:11s;animation-delay:-2s"></i><i style="left:70%;animation-duration:8s;animation-delay:-5s"></i><i style="left:82%;animation-duration:9s;animation-delay:-7s"></i><i style="left:95%;animation-duration:10s;animation-delay:-4s"></i></div>
+            </div>
+            <div class="relative space-y-5">
+                <span id="dialog-label" class="inline-block font-mono text-xs bg-neonCyan/10 text-neonCyan px-2 py-0.5 border border-neonCyan/30"></span>
+                <h2 id="dialog-title" tabindex="-1" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white break-words"></h2>
+                <p id="dialog-text" class="text-sm sm:text-base leading-relaxed text-gray-300 whitespace-pre-line"></p>
+                <div id="dialog-actions" class="flex flex-wrap gap-3 pt-1"></div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Notificación Toast -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-cyberDark border border-neonCyan text-neonCyan px-5 py-3 shadow-neon-cyan flex items-center space-x-3 pointer-events-none font-mono text-xs">
@@ -337,6 +515,7 @@
             <!-- ILUSTRACIÓN DE PEZ KOI EN LINE-ART INCLINADO -->
             <svg class="absolute right-4 sm:right-14 top-1/2 -translate-y-1/2 -rotate-[30deg] origin-center w-[280px] sm:w-[360px] max-h-[120%] h-auto opacity-40 pointer-events-none text-neonSalmon z-0" 
                  viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g id="koi-art">
                 
                 <!-- Cuerpo principal en arco -->
                 <path d="M 100 40 C 130 60, 145 100, 130 145 C 115 190, 85 210, 95 240" stroke-width="2.2" />
@@ -377,6 +556,7 @@
                 <path d="M 88 112 Q 95 118 102 112" stroke-width="1" class="opacity-50" />
                 <path d="M 98 112 Q 105 118 112 112" stroke-width="1" class="opacity-50" />
                 <path d="M 94 124 Q 100 130 106 124" stroke-width="1" class="opacity-50" />
+                </g>
             </svg>
 
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10 text-center md:text-left">
@@ -409,6 +589,7 @@
                                 
                                 <!-- ÍCONO NÍTIDO DE FLOR DE CEREZO (SAKURA) -->
                                 <svg class="w-7 h-7 text-neonSalmon inline-block shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                    <g id="sakura-art">
                                     <circle cx="50" cy="50" r="7" stroke-width="4"/>
                                     <path d="M 44,44 C 36,26 38,14 46,9 C 48,12 50,13 50,13 C 50,13 52,12 54,9 C 62,14 64,26 56,44" stroke-width="4"/>
                                     <path d="M 55,45 C 72,36 84,42 87,51 C 84,52 83,54 83,54 C 83,54 85,55 86,58 C 80,66 67,61 56,53" stroke-width="4"/>
@@ -425,6 +606,7 @@
                                     <circle cx="36" cy="62" r="2" fill="currentColor"/>
                                     <line x1="44" y1="47" x2="36" y2="42" stroke-width="3"/>
                                     <circle cx="34" cy="41" r="2" fill="currentColor"/>
+                                    </g>
                                 </svg>
                             </h1>
                         </div>
@@ -463,7 +645,7 @@
                class="group relative bg-cyberCard p-4 cyber-card-salmon flex items-center justify-between transition-all duration-300 cyber-corner">
                 <div class="flex items-center space-x-3.5">
                     <div class="p-3 bg-neonSalmon/10 border border-neonSalmon text-neonSalmon group-hover:bg-neonSalmon group-hover:text-black transition-colors">
-                        <i data-lucide="github" class="w-6 h-6"></i>
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                     </div>
                     <div>
                         <div class="text-white font-bold text-sm flex items-center gap-2">
@@ -483,7 +665,7 @@
                     </div>
                     <div>
                         <div class="text-white font-bold text-sm flex items-center gap-2">
-                            <span>Perfil de JoulesCod (plz follow <3)</span>
+                            <span>Perfil de JoulesCod (plz follow &lt;3)</span>
                         </div>
                         <div class="text-xs text-gray-400 font-mono">github.com/JoulesCod</div>
                     </div>
@@ -604,7 +786,7 @@
                             <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon to-neonCyan transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
-                    <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas del plan activo"
+                    <button onclick="askReset()" title="Borrar todas las notas guardadas del plan activo"
                             class="px-3 py-2.5 bg-black border border-gray-800 hover:border-neonPink hover:text-neonPink text-gray-400 text-xs transition-colors flex items-center gap-1.5">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">REINICIAR</span>
@@ -663,6 +845,9 @@
             <span>// Facultad de Ingeniería UNLP</span>
         </div>
         <div class="flex items-center gap-4">
+            <button onclick="openIntro()" class="hover:text-neonSalmon transition-colors flex items-center gap-1">
+                <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> VER INTRO
+            </button>
             <button onclick="copyToClipboard(window.location.href, 'Enlace copiado')" class="hover:text-neonCyan transition-colors flex items-center gap-1">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i> COMPARTIR 
             </button>
@@ -672,11 +857,218 @@
         </div>
     </footer>
 
+    <button type="button" onclick="askQuit()"
+            class="mt-8 mb-2 px-4 py-2.5 font-mono text-xs text-gray-400 border border-gray-800 hover:border-neonPink hover:text-neonPink transition-colors z-10">
+        ABANDONAR JUEGO (dejar la carrera)
+    </button>
+
+    <!-- Jugador, cartel de inicio y carteles del juego -->
     <script>
+        const PLAYER_KEY = 'joulescod_unlp_player';
+
+        // gender: 'f', 'm' o 'x' (sin elegir)
+        let player = { nick: '', gender: 'x' };
+        let isNewPlayer = true;
+        try {
+            const stored = JSON.parse(localStorage.getItem(PLAYER_KEY));
+            if (stored) {
+                player = { nick: String(stored.nick || ''), gender: stored.gender };
+                isNewPlayer = false;
+            }
+        } catch (e) { /* sin datos guardados: jugador nuevo */ }
+
+        function savePlayer() {
+            try { localStorage.setItem(PLAYER_KEY, JSON.stringify(player)); } catch (e) { /* sin almacenamiento */ }
+        }
+
+        // Elige el texto según el género guardado
+        function byGender(feminine, masculine, neutral) {
+            return player.gender === 'f' ? feminine : player.gender === 'm' ? masculine : neutral;
+        }
+
+        // Agrega ", Apodo" solo si hay apodo
+        function withNick(text) {
+            return player.nick ? `${text}, ${player.nick}` : text;
+        }
+
+        /* ---- Cartel de inicio ---- */
+        const introDialog = document.getElementById('intro-dialog');
+        const introForm = document.getElementById('intro-form');
+        const introNick = document.getElementById('intro-nick');
+        let introTimers = [];
+
+        function openIntro() {
+            introNick.value = player.nick;
+            introForm.elements.gender.value = player.gender;
+            introDialog.classList.remove('loading', 'leaving');
+            introDialog.showModal();
+        }
+
+        function fadeOutIntro() {
+            introDialog.classList.add('leaving');
+            introTimers.push(setTimeout(() => {
+                introDialog.close();
+                showToast(`¡${withNick(byGender('Bienvenida', 'Bienvenido', 'Te damos la bienvenida'))}!`);
+            }, 400));
+        }
+
+        introForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            player = { nick: introNick.value.trim(), gender: introForm.elements.gender.value };
+            savePlayer();
+
+            introDialog.classList.add('loading');
+            const messages = ['Cargando correlativas...', 'Calentando el agua del mate...', `¡${withNick('Éxitos en la cursada')}!`];
+            const msg = document.getElementById('intro-msg');
+            introTimers = messages.map((text, i) => setTimeout(() => { msg.textContent = text; }, i * 650));
+            introTimers.push(setTimeout(fadeOutIntro, 5000)); // respaldo por si la animación no llega a terminar
+        });
+
+        // El cartel se cierra recién cuando la barra se llenó
+        introDialog.querySelector('.intro-bar span').addEventListener('animationend', () => {
+            introTimers.forEach(clearTimeout);
+            introTimers = [setTimeout(fadeOutIntro, 300)];
+        });
+
+        document.getElementById('intro-skip').addEventListener('click', () => introDialog.close());
+
+        // También corre al salir con Esc: no vuelve a aparecer sola
+        introDialog.addEventListener('close', () => {
+            introTimers.forEach(clearTimeout);
+            introTimers = [];
+            savePlayer();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isNewPlayer) setTimeout(openIntro, 250);
+        });
+
+        /* ---- Cartel general ---- */
+        const gameDialog = document.getElementById('game-dialog');
+        const dialogButtonStyles = {
+            primary: 'bg-neonSalmon/20 hover:bg-neonSalmon hover:text-black text-neonSalmon border-neonSalmon',
+            plain: 'bg-black hover:border-neonCyan hover:text-neonCyan text-gray-300 border-gray-700'
+        };
+
+        // actions: [{ label, style, run }]. "run" puede abrir otro cartel; sin "run", solo cierra.
+        function showDialog({ label, title, text = '', actions, celebrate = false }) {
+            document.getElementById('dialog-label').textContent = label;
+            document.getElementById('dialog-title').textContent = title;
+            const textEl = document.getElementById('dialog-text');
+            textEl.textContent = text;
+            textEl.classList.toggle('hidden', !text);
+            gameDialog.classList.toggle('celebrate', celebrate);
+
+            document.getElementById('dialog-actions').replaceChildren(...actions.map(action => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = action.label;
+                button.className = `px-4 py-2.5 border transition-colors text-sm font-mono font-bold active:scale-95 ${dialogButtonStyles[action.style || 'plain']}`;
+                button.addEventListener('click', () => {
+                    gameDialog.close();
+                    if (action.run) action.run();
+                });
+                return button;
+            }));
+
+            gameDialog.showModal();
+            document.getElementById('dialog-title').focus();
+        }
+
+        function askReset() {
+            const count = Object.keys(savedGradesByPlan[activePlan]).length;
+            if (count === 0) {
+                showToast(`No hay notas cargadas en el Plan ${activePlan}`);
+                return;
+            }
+            showDialog({
+                label: 'REINICIAR PLAN',
+                title: `¿${withNick(byGender('Estás segura', 'Estás seguro', 'Estás seguro/a'))}?`,
+                text: `Se ${count === 1 ? 'va a borrar la materia que cargaste' : `van a borrar las ${count} materias que cargaste`} en el Plan ${activePlan}. No se puede deshacer.`,
+                actions: [
+                    { label: 'SÍ, BORRAR', style: 'primary', run: resetCurriculum },
+                    { label: 'CANCELAR' }
+                ]
+            });
+        }
+
+        /* ---- Abandonar juego ---- */
+        const keepPlaying = {
+            label: 'NO, SIGO JUGANDO',
+            run: () => showToast(`¡${withNick('Esa es la actitud')}!`)
+        };
+
+        function askQuit() {
+            showDialog({
+                label: 'ABANDONAR JUEGO',
+                title: `¿${withNick(byGender('Estás segura', 'Estás seguro', 'Estás seguro/a'))}?`,
+                text: 'Estás por dejar la carrera.',
+                actions: [{ label: 'SÍ', style: 'primary', run: askQuitAgain }, keepPlaying]
+            });
+        }
+
+        function askQuitAgain() {
+            showDialog({
+                label: 'ABANDONAR JUEGO',
+                title: `¿${byGender('SEGURA', 'SEGURO', 'SEGURO/A')}?`,
+                actions: [{ label: 'SÍ', style: 'primary', run: askQuitErase }, keepPlaying]
+            });
+        }
+
+        function askQuitErase() {
+            showDialog({
+                label: 'ABANDONAR JUEGO',
+                title: '¿Querés borrar lo registrado hasta el momento?',
+                text: 'Se borran tus notas de los dos planes, tu apodo y tu género. No se puede deshacer.',
+                actions: [
+                    { label: 'SÍ, BORRAR', style: 'primary', run: () => sayGoodbye(true) },
+                    { label: 'NO, GUARDAR', run: () => sayGoodbye(false) }
+                ]
+            });
+        }
+
+        function sayGoodbye(erase) {
+            const title = `${withNick('Gracias por jugar')}`;
+            if (erase) eraseEverything();
+            showDialog({
+                label: 'FIN DE LA PARTIDA',
+                title,
+                text: 'Cambiar de camino también es avanzar. Todo lo que aprendiste acá se va con vos.\n\n'
+                    + 'Mucha suerte en tu próxima carrera, o en lo que decidas hacer con tu vida. Ojalá te haga muy feliz.'
+                    + (erase ? '' : '\n\nTus notas quedan guardadas, por si algún día querés volver.'),
+                actions: [{ label: 'CERRAR', style: 'primary' }]
+            });
+        }
+
+        function eraseEverything() {
+            ['joulescod_unlp_grades', 'joulescod_unlp_grades_2024', 'joulescod_unlp_grades_2011',
+             'joulescod_unlp_active_plan', 'joulescod_unlp_intro_seen', PLAYER_KEY].forEach(key => localStorage.removeItem(key));
+            savedGradesByPlan = { '2024': {}, '2011': {} };
+            player = { nick: '', gender: 'x' };
+            renderCurriculum();
+        }
+
+        /* ---- Carrera terminada ---- */
+        function celebrateDegree(subjectCount, gpa) {
+            showDialog({
+                label: 'JUEGO COMPLETADO',
+                title: `¡${withNick('Te recibiste')}!`,
+                text: `${byGender('¡Felicitaciones, ingeniera!', '¡Felicitaciones, ingeniero!', '¡Felicitaciones!')} Aprobaste las ${subjectCount} materias de Ingeniería en Computación con un promedio de ${gpa}.\n\n`
+                    + 'Cada final, cada TP y cada mate de madrugada valieron la pena. Mucha suerte en el mundo laboral: que encuentres un trabajo que te guste y donde te valoren.',
+                actions: [{ label: '¡GRACIAS!', style: 'primary' }],
+                celebrate: true
+            });
+        }
+    </script>
+
+    <script>
+        // url: página de la materia. examUrl: carpeta donde están sus parciales o finales
+        // (las que lo tienen aparecen en el filtro "PARCIALES / FINALES")
         const resources = [
             // 1er año, 1er semestre 
             {
                 title: "Matemática A",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20A",
                 category: "1yo",
                 tags: ["1º Año - 1° semestre", "Mate A", "derivadas", "vectores"],
                 path: "1er-Año/Matematica-A",
@@ -684,6 +1076,7 @@
             },
             {
                 title: "Programación I",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20I",
                 category: ["1yo", "prog"],
                 tags: ["1º Año- 1° semestre", "Progra 1" ,"Pascal", "intro a la programación"],
                 path: "1er-Año/Progra-I",
@@ -691,6 +1084,7 @@
             },
             {
                 title: "Fundamentos de Arquitectura de Computadoras (FAC)",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Fundamentos%20de%20Arquitectura%20de%20Computadoras%20(FAC)",
                 category: "1yo",
                 tags: ["1º Año - 1° semestre", "hexadecimales", "intro assembly"],
                 path: "1er-Año/FAC",
@@ -699,13 +1093,15 @@
             // 1er año, 2do semestre 
             {
                 title: "Programación II",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20II%20",
                 category: ["1yo", "prog"],
                 tags: ["1º Año - 2° semestre", "Progra 2", "Java", "Pascal", "R-info"],
-                path: "2do-Año/Progra-II",
+                path: "1er-Año/Progra-II",
                 url: "https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Programaci%C3%B3n%20II/"
             },
             {
                 title: "Matemática B",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20B",
                 category: "1yo",
                 tags: ["1º Año - 2° semestre", "Mate B", "Análisis", "Integrales", "Gauss"],
                 path: "1er-Año/Mate-B",
@@ -713,6 +1109,7 @@
             },
             {
                 title: "Física I",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20I",
                 category: "1yo",
                 tags: ["1º Año - 2° semestre", "Fisica 1", "Fuerzas", "Trabajo", "Ondas", "Momento", "Fluidos"],
                 path: "1er-Año/Fisica-I",
@@ -722,6 +1119,7 @@
             // 2do año, 1er semestre 
             {
                 title: "Arquitectura de Computadoras (ACIC - CAC)",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Arquitecturas%20de%20Computadoras%20(ACIC%20-%20CAC)%20",
                 category: ["2yo", "prog"],
                 tags: ["2º Año - 1° semestre", "Assembly", "Stalings", "VonSim", "MIPS"],
                 path: "2do-Año/CAC",
@@ -729,6 +1127,7 @@
             },
             {
                 title: "Taller de Lenguajes I",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Taller%20de%20Lenguajes%20I%20",
                 category: ["2yo", "prog"],
                 tags: ["2º Año - 1° semestre", "Programación", "C", "matrices", "punteros", "TL 1"],
                 path: "2do-Año/Taller-de-Lenguajes-I",
@@ -736,6 +1135,7 @@
             },
             {
                 title: "Matemática C",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20C",
                 category: "2yo",
                 tags: ["2º Año - 1° semestre", "Mate C", "Cálculo", "Taylor", "Matrices"],
                 path: "2do-Año/MateC",
@@ -743,6 +1143,7 @@
             },
             {
                 title: "Programación III",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Progra%20III",
                 category: ["2yo", "prog"],
                 tags: ["2º Año - 2° semestre", "Progra 3", "Java", "POO", "árboles", "grafos", "Tiempo"],
                 path: "2do-Año/PrograIII",
@@ -751,6 +1152,7 @@
             // 2do año, 2do semestre 
             {
                 title: "Física II",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/F%C3%ADsica%20II",
                 category: "2yo",
                 tags: ["2º Año - 2° semestre", "Circuitos", "Campo Electrico, Magnetico", "inductividad"],
                 path: "2do-Año/Fisica-2",
@@ -765,13 +1167,15 @@
             },
             {
                 title: "Conceptos de Sistemas Operativos (CSO - ISO)",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)",
                 category: "2yo",
                 tags: ["2º Año - 2° semestre", "Linux", "Procesos", "Shell Scripting"],
                 path: "2do-Año/ISO",
-                url: "https://github.com/JoulesCod/UNLP/tree/main"
+                url: "https://github.com/JoulesCod/UNLP/tree/main/Conceptos%20de%20sistemas%20operativos%20(CSO%20-%20ISO)"
             },
             {
                 title: "Matemática D",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Mate%20D",
                 category: "2yo",
                 tags: ["2º Año - 2° semestre", "Mate D"],
                 path: "2do-Año/MateD",
@@ -781,6 +1185,7 @@
             // 3er año, 1er semestre 
             {
                 title: "Electrónica y Electrotecnia",
+                examUrl: "https://github.com/JoulesCod/UNLP/tree/main/Electr%C3%B3nica%20y%20Electrotecnia",
                 category: "3yo",
                 tags: ["3º Año - 1° semestre", "Circuitos", "Campo Electrico, Magnetico", "Electro"],
                 path: "3er-Año/Electro",
@@ -806,26 +1211,17 @@
                 tags: ["3º Año - 1° semestre", "Proba"],
                 path: "3er-Año/Proba",
                 url: "https://github.com/JoulesCod/UNLP/tree/main/Probabilidades%20y%20Estad%C3%ADstica%20(Proba)"
-            },
-
-            // Parciales 
-            {
-                title: "Parciales & Finales Resueltos (UNLP)",
-                category: "exam",
-                tags: ["Exámenes", "Parciales", "Finales", "Resueltos"],
-                path: "Parciales-y-Finales",
-                url: "https://github.com/JoulesCod/UNLP/tree/main"
             }
         ];
 
         // ESTILOS POR AÑO
         const yearStyles = {
-            0: { card: 'approved-y0', text: 'text-[#ffd60a]', hoverText: 'hover:text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
-            1: { card: 'approved-y1', text: 'text-[#ff7a7a]', hoverText: 'hover:text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
-            2: { card: 'approved-y2', text: 'text-[#c084fc]', hoverText: 'hover:text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', inputBorder: 'border-[#a855f7]/60' },
-            3: { card: 'approved-y3', text: 'text-[#34d399]', hoverText: 'hover:text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', inputBorder: 'border-[#10b981]/60' },
-            4: { card: 'approved-y4', text: 'text-[#fb923c]', hoverText: 'hover:text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', inputBorder: 'border-[#fb923c]/60' },
-            5: { card: 'approved-y5', text: 'text-[#ff2a6d]', hoverText: 'hover:text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
+            0: { card: 'approved-y0', text: 'text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
+            1: { card: 'approved-y1', text: 'text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
+            2: { card: 'approved-y2', text: 'text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', inputBorder: 'border-[#a855f7]/60' },
+            3: { card: 'approved-y3', text: 'text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', inputBorder: 'border-[#10b981]/60' },
+            4: { card: 'approved-y4', text: 'text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', inputBorder: 'border-[#fb923c]/60' },
+            5: { card: 'approved-y5', text: 'text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
         };
         
         // PLANES DE ESTUDIOS (2024 Y 2011)
@@ -1290,7 +1686,48 @@
             return !isNaN(num) && num >= 4;
         }
 
+        const yearColors = ['#ffd60a', '#ff7a7a', '#c084fc', '#34d399', '#fb923c', '#ff2a6d'];
+
+        // Para cada año del plan activo (0 = curso introductorio), si está completo o no
+        function getCompletedYears() {
+            const years = [];
+            curriculumPlans[activePlan].forEach(group => {
+                const groupDone = group.subjects.every(sub => isSubjectPassed(sub.id));
+                years[group.year] = groupDone && years[group.year] !== false;
+            });
+            return years;
+        }
+
+        // Felicita cuando la última nota cargada completa un año
+        function congratulateYear(before, after) {
+            const year = after.findIndex((done, i) => done && !before[i]);
+            if (year === -1) return;
+            if (after.every(done => done)) {
+                celebrateDegree(curriculumPlans[activePlan].flatMap(group => group.subjects).length, document.getElementById('stat-gpa').textContent);
+            } else {
+                showToast(`¡${withNick('Felicitaciones')}! Completaste ${year === 0 ? 'el curso introductorio' : `${year}º año`}`);
+            }
+        }
+
+        // Guardar una nota vuelve a dibujar el plan. Se espera a que termine el Tab o el clic en curso
+        // para no perder el cursor ni el clic sobre otra materia.
+        let pointerIsDown = false;
+        document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
+        ['pointerup', 'pointercancel'].forEach(type => {
+            document.addEventListener(type, () => { pointerIsDown = false; }, true);
+        });
+
+        function onGradeChange(id, value) {
+            const save = () => setTimeout(() => updateGrade(id, value), 0);
+            if (pointerIsDown) {
+                document.addEventListener('pointerup', save, { once: true });
+            } else {
+                save();
+            }
+        }
+
         function updateGrade(id, value) {
+            const yearsBefore = getCompletedYears();
             const currentGrades = savedGradesByPlan[activePlan];
             if (value === '' || value === null) {
                 delete currentGrades[id];
@@ -1317,6 +1754,7 @@
             }
 
             renderCurriculum();
+            congratulateYear(yearsBefore, getCompletedYears());
         }
 
         function resetCurriculum() {
@@ -1331,6 +1769,7 @@
 
         function renderCurriculum(animate = false) {
             const container = document.getElementById('curriculum-container');
+            const focusKey = container.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
             const activeCurriculum = curriculumPlans[activePlan];
             const currentGrades = savedGradesByPlan[activePlan];
 
@@ -1405,7 +1844,7 @@
                     if (sub.isPassFail) {
                         inputHtml = `
                             <label class="flex items-center gap-2 cursor-pointer select-none font-mono text-xs bg-black/90 border ${inputBorderClass} px-2.5 py-1 hover:border-neonCyan transition-colors">
-                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" 
+                                <input type="checkbox" ${passed ? 'checked' : ''} data-focus-key="grade-${sub.id}" aria-label="${sub.name}" onchange="onGradeChange('${sub.id}', this.checked)" 
                                        class="appearance-none w-3.5 h-3.5 bg-black border ${passed ? 'border-current ' + noteTextClass : 'border-gray-600'} checked:bg-current relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[10px] after:font-black after:text-black after:hidden checked:after:block">
                                 <span class="${passed ? noteTextClass + ' font-bold' : 'text-gray-400'}">${passed ? 'HECHA' : 'MARCAR'}</span>
                             </label>
@@ -1416,23 +1855,23 @@
                             <div class="flex items-center bg-black/90 border ${inputBorderClass} px-2 py-1">
                                 <span class="text-[10px] font-mono text-gray-500 mr-1.5">NOTA:</span>
                                 <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
-                                       onchange="updateGrade('${sub.id}', this.value)"
+                                       data-focus-key="grade-${sub.id}" aria-label="Nota de ${sub.name}" onchange="onGradeChange('${sub.id}', this.value)"
                                        class="w-9 bg-transparent text-right font-mono text-xs font-bold ${noteTextClass} focus:outline-none">
                             </div>
                         `;
                     }
 
                     const titleHtml = sub.url
-                        ? `<a href="${sub.url}" target="_blank" rel="noopener noreferrer" 
-                              class="block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} ${yStyle.hoverText} transition-colors duration-200 leading-snug mt-0.5 cursor-pointer">
+                        ? `<a href="${sub.url}" data-focus-key="link-${sub.id}" target="_blank" rel="noopener noreferrer" 
+                              class="subject-title block text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} transition-colors duration-200 leading-snug mt-0.5 cursor-pointer">
                                ${sub.name}
                            </a>`
-                        : `<h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} leading-snug mt-0.5">
+                        : `<h4 class="subject-title text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-gray-400'} transition-colors duration-200 leading-snug mt-0.5">
                                ${sub.name}
                            </h4>`;
 
                     return `
-                        <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
+                        <div class="subject-card p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <span class="text-[10px] font-mono ${passed ? yStyle.text : 'text-gray-400'} font-bold tracking-wider">${sub.code}</span>
@@ -1450,10 +1889,14 @@
                 const animClass = animate ? 'curriculum-block-enter' : '';
                 const animDelay = animate ? `style="animation-delay: ${groupIdx * 32}ms"` : '';
 
+                const semesterPassed = group.subjects.filter(sub => isSubjectPassed(sub.id)).length;
+                const semesterPercent = Math.round((semesterPassed / group.subjects.length) * 100);
+
                 return `
                     <div class="space-y-3 ${animClass}" ${animDelay}>
-                        <div class="flex items-center justify-between border-l-2 border-neonSalmon pl-3">
-                            <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide">${group.period}</h3>
+                        <div class="flex items-center gap-4 border-l-2 border-neonSalmon pl-3">
+                            <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide shrink-0">${group.period}</h3>
+                            <div class="semester-bar" style="--c: ${yearColors[group.year]}" role="img" aria-label="${semesterPassed} de ${group.subjects.length} materias aprobadas"><span style="width: ${semesterPercent}%"></span></div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             ${cardsHtml}
@@ -1461,6 +1904,13 @@
                     </div>
                 `;
             }).join('');
+
+            // Devolver el cursor a donde estaba
+            const focusTarget = focusKey && container.querySelector(`[data-focus-key="${focusKey}"]`);
+            if (focusTarget) {
+                focusTarget.focus({ preventScroll: true });
+                if (focusTarget.type === 'number') focusTarget.select();
+            }
 
             // Actualizar contadores superiores y HUD flotante
             const numericGpa = totalNumericGrades > 0 ? (sumNumericGrades / totalNumericGrades) : 0;
@@ -1489,24 +1939,29 @@
             lucide.createIcons();
         }
 
+        // Pasa a minúsculas y saca tildes, para que "programacion" encuentre "Programación"
+        function normalizeText(text) {
+            return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
         function renderResources() {
             const listContainer = document.getElementById('resources-list');
             const countBadge = document.getElementById('resource-count');
             const searchInput = document.getElementById('search-input');
-            const query = searchInput.value.toLowerCase().trim();
+            const query = normalizeText(searchInput.value).trim();
+            const examWords = 'parciales finales examenes resueltos';
+            const wantsExams = currentFilter === 'exam' || (query.length > 3 && examWords.includes(query));
 
             const filtered = resources.filter(res => {
-                const matchesFilter = currentFilter === 'all' || 
-                    (Array.isArray(res.category) ? res.category.includes(currentFilter) : res.category === currentFilter);
-                const matchesSearch = query === '' || 
-                    res.title.toLowerCase().includes(query) || 
-                    res.path.toLowerCase().includes(query) ||
-                    res.tags.some(t => t.toLowerCase().includes(query));
+                const matchesFilter = currentFilter === 'all' ||
+                    (currentFilter === 'exam' ? Boolean(res.examUrl) : [].concat(res.category).includes(currentFilter));
+                const searchable = [res.title, res.path, ...res.tags, res.examUrl ? examWords : ''].join(' ');
+                const matchesSearch = normalizeText(searchable).includes(query);
 
                 return matchesFilter && matchesSearch;
             });
 
-            countBadge.textContent = `${filtered.length} MATERIAS`;
+            countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'MATERIA' : 'MATERIAS'}`;
 
             if (filtered.length === 0) {
                 listContainer.innerHTML = `
@@ -1520,7 +1975,7 @@
             }
 
             listContainer.innerHTML = filtered.map(item => `
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+                <a href="${wantsExams && item.examUrl ? item.examUrl : item.url}" target="_blank" rel="noopener noreferrer" 
                    class="group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-black/80 border border-gray-800/90 hover:border-neonCyan transition-all duration-200 gap-2 relative">
                     <div class="flex items-start space-x-3">
                         <div class="p-2 bg-gray-900 border border-gray-800 text-neonCyan group-hover:border-neonCyan group-hover:bg-neonCyan/10 transition-colors mt-0.5 sm:mt-0">
