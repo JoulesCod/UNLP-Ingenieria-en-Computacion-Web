@@ -1,9 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://joulescod.github.io/UNLP/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Arquitectura%20de%20Computadoras/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/F%C3%ADsica%20II/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Matem%C3%A1tica%20C/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Matem%C3%A1tica%20D/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Programaci%C3%B3n%20I/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Programaci%C3%B3n%20II/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Programaci%C3%B3n%20III/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Taller%20de%20Lenguajes%20I/</loc>
+  </url>
+  <url>
+    <loc>https://joulescod.github.io/UNLP-Ingenieria-en-Computacion-Web/Taller%20de%20Lenguajes%20II/</loc>
   </url>
 </urlset>
