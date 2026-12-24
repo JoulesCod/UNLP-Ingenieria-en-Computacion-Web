@@ -1339,6 +1339,19 @@
             updateThemeToggle();
         });
         updateThemeToggle();
+
+        // Al volver de una materia con la flecha del navegador, por si allá se cambió el modo o el sonido
+        window.addEventListener('pageshow', (e) => {
+            if (!e.persisted) return;
+            try {
+                const theme = localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+                document.documentElement.classList.remove('light', 'dark');
+                document.documentElement.classList.add(theme);
+                soundOn = localStorage.getItem(SOUND_KEY) !== 'off';
+            } catch (err) { /* sin almacenamiento */ }
+            updateThemeToggle();
+            updateSoundToggle();
+        });
     </script>
 
     <!-- Jugador, cartel de inicio y carteles del juego -->

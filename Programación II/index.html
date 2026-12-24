@@ -17,33 +17,9 @@
 
     <!-- Tailwind CSS Config -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        cyberDark: '#080a0f',
-                        cyberCard: 'rgba(15, 18, 28, 0.95)',
-                        cyberBorder: '#1e2638',
-                        neonSalmon: '#ff7a7a',
-                        neonPink: '#ff2a6d',
-                        neonCyan: '#05d9e8',
-                        neonYellow: '#f5fe00',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-                    },
-                    boxShadow: {
-                        'neon-salmon': '0 0 15px rgba(255, 122, 122, 0.35), inset 0 0 10px rgba(255, 122, 122, 0.15)',
-                        'neon-cyan': '0 0 15px rgba(5, 217, 232, 0.35), inset 0 0 10px rgba(5, 217, 232, 0.15)',
-                        'cyber-card': '0 10px 30px rgba(0, 0, 0, 0.8)',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Colores, modo claro/oscuro y fondo compartidos -->
+    <script src="../compartido/tema.js"></script>
+    <link rel="stylesheet" href="../compartido/tema.css">
 
     <!-- Google Fonts, Lucide Icons & Marked.js -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,19 +29,6 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #080a0f;
-            color: #e2e8f0;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(255, 122, 122, 0.08) 0%, transparent 60%),
-                linear-gradient(rgba(5, 217, 232, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(5, 217, 232, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 32px 32px, 32px 32px;
-            background-attachment: fixed;
-        }
-
         .cyber-corner {
             position: relative;
         }
@@ -76,8 +39,8 @@
             left: -1px;
             width: 8px;
             height: 8px;
-            border-top: 2px solid #ff7a7a;
-            border-left: 2px solid #ff7a7a;
+            border-top: 2px solid rgb(var(--salmon));
+            border-left: 2px solid rgb(var(--salmon));
             pointer-events: none;
         }
         .cyber-corner::after {
@@ -87,27 +50,27 @@
             right: -1px;
             width: 8px;
             height: 8px;
-            border-bottom: 2px solid #05d9e8;
-            border-right: 2px solid #05d9e8;
+            border-bottom: 2px solid rgb(var(--cyan));
+            border-right: 2px solid rgb(var(--cyan));
             pointer-events: none;
         }
 
         /* Estilos personalizados para el contenido Markdown del README */
-        .markdown-body h1 { font-size: 1.5rem; font-weight: 800; color: #ff7a7a; margin-top: 1rem; margin-bottom: 0.5rem; }
-        .markdown-body h2 { font-size: 1.25rem; font-weight: 700; color: #05d9e8; margin-top: 1.25rem; margin-bottom: 0.5rem; }
-        .markdown-body h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-top: 1rem; margin-bottom: 0.5rem; }
-        .markdown-body p { color: #cbd5e1; margin-bottom: 0.75rem; }
+        .markdown-body h1 { font-size: 1.5rem; font-weight: 800; color: rgb(var(--salmon-text)); margin-top: 1rem; margin-bottom: 0.5rem; }
+        .markdown-body h2 { font-size: 1.25rem; font-weight: 700; color: rgb(var(--cyan-text)); margin-top: 1.25rem; margin-bottom: 0.5rem; }
+        .markdown-body h3 { font-size: 1rem; font-weight: 700; color: rgb(var(--ink)); margin-top: 1rem; margin-bottom: 0.5rem; }
+        .markdown-body p { color: rgb(var(--prose)); margin-bottom: 0.75rem; }
         .markdown-body ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
         .markdown-body ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.75rem; }
-        .markdown-body blockquote { border-left: 3px solid #05d9e8; padding-left: 0.75rem; color: #94a3b8; font-style: italic; margin-bottom: 0.75rem; }
-        .markdown-body code { background: #000; color: #f5fe00; padding: 0.15rem 0.4rem; border-radius: 2px; font-family: monospace; }
-        .markdown-body a { color: #ff7a7a; text-decoration: underline; }
-        .markdown-body a:hover { color: #05d9e8; }
+        .markdown-body blockquote { border-left: 3px solid rgb(var(--cyan)); padding-left: 0.75rem; color: rgb(var(--quote)); font-style: italic; margin-bottom: 0.75rem; }
+        .markdown-body code { background: rgb(var(--well)); color: rgb(var(--yellow-text)); padding: 0.15rem 0.4rem; border-radius: 2px; font-family: monospace; }
+        .markdown-body a { color: rgb(var(--salmon-text)); text-decoration: underline; }
+        .markdown-body a:hover { color: rgb(var(--cyan-text)); }
 
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #080a0f; }
-        ::-webkit-scrollbar-thumb { background: #ff7a7a; }
-        ::-webkit-scrollbar-thumb:hover { background: #05d9e8; }
+        ::-webkit-scrollbar-track { background: rgb(var(--page)); }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--salmon)); }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--cyan)); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-neonSalmon selection:text-black relative">
@@ -130,14 +93,15 @@
                 <span>VOLVER AL HUB PRINCIPAL</span>
             </a>
             <div class="flex items-center space-x-3 text-gray-400 font-mono text-[11px]">
-                <span>DEV: JoulesCod</span>
-                <span class="text-gray-600">•</span>
-                <span>UNLP</span>
+                <span class="hidden sm:inline">DEV: JoulesCod</span>
+                <span class="hidden sm:inline text-gray-600">•</span>
+                <span class="hidden sm:inline">UNLP</span>
+                <span id="page-controls"></span>
             </div>
         </div>
 
         <!-- Header Card de la Materia -->
-        <header class="relative bg-cyberCard border border-cyberBorder p-6 sm:p-8 backdrop-blur-xl overflow-hidden shadow-cyber-card cyber-corner">
+        <header class="relative bg-cyberCard border border-cyberBorder p-6 sm:p-8 overflow-hidden shadow-cyber-card cyber-corner">
             <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -365,5 +329,8 @@
         }, 2500);
     }
 </script>
+
+    <!-- Botones de modo y sonido, sonidos y fondo animado -->
+    <script src="../compartido/pagina.js"></script>
 </body>
 </html>

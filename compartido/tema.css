@@ -1,0 +1,131 @@
+/* Colores y fondo que comparten todas las páginas de materias.
+   Si cambiás un color acá, cambia en todas. La página principal tiene su propia copia en index.html. */
+
+/* Colores de cada modo, en "rojo verde azul". El oscuro es el de siempre. */
+:root {
+    --page: 8 10 15;
+    --card: 15 18 28;
+    --subject: 10 14 23;
+    --well: 0 0 0;
+    --line: 30 38 56;
+    --track: 26 32 48;
+    --ink: 255 255 255;
+    --text: 226 232 240;
+    --gray-300: 209 213 219;
+    --gray-400: 156 163 175;
+    --gray-500: 107 114 128;
+    --gray-600: 75 85 99;
+    --gray-700: 55 65 81;
+    --gray-800: 31 41 55;
+    --gray-900: 17 24 39;
+    --salmon: 255 122 122;
+    --pink: 255 42 109;
+    --cyan: 5 217 232;
+    --yellow: 245 254 0;
+    --y0: 255 214 10;
+    --y2: 192 132 252;
+    --y2-line: 168 85 247;
+    --y3: 52 211 153;
+    --y3-line: 16 185 129;
+    --y4: 251 146 60;
+    --locked-glow: 203 213 225;
+    --locked-line: 100 116 139;
+    --locked-opacity: 0.65;
+    --shadow: 0 0 0 / 0.8;
+    --backdrop: 3 4 8 / 0.8;
+    --halo: 255 122 122 / 0.08;
+    --grid: 5 217 232 / 0.07;
+    --ring: 5 217 232 / 0.3;
+    --koi-1: 255 122 122 / 0.75;
+    --koi-2: 5 217 232 / 0.6;
+    /* Textos de color, texto sobre botones de color y color del título al pasar por encima */
+    --salmon-text: 255 122 122;
+    --pink-text: 255 42 109;
+    --cyan-text: 5 217 232;
+    --yellow-text: 245 254 0;
+    --y0-text: 255 214 10;
+    --y2-text: 192 132 252;
+    --y3-text: 52 211 153;
+    --y4-text: 251 146 60;
+    --on-accent: 0 0 0;
+    --title-mix: 100%;
+    --prose: 203 213 225;
+    --quote: 148 163 184;
+}
+:root.light {
+    color-scheme: light;
+    --page: 211 217 222;
+    --card: 255 250 235;
+    --subject: 255 252 242;
+    --well: 255 253 246;
+    --line: 190 198 202;
+    --track: 243 228 187;
+    --ink: 48 30 20;
+    --text: 74 54 40;
+    --gray-300: 82 62 46;
+    --gray-400: 104 82 62;
+    --gray-500: 98 78 58;
+    --gray-600: 172 148 108;
+    --gray-700: 208 182 126;
+    --gray-800: 235 217 170;
+    --gray-900: 250 236 200;
+    --salmon: 255 96 104;
+    --pink: 255 42 132;
+    --cyan: 0 200 218;
+    --yellow: 255 196 0;
+    --y0: 255 190 0;
+    --y2: 168 85 247;
+    --y2-line: 168 85 247;
+    --y3: 16 200 135;
+    --y3-line: 16 200 135;
+    --y4: 255 134 36;
+    --salmon-text: 188 16 44;
+    --pink-text: 200 0 104;
+    --cyan-text: 0 102 118;
+    --yellow-text: 134 88 0;
+    --y0-text: 123 80 0;
+    --y2-text: 130 44 214;
+    --y3-text: 0 116 78;
+    --y4-text: 176 70 0;
+    --on-accent: 48 16 16;
+    --title-mix: 60%;
+    --prose: 82 62 46;
+    --quote: 104 82 62;
+    --locked-glow: 74 54 40;
+    --locked-line: 172 148 108;
+    --locked-opacity: 0.92;
+    --shadow: 60 84 104 / 0.18;
+    --backdrop: 40 54 68 / 0.5;
+    --halo: 255 255 255 / 0.35;
+    --grid: 0 120 150 / 0.13;
+    --ring: 0 130 155 / 0.42;
+    --koi-1: 255 96 104 / 0.85;
+    --koi-2: 0 160 185 / 0.7;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: rgb(var(--page));
+    color: rgb(var(--text));
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% 0%, rgb(var(--halo)) 0%, transparent 60%);
+    background-attachment: fixed;
+}
+
+/* Fondo: cuadrillé con agua (se dibuja en pagina.js) */
+#fondo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.jugando-fondo, .jugando-fondo * { user-select: none; -webkit-user-select: none; }
+
+/* Modo claro: bordes que quedan sobre el fondo gris y resplandores celestes */
+.light footer, .light main > div:first-child { --gray-800: 172 182 190; }
+.light .blur-3xl { background-color: rgb(120 175 205 / 0.2); }
+
+/* Botones de modo y sonido */
+#page-controls { display: inline-flex; align-items: center; gap: 8px; }
+#page-controls button { padding: 4px; color: rgb(var(--cyan-text)); transition: color 150ms; }
+#page-controls button:hover { color: rgb(var(--salmon-text)); }
+#page-controls button:focus-visible { outline: 2px solid rgb(var(--cyan-text)); outline-offset: 2px; }
+#page-controls svg { display: block; width: 16px; height: 16px; }
+
+/* En el celular, los links largos de la reseña bajan de renglón en vez de cortarse */
+.markdown-body { overflow-wrap: break-word; }
