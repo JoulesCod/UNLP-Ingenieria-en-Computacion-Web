@@ -416,6 +416,23 @@
             color: rgb(var(--text));
             transition: opacity 400ms ease;
         }
+        .hud-dialog.wide { max-width: 620px; }
+        /* Carpas centradas, y más chicas si el cartel es bajito, para que no se corten */
+        #game-dialog .dialog-koi {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            width: auto;
+            height: min(300px, 80%);
+            transform: translateY(-50%) rotate(-30deg);
+        }
+        /* En "¿SEGURA?" van acostadas y grandes, a la derecha: solo una puntita queda detrás del texto */
+        #game-dialog:has(.big-title) .dialog-koi {
+            right: clamp(48px, 24vw - 40px, 140px);
+            height: min(390px, 145%);
+            transform: translate(50%, -50%) rotate(-80deg);
+        }
+        .hud-dialog .big-title { font-size: clamp(2.25rem, 11.5vw, 4rem); line-height: 1.1; }
         .hud-dialog::backdrop { background: rgb(var(--backdrop)); transition: opacity 400ms ease; }
         .hud-dialog[open], .hud-dialog[open]::backdrop { animation: dialogIn 300ms ease-out; }
         .hud-dialog.leaving, .hud-dialog.leaving::backdrop { opacity: 0; }
@@ -456,12 +473,21 @@
         @keyframes petalFall { to { transform: translate(-70px, 620px) rotate(420deg); } }
 
         /* Barra de avance de cada semestre */
-        .semester-bar { flex: 1; height: 6px; background: rgb(var(--track)); }
-        .semester-bar span { display: block; height: 100%; background: var(--c); }
+        .semester-bar { flex: 1; height: 6px; background: rgb(var(--track)); overflow: hidden; }
+        .semester-bar span { display: block; background: var(--c); }
+
+        /* Las barras se deslizan hasta su lugar y frenan suave al llegar (ver fillBar) */
+        .water-bar {
+            width: 0;
+            height: 100%;
+            border-radius: 0 4px 4px 0;
+            transition: width 1800ms cubic-bezier(0.3, 0.1, 0.2, 1);
+        }
 
         @media (prefers-reduced-motion: reduce) {
             .subject-card:hover { transform: none; }
             .celebrate .petals { display: none; }
+            .water-bar { transition: none; }
             .hud-dialog[open], .hud-dialog[open]::backdrop { animation: none; }
         }
 
@@ -572,18 +598,22 @@
     </dialog>
 
     <!-- CARTEL GENERAL: confirmaciones, despedida y felicitación final (lo completa showDialog) -->
-    <dialog id="game-dialog" class="hud-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <dialog id="game-dialog" class="hud-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text dialog-next">
         <div class="relative bg-cyberDark border border-cyberBorder cyber-corner p-6 sm:p-8">
             <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                 <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl"></div>
                 <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl"></div>
-                <svg class="absolute -right-2 -top-6 -rotate-[30deg] w-[250px] koi-color opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
+                <svg class="dialog-koi koi-color opacity-20" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
                 <div class="petals"><i style="left:8%;animation-duration:8s;animation-delay:-1s"></i><i style="left:20%;animation-duration:10s;animation-delay:-6s"></i><i style="left:33%;animation-duration:7s;animation-delay:-3s"></i><i style="left:46%;animation-duration:9s;animation-delay:-8s"></i><i style="left:58%;animation-duration:11s;animation-delay:-2s"></i><i style="left:70%;animation-duration:8s;animation-delay:-5s"></i><i style="left:82%;animation-duration:9s;animation-delay:-7s"></i><i style="left:95%;animation-duration:10s;animation-delay:-4s"></i></div>
             </div>
             <div class="relative space-y-5">
                 <span id="dialog-label" class="inline-block font-mono text-xs bg-neonCyan/10 text-neonCyan px-2 py-0.5 border border-neonCyan/30"></span>
                 <h2 id="dialog-title" tabindex="-1" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white break-words"></h2>
                 <p id="dialog-text" class="text-sm sm:text-base leading-relaxed text-gray-300 whitespace-pre-line"></p>
+                <div id="dialog-next" class="space-y-3 border-t border-gray-800 pt-5">
+                    <p class="font-mono text-base sm:text-xl font-bold text-neonCyan"></p>
+                    <p class="text-sm sm:text-base leading-relaxed text-gray-300"></p>
+                </div>
                 <div id="dialog-actions" class="flex flex-wrap gap-3 pt-1"></div>
             </div>
         </div>
@@ -629,7 +659,7 @@
                 <span id="float-percent" class="text-sm sm:text-base font-extrabold text-neonYellow leading-none">0%</span>
             </div>
             <div class="w-full h-2 bg-gray-900 border border-gray-800 overflow-hidden">
-                <div id="float-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon to-neonCyan transition-all duration-300" style="width: 0%"></div>
+                <div id="float-progress-bar" class="water-bar bg-gradient-to-r from-neonSalmon to-neonCyan"></div>
             </div>
         </div>
     </aside>
@@ -896,7 +926,7 @@
                             <span id="stat-percent" class="text-sm font-extrabold text-neonCyan leading-tight">0%</span>
                         </div>
                         <div class="w-full h-2 bg-gray-900 border border-gray-800 mt-1.5 overflow-hidden">
-                            <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-neonSalmon to-neonCyan transition-all duration-300" style="width: 0%"></div>
+                            <div id="stat-progress-bar" class="water-bar bg-gradient-to-r from-neonSalmon to-neonCyan"></div>
                         </div>
                     </div>
                     <button onclick="askReset()" title="Borrar todas las notas guardadas del plan activo"
@@ -1443,13 +1473,21 @@
         };
 
         // actions: [{ label, style, run }]. "run" puede abrir otro cartel; sin "run", solo cierra.
-        function showDialog({ label, title, text = '', actions, celebrate = false }) {
+        // next: { title, text } agrega un segundo bloque debajo del texto.
+        function showDialog({ label, title, text = '', next, actions, celebrate = false, bigTitle = false, wide = false }) {
             document.getElementById('dialog-label').textContent = label;
-            document.getElementById('dialog-title').textContent = title;
+            const titleEl = document.getElementById('dialog-title');
+            titleEl.textContent = title;
+            titleEl.classList.toggle('big-title', bigTitle);
             const textEl = document.getElementById('dialog-text');
             textEl.textContent = text;
             textEl.classList.toggle('hidden', !text);
+            const nextEl = document.getElementById('dialog-next');
+            nextEl.classList.toggle('hidden', !next);
+            nextEl.firstElementChild.textContent = next ? next.title : '';
+            nextEl.lastElementChild.textContent = next ? next.text : '';
             gameDialog.classList.toggle('celebrate', celebrate);
+            gameDialog.classList.toggle('wide', wide);
 
             document.getElementById('dialog-actions').replaceChildren(...actions.map(action => {
                 const button = document.createElement('button');
@@ -1464,7 +1502,7 @@
             }));
 
             gameDialog.showModal();
-            document.getElementById('dialog-title').focus();
+            titleEl.focus();
         }
 
         function askReset() {
@@ -1503,6 +1541,8 @@
             showDialog({
                 label: 'ABANDONAR JUEGO',
                 title: `¿${byGender('SEGURA', 'SEGURO', 'SEGURO/A')}?`,
+                bigTitle: true,
+                wide: true,
                 actions: [{ label: 'SÍ', style: 'primary', run: askQuitErase }, keepPlaying]
             });
         }
@@ -1512,6 +1552,7 @@
                 label: 'ABANDONAR JUEGO',
                 title: '¿Querés borrar lo registrado hasta el momento?',
                 text: 'Se borran tus notas de los dos planes, tu apodo y tu género. No se puede deshacer.',
+                wide: true,
                 actions: [
                     { label: 'SÍ, BORRAR', style: 'primary', run: () => sayGoodbye(true) },
                     { label: 'NO, GUARDAR', run: () => sayGoodbye(false) },
@@ -1546,8 +1587,11 @@
             showDialog({
                 label: 'JUEGO COMPLETADO',
                 title: `¡${withNick('Te recibiste')}!`,
-                text: `${byGender('¡Felicitaciones, ingeniera!', '¡Felicitaciones, ingeniero!', '¡Felicitaciones!')} Aprobaste las ${subjectCount} materias de Ingeniería en Computación con un promedio de ${gpa}.\n\n`
-                    + 'Cada final, cada TP y cada mate de madrugada valieron la pena. Mucha suerte en el mundo laboral: que encuentres un trabajo que te guste y donde te valoren.',
+                text: `${byGender('¡Felicitaciones, ingeniera!', '¡Felicitaciones, ingeniero!', '¡Felicitaciones!')} Aprobaste las ${subjectCount} materias de Ingeniería en Computación con un promedio de ${gpa}.\n\nCada final, cada TP y cada mate de madrugada valieron la pena.`,
+                next: {
+                    title: 'Siguiente nivel: Vida Laboral',
+                    text: '¡Mucha suerte! Ojalá encuentres un trabajo que te guste y donde te valoren.'
+                },
                 actions: [{ label: '¡GRACIAS!', style: 'primary' }],
                 celebrate: true
             });
@@ -2182,6 +2226,21 @@
             return !isNaN(num) && num >= 4;
         }
 
+        // Llena (o vacía) una barra de avance como si fuera agua
+        function fillBar(bar, percent) {
+            if (parseFloat(bar.style.width || 0) === percent) return;
+            bar.getBoundingClientRect(); // fija el punto de partida antes de moverla
+            bar.style.width = `${percent}%`;
+        }
+
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.filter(entry => entry.isIntersecting).forEach(entry => {
+                barObserver.unobserve(entry.target);
+                const bar = entry.target.firstElementChild;
+                fillBar(bar, Number(bar.dataset.percent));
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+
         const yearColors = ['y0', 'salmon', 'y2', 'y3', 'y4', 'pink'].map(name => `rgb(var(--${name}))`);
 
         // Para cada año del plan activo (0 = curso introductorio), si está completo o no
@@ -2290,6 +2349,10 @@
                 });
             });
 
+            // Nivel que muestra ahora cada barra; al cambiar de plan arrancan vacías
+            const barLevels = animate ? [] : [...container.querySelectorAll('.semester-bar')]
+                .map(bar => bar.offsetWidth ? bar.firstElementChild.offsetWidth / bar.offsetWidth * 100 : 0);
+
             container.innerHTML = activeCurriculum.map((group, groupIdx) => {
                 const yStyle = yearStyles[group.year];
 
@@ -2392,7 +2455,7 @@
                     <div class="space-y-3 ${animClass}" ${animDelay}>
                         <div class="flex items-center gap-4 border-l-2 border-neonSalmon pl-3">
                             <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide shrink-0">${group.period}</h3>
-                            <div class="semester-bar" style="--c: ${yearColors[group.year]}" role="img" aria-label="${semesterPassed} de ${group.subjects.length} materias aprobadas"><span style="width: ${semesterPercent}%"></span></div>
+                            <div class="semester-bar" style="--c: ${yearColors[group.year]}" role="img" aria-label="${semesterPassed} de ${group.subjects.length} materias aprobadas"><span class="water-bar" data-percent="${semesterPercent}"></span></div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             ${cardsHtml}
@@ -2400,6 +2463,13 @@
                     </div>
                 `;
             }).join('');
+
+            // Cada barra sigue desde donde estaba y se llena recién cuando se ve en pantalla
+            barObserver.disconnect();
+            container.querySelectorAll('.semester-bar').forEach((bar, i) => {
+                bar.firstElementChild.style.width = `${barLevels[i] || 0}%`;
+                barObserver.observe(bar);
+            });
 
             // Devolver el cursor a donde estaba
             const focusTarget = focusKey && container.querySelector(`[data-focus-key="${focusKey}"]`);
@@ -2427,10 +2497,10 @@
             }
 
             document.getElementById('stat-passed').textContent = passedText;
-            document.getElementById('stat-progress-bar').style.width = `${percentage}%`;
+            fillBar(document.getElementById('stat-progress-bar'), percentage);
 
             document.getElementById('float-passed').textContent = passedText;
-            document.getElementById('float-progress-bar').style.width = `${percentage}%`;
+            fillBar(document.getElementById('float-progress-bar'), percentage);
 
             lucide.createIcons();
         }
