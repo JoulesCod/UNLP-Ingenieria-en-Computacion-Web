@@ -1711,7 +1711,10 @@
             }, 180);
         }
 
-        window.addEventListener('resize', () => updatePlanTabsUI(false));
+        // Volver a alinear el recuadro cada vez que las pestañas cambian de tamaño
+        // (al terminar de cargar los estilos o las letras, o al achicar la ventana)
+        const planTabsObserver = new ResizeObserver(() => updatePlanTabsUI(false));
+        ['plan-tabs-wrapper', 'tab-2011', 'tab-2024'].forEach(id => planTabsObserver.observe(document.getElementById(id)));
 
         // Controlar aparición del HUD lateral cuando el encabezado del Plan queda arriba fuera de pantalla
         function setupFloatingHud() {
