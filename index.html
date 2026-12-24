@@ -43,6 +43,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JoulesCod // material UNLP Ingeniería e Informática</title>
+    <script>
+        // Se aplica antes de dibujar la página, para que no parpadee en oscuro
+        try {
+            if (localStorage.getItem('joulescod_unlp_theme') === 'light') document.documentElement.className = 'light';
+        } catch (e) { /* sin almacenamiento */ }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -50,22 +56,52 @@
             theme: {
                 extend: {
                     colors: {
-                        cyberDark: '#080a0f',
-                        cyberCard: 'rgba(15, 18, 28, 0.95)',
-                        cyberBorder: '#1e2638',
-                        neonSalmon: '#ff7a7a',
-                        neonPink: '#ff2a6d',
-                        neonCyan: '#05d9e8',
-                        neonYellow: '#f5fe00',
+                        cyberDark: 'rgb(var(--page) / <alpha-value>)',
+                        cyberCard: 'rgb(var(--card) / 0.95)',
+                        cyberBorder: 'rgb(var(--line) / <alpha-value>)',
+                        neonSalmon: 'rgb(var(--salmon) / <alpha-value>)',
+                        neonPink: 'rgb(var(--pink) / <alpha-value>)',
+                        neonCyan: 'rgb(var(--cyan) / <alpha-value>)',
+                        neonYellow: 'rgb(var(--yellow) / <alpha-value>)',
+                        year0: 'rgb(var(--y0) / <alpha-value>)',
+                        year2: 'rgb(var(--y2) / <alpha-value>)',
+                        year2Line: 'rgb(var(--y2-line) / <alpha-value>)',
+                        year3: 'rgb(var(--y3) / <alpha-value>)',
+                        year3Line: 'rgb(var(--y3-line) / <alpha-value>)',
+                        year4: 'rgb(var(--y4) / <alpha-value>)',
+                        // En el modo claro se dan vuelta: "white" es el texto y "black" el fondo
+                        white: 'rgb(var(--ink) / <alpha-value>)',
+                        black: 'rgb(var(--well) / <alpha-value>)',
+                        gray: {
+                            300: 'rgb(var(--gray-300) / <alpha-value>)',
+                            400: 'rgb(var(--gray-400) / <alpha-value>)',
+                            500: 'rgb(var(--gray-500) / <alpha-value>)',
+                            600: 'rgb(var(--gray-600) / <alpha-value>)',
+                            700: 'rgb(var(--gray-700) / <alpha-value>)',
+                            800: 'rgb(var(--gray-800) / <alpha-value>)',
+                            900: 'rgb(var(--gray-900) / <alpha-value>)',
+                        },
+                    },
+                    // Los textos usan un tono propio: en el modo claro es más oscuro, para que se lea
+                    textColor: {
+                        neonSalmon: 'rgb(var(--salmon-text) / <alpha-value>)',
+                        neonPink: 'rgb(var(--pink-text) / <alpha-value>)',
+                        neonCyan: 'rgb(var(--cyan-text) / <alpha-value>)',
+                        neonYellow: 'rgb(var(--yellow-text) / <alpha-value>)',
+                        year0: 'rgb(var(--y0-text) / <alpha-value>)',
+                        year2: 'rgb(var(--y2-text) / <alpha-value>)',
+                        year3: 'rgb(var(--y3-text) / <alpha-value>)',
+                        year4: 'rgb(var(--y4-text) / <alpha-value>)',
+                        black: 'rgb(var(--on-accent) / <alpha-value>)',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
                     },
                     boxShadow: {
-                        'neon-salmon': '0 0 15px rgba(255, 122, 122, 0.35), inset 0 0 10px rgba(255, 122, 122, 0.15)',
-                        'neon-cyan': '0 0 15px rgba(5, 217, 232, 0.35), inset 0 0 10px rgba(5, 217, 232, 0.15)',
-                        'cyber-card': '0 10px 30px rgba(0, 0, 0, 0.8)',
+                        'neon-salmon': '0 0 15px rgb(var(--salmon) / 0.35), inset 0 0 10px rgb(var(--salmon) / 0.15)',
+                        'neon-cyan': '0 0 15px rgb(var(--cyan) / 0.35), inset 0 0 10px rgb(var(--cyan) / 0.15)',
+                        'cyber-card': '0 10px 30px rgb(var(--shadow))',
                     }
                 }
             }
@@ -85,18 +121,116 @@
     </script>
     
     <style>
+        /* Colores de cada modo, en "rojo verde azul". El oscuro es el de siempre. */
+        :root {
+            --page: 8 10 15;
+            --card: 15 18 28;
+            --subject: 10 14 23;
+            --well: 0 0 0;
+            --line: 30 38 56;
+            --track: 26 32 48;
+            --ink: 255 255 255;
+            --text: 226 232 240;
+            --gray-300: 209 213 219;
+            --gray-400: 156 163 175;
+            --gray-500: 107 114 128;
+            --gray-600: 75 85 99;
+            --gray-700: 55 65 81;
+            --gray-800: 31 41 55;
+            --gray-900: 17 24 39;
+            --salmon: 255 122 122;
+            --pink: 255 42 109;
+            --cyan: 5 217 232;
+            --yellow: 245 254 0;
+            --y0: 255 214 10;
+            --y2: 192 132 252;
+            --y2-line: 168 85 247;
+            --y3: 52 211 153;
+            --y3-line: 16 185 129;
+            --y4: 251 146 60;
+            --locked-glow: 203 213 225;
+            --locked-line: 100 116 139;
+            --locked-opacity: 0.65;
+            --shadow: 0 0 0 / 0.8;
+            --backdrop: 3 4 8 / 0.8;
+            --halo: 255 122 122 / 0.08;
+            --grid: 5 217 232 / 0.07;
+            --ring: 5 217 232 / 0.3;
+            --koi-1: 255 122 122 / 0.75;
+            --koi-2: 5 217 232 / 0.6;
+            /* Textos de color, texto sobre botones de color y color del título al pasar por encima */
+            --salmon-text: 255 122 122;
+            --pink-text: 255 42 109;
+            --cyan-text: 5 217 232;
+            --yellow-text: 245 254 0;
+            --y0-text: 255 214 10;
+            --y2-text: 192 132 252;
+            --y3-text: 52 211 153;
+            --y4-text: 251 146 60;
+            --on-accent: 0 0 0;
+            --title-mix: 100%;
+        }
+        :root.light {
+            color-scheme: light;
+            --page: 211 217 222;
+            --card: 255 250 235;
+            --subject: 255 252 242;
+            --well: 255 253 246;
+            --line: 190 198 202;
+            --track: 243 228 187;
+            --ink: 48 30 20;
+            --text: 74 54 40;
+            --gray-300: 82 62 46;
+            --gray-400: 104 82 62;
+            --gray-500: 98 78 58;
+            --gray-600: 172 148 108;
+            --gray-700: 208 182 126;
+            --gray-800: 235 217 170;
+            --gray-900: 250 236 200;
+            --salmon: 255 96 104;
+            --pink: 255 42 132;
+            --cyan: 0 200 218;
+            --yellow: 255 196 0;
+            --y0: 255 190 0;
+            --y2: 168 85 247;
+            --y2-line: 168 85 247;
+            --y3: 16 200 135;
+            --y3-line: 16 200 135;
+            --y4: 255 134 36;
+            --salmon-text: 188 16 44;
+            --pink-text: 200 0 104;
+            --cyan-text: 0 102 118;
+            --yellow-text: 134 88 0;
+            --y0-text: 134 88 0;
+            --y2-text: 130 44 214;
+            --y3-text: 0 116 78;
+            --y4-text: 176 70 0;
+            --on-accent: 48 16 16;
+            --title-mix: 60%;
+            --locked-glow: 74 54 40;
+            --locked-line: 172 148 108;
+            --locked-opacity: 0.92;
+            --shadow: 60 84 104 / 0.18;
+            --backdrop: 40 54 68 / 0.5;
+            --halo: 255 255 255 / 0.35;
+            --grid: 0 120 150 / 0.13;
+            --ring: 0 130 155 / 0.42;
+            --koi-1: 255 96 104 / 0.85;
+            --koi-2: 0 160 185 / 0.7;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #080a0f;
-            color: #e2e8f0;
+            background-color: rgb(var(--page));
+            color: rgb(var(--text));
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(255, 122, 122, 0.08) 0%, transparent 60%),
-                linear-gradient(rgba(5, 217, 232, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(5, 217, 232, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 32px 32px, 32px 32px;
+            background-image: radial-gradient(circle at 50% 0%, rgb(var(--halo)) 0%, transparent 60%);
             background-attachment: fixed;
         }
+
+        /* Fondo: cuadrillé con agua (se dibuja en el script "Fondo") */
+        #fondo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+        .jugando-fondo, .jugando-fondo * { user-select: none; -webkit-user-select: none; }
 
         /* Deslizamiento de pestaña con efecto velocidad y afterimage */
         #tab-slider {
@@ -130,7 +264,7 @@
             0% {
                 opacity: 0.3;
                 transform: translateY(-3px);
-                text-shadow: 0 0 12px #f5fe00;
+                text-shadow: 0 0 12px rgb(var(--yellow));
             }
             100% {
                 opacity: 1;
@@ -143,6 +277,16 @@
             animation: hudTextFlash 240ms ease-out;
         }
 
+        /* Carpas y flor de cerezo */
+        .koi-color { color: rgb(var(--salmon)); }
+        .light .koi-color.opacity-40 { opacity: 0.6; }
+        .light .koi-color.opacity-20 { opacity: 0.35; }
+
+        /* Modo claro: resplandores celestes en vez de rosados, y carteles del color de las tarjetas */
+        .light footer, .light [onclick="askQuit()"], .light main > div:first-child { --gray-800: 172 182 190; }
+        .light .blur-3xl { background-color: rgb(120 175 205 / 0.2); }
+        .light .hud-dialog .cyber-corner { background-color: rgb(var(--card)); }
+
         /* Esquinas técnicas HUD */
         .cyber-corner {
             position: relative;
@@ -154,8 +298,8 @@
             left: -1px;
             width: 8px;
             height: 8px;
-            border-top: 2px solid #ff7a7a;
-            border-left: 2px solid #ff7a7a;
+            border-top: 2px solid rgb(var(--salmon));
+            border-left: 2px solid rgb(var(--salmon));
             pointer-events: none;
         }
         .cyber-corner::after {
@@ -165,82 +309,82 @@
             right: -1px;
             width: 8px;
             height: 8px;
-            border-bottom: 2px solid #05d9e8;
-            border-right: 2px solid #05d9e8;
+            border-bottom: 2px solid rgb(var(--cyan));
+            border-right: 2px solid rgb(var(--cyan));
             pointer-events: none;
         }
 
         .cyber-card-salmon {
-            border: 1px solid rgba(255, 122, 122, 0.25);
+            border: 1px solid rgb(var(--salmon) / 0.25);
             transition: all 0.25s ease-in-out;
         }
         .cyber-card-salmon:hover {
-            border-color: #ff7a7a;
-            box-shadow: 0 0 20px rgba(255, 122, 122, 0.3);
+            border-color: rgb(var(--salmon));
+            box-shadow: 0 0 20px rgb(var(--salmon) / 0.3);
             transform: translateY(-2px);
         }
 
         .cyber-card-cyan {
-            border: 1px solid rgba(5, 217, 232, 0.25);
+            border: 1px solid rgb(var(--cyan) / 0.25);
             transition: all 0.25s ease-in-out;
         }
         .cyber-card-cyan:hover {
-            border-color: #05d9e8;
-            box-shadow: 0 0 20px rgba(5, 217, 232, 0.3);
+            border-color: rgb(var(--cyan));
+            box-shadow: 0 0 20px rgb(var(--cyan) / 0.3);
             transform: translateY(-2px);
         }
 
         /* Estilos para el Plan de Estudios Interactivo */
         .subject-unlocked {
-            border-color: rgba(5, 217, 232, 0.65);
-            background: linear-gradient(135deg, rgba(5, 217, 232, 0.08) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 14px rgba(5, 217, 232, 0.22), inset 0 0 8px rgba(5, 217, 232, 0.08);
+            border-color: rgb(var(--cyan) / 0.65);
+            background: linear-gradient(135deg, rgb(var(--cyan) / 0.08) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 14px rgb(var(--cyan) / 0.22), inset 0 0 8px rgb(var(--cyan) / 0.08);
         }
         .approved-y0 {
-            border-color: rgba(255, 214, 10, 0.7);
-            background: linear-gradient(135deg, rgba(255, 214, 10, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(255, 214, 10, 0.2);
+            border-color: rgb(var(--y0) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--y0) / 0.1) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--y0) / 0.2);
         }
         .approved-y1 {
-            border-color: rgba(255, 122, 122, 0.7);
-            background: linear-gradient(135deg, rgba(255, 122, 122, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(255, 122, 122, 0.2);
+            border-color: rgb(var(--salmon) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--salmon) / 0.1) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--salmon) / 0.2);
         }
         .approved-y2 {
-            border-color: rgba(168, 85, 247, 0.7);
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
+            border-color: rgb(var(--y2-line) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--y2-line) / 0.12) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--y2-line) / 0.22);
         }
         .approved-y3 {
-            border-color: rgba(16, 185, 129, 0.7);
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+            border-color: rgb(var(--y3-line) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--y3-line) / 0.1) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--y3-line) / 0.2);
         }
         .approved-y4 {
-            border-color: rgba(251, 146, 60, 0.7);
-            background: linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(251, 146, 60, 0.2);
+            border-color: rgb(var(--y4) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--y4) / 0.1) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--y4) / 0.2);
         }
         .approved-y5 {
-            border-color: rgba(255, 42, 109, 0.7);
-            background: linear-gradient(135deg, rgba(255, 42, 109, 0.12) 0%, rgba(10, 14, 23, 0.95) 100%);
-            box-shadow: 0 0 12px rgba(255, 42, 109, 0.22);
+            border-color: rgb(var(--pink) / 0.7);
+            background: linear-gradient(135deg, rgb(var(--pink) / 0.12) 0%, rgb(var(--subject) / 0.95) 100%);
+            box-shadow: 0 0 12px rgb(var(--pink) / 0.22);
         }
         .subject-locked {
-            border-color: rgba(30, 38, 56, 0.7);
-            background: rgba(8, 10, 15, 0.65);
-            opacity: 0.65;
+            border-color: rgb(var(--line) / 0.7);
+            background: rgb(var(--page) / 0.65);
+            opacity: var(--locked-opacity);
         }
 
         /* Hover de las materias: --glow es el color del año (aprobada), celeste (habilitada) o gris (bloqueada) */
-        .subject-unlocked { --glow: #05d9e8; }
-        .subject-locked { --glow: #cbd5e1; }
-        .approved-y0 { --glow: #ffd60a; }
-        .approved-y1 { --glow: #ff7a7a; }
-        .approved-y2 { --glow: #c084fc; }
-        .approved-y3 { --glow: #34d399; }
-        .approved-y4 { --glow: #fb923c; }
-        .approved-y5 { --glow: #ff2a6d; }
+        .subject-unlocked { --glow: rgb(var(--cyan)); }
+        .subject-locked { --glow: rgb(var(--locked-glow)); }
+        .approved-y0 { --glow: rgb(var(--y0)); }
+        .approved-y1 { --glow: rgb(var(--salmon)); }
+        .approved-y2 { --glow: rgb(var(--y2)); }
+        .approved-y3 { --glow: rgb(var(--y3)); }
+        .approved-y4 { --glow: rgb(var(--y4)); }
+        .approved-y5 { --glow: rgb(var(--pink)); }
 
         @media (hover: hover) {
             .subject-card:hover {
@@ -251,11 +395,11 @@
                 box-shadow: 0 0 24px color-mix(in srgb, var(--glow) 50%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 14%, transparent);
             }
             .subject-card.subject-locked:hover {
-                border-color: #64748b;
-                box-shadow: 0 0 12px rgba(148, 163, 184, 0.18);
+                border-color: rgb(var(--locked-line));
+                box-shadow: 0 0 12px rgb(var(--locked-line) / 0.18);
             }
             .subject-title:hover {
-                color: var(--glow);
+                color: color-mix(in srgb, var(--glow) var(--title-mix), rgb(var(--ink)));
             }
         }
 
@@ -269,27 +413,27 @@
             padding: 1px;
             overflow-y: auto;
             background: transparent;
-            color: #e2e8f0;
+            color: rgb(var(--text));
             transition: opacity 400ms ease;
         }
-        .hud-dialog::backdrop { background: rgba(3, 4, 8, 0.8); transition: opacity 400ms ease; }
+        .hud-dialog::backdrop { background: rgb(var(--backdrop)); transition: opacity 400ms ease; }
         .hud-dialog[open], .hud-dialog[open]::backdrop { animation: dialogIn 300ms ease-out; }
         .hud-dialog.leaving, .hud-dialog.leaving::backdrop { opacity: 0; }
         .hud-dialog h2:focus { outline: none; }
-        .hud-dialog button:focus-visible, .gender-option input:focus-visible + span { outline: 2px solid #05d9e8; outline-offset: 3px; }
+        .hud-dialog button:focus-visible, .gender-option input:focus-visible + span { outline: 2px solid rgb(var(--cyan-text)); outline-offset: 3px; }
         @keyframes dialogIn { from { opacity: 0; } }
 
-        .gender-option input:checked + span { background: #ff7a7a; border-color: #ff7a7a; color: #000; }
+        .gender-option input:checked + span { background: rgb(var(--salmon)); border-color: rgb(var(--salmon)); color: rgb(var(--on-accent)); }
 
         #intro-loading { display: none; }
         #intro-dialog.loading #intro-loading { display: block; }
         #intro-dialog.loading #intro-form { display: none; }
-        .intro-bar { height: 16px; padding: 2px; border: 1px solid #05d9e8; background: #080a0f; }
+        .intro-bar { height: 16px; padding: 2px; border: 1px solid rgb(var(--cyan)); background: rgb(var(--page)); }
         .intro-bar span {
             display: block;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, #ff7a7a, #05d9e8);
+            background: linear-gradient(90deg, rgb(var(--salmon)), rgb(var(--cyan)));
             transform: scaleX(0);
             transform-origin: left;
         }
@@ -304,7 +448,7 @@
             top: -12px;
             width: 9px;
             height: 9px;
-            background: #ff7a7a;
+            background: rgb(var(--salmon));
             border-radius: 90% 0 90% 0;
             opacity: 0.7;
             animation: petalFall 8s linear infinite;
@@ -312,7 +456,7 @@
         @keyframes petalFall { to { transform: translate(-70px, 620px) rotate(420deg); } }
 
         /* Barra de avance de cada semestre */
-        .semester-bar { flex: 1; height: 6px; background: #1a2030; }
+        .semester-bar { flex: 1; height: 6px; background: rgb(var(--track)); }
         .semester-bar span { display: block; height: 100%; background: var(--c); }
 
         @media (prefers-reduced-motion: reduce) {
@@ -335,13 +479,13 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #080a0f;
+            background: rgb(var(--page));
         }
         ::-webkit-scrollbar-thumb {
-            background: #ff7a7a;
+            background: rgb(var(--salmon));
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #05d9e8;
+            background: rgb(var(--cyan));
         }
     </style>
 
@@ -357,6 +501,8 @@
 </head>
     
 <body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-neonSalmon selection:text-black relative">
+    <canvas id="fondo" aria-hidden="true"></canvas>
+
 
     <!-- CARTEL DE INICIO (primera visita, o desde "VER INTRO") -->
     <dialog id="intro-dialog" class="hud-dialog" aria-labelledby="intro-title">
@@ -364,7 +510,7 @@
             <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                 <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl"></div>
                 <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl"></div>
-                <svg class="absolute -right-10 -top-6 -rotate-[30deg] w-[250px] text-neonSalmon opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
+                <svg class="absolute -right-2 -top-6 -rotate-[30deg] w-[250px] koi-color opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
             </div>
             <div class="relative space-y-6">
                 <div class="space-y-2">
@@ -375,14 +521,14 @@
                     </div>
                     <h2 id="intro-title" tabindex="-1" autofocus class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-3">
                         Nivel: Universidad
-                        <svg class="w-7 h-7 text-neonSalmon shrink-0" width="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sakura-art"/></svg>
+                        <svg class="w-7 h-7 koi-color shrink-0" width="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sakura-art"/></svg>
                     </h2>
                 </div>
 
                 <form id="intro-form" class="space-y-5">
                     <div class="space-y-2">
                         <label for="intro-nick" class="block font-mono text-xs text-neonCyan">APODO</label>
-                        <input type="text" id="intro-nick" maxlength="20" autocomplete="off" placeholder="¿Cómo te decimos?"
+                        <input type="text" id="intro-nick" maxlength="20" autocomplete="off" placeholder="¿Cómo quieres que te llame?"
                                class="w-full px-3.5 py-3 bg-black/90 border border-gray-800 text-base text-white placeholder-gray-500 focus:outline-none focus:border-neonCyan transition-colors font-mono">
                     </div>
                     <fieldset class="space-y-2">
@@ -431,7 +577,7 @@
             <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                 <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl"></div>
                 <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl"></div>
-                <svg class="absolute -right-10 -top-6 -rotate-[30deg] w-[250px] text-neonSalmon opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
+                <svg class="absolute -right-2 -top-6 -rotate-[30deg] w-[250px] koi-color opacity-20" width="250" viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#koi-art"/></svg>
                 <div class="petals"><i style="left:8%;animation-duration:8s;animation-delay:-1s"></i><i style="left:20%;animation-duration:10s;animation-delay:-6s"></i><i style="left:33%;animation-duration:7s;animation-delay:-3s"></i><i style="left:46%;animation-duration:9s;animation-delay:-8s"></i><i style="left:58%;animation-duration:11s;animation-delay:-2s"></i><i style="left:70%;animation-duration:8s;animation-delay:-5s"></i><i style="left:82%;animation-duration:9s;animation-delay:-7s"></i><i style="left:95%;animation-duration:10s;animation-delay:-4s"></i></div>
             </div>
             <div class="relative space-y-5">
@@ -453,7 +599,7 @@
 
     <!-- HUD FLOTANTE LATERAL (Arrastrable con mouse o táctil) -->
     <aside id="floating-stats-hud"
-           class="fixed right-2 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard/95 backdrop-blur-xl border border-cyberBorder p-3 sm:p-3.5 shadow-cyber-card cyber-corner font-mono w-36 sm:w-44 space-y-2.5 select-none">
+           class="fixed right-2 top-1/2 -translate-y-1/2 z-40 opacity-0 translate-x-12 pointer-events-none transition-all duration-300 ease-out bg-cyberCard border border-cyberBorder p-3 sm:p-3.5 shadow-cyber-card cyber-corner font-mono w-36 sm:w-44 space-y-2.5 select-none">
         <div id="floating-hud-handle"
              title="Arrastrar panel de estadísticas"
              class="flex items-center justify-between border-b border-gray-800 pb-1.5 cursor-grab active:cursor-grabbing touch-none">
@@ -496,13 +642,17 @@
             <div class="flex items-center space-x-2">
                 <span class="inline-block w-2 h-2 rounded-full bg-neonSalmon animate-pulse"></span>
                 <span class="text-neonSalmon font-bold tracking-widest">SYSTEM // ONLINE</span>
-                <span class="text-gray-600">|</span>
-                <span class="text-gray-400">UNLP REPOSITORY HUB v2.5</span>
+                <span class="hidden sm:inline text-gray-600">|</span>
+                <span class="hidden sm:inline text-gray-400">UNLP REPOSITORY HUB v2.5</span>
             </div>
             <div class="flex items-center space-x-3 text-gray-400 font-mono text-[11px]">
                 <span>DEV: JoulesCod</span>
-                <span class="text-gray-600">•</span>
-                <span>ARGENTINA</span>
+                <span class="hidden sm:inline text-gray-600">•</span>
+                <span class="hidden sm:inline">ARGENTINA</span>
+                <button type="button" id="theme-toggle" class="p-1 text-neonCyan hover:text-neonSalmon transition-colors">
+                    <span class="theme-dark"><i data-lucide="sun" class="w-4 h-4"></i></span>
+                    <span class="theme-light hidden"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                </button>
                 <button type="button" id="sound-toggle" class="p-1 text-neonCyan hover:text-neonSalmon transition-colors">
                     <span class="sound-on"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
                     <span class="sound-off hidden"><i data-lucide="volume-x" class="w-4 h-4"></i></span>
@@ -511,56 +661,15 @@
         </div>
 
         <!-- Tarjeta Principal Hero -->
-        <header class="relative bg-cyberCard border border-cyberBorder rounded-none p-6 sm:p-8 backdrop-blur-xl overflow-hidden shadow-cyber-card cyber-corner">
+        <header class="relative bg-cyberCard border border-cyberBorder rounded-none p-6 sm:p-8 overflow-hidden shadow-cyber-card cyber-corner">
             
             <div class="absolute -top-20 -right-20 w-48 h-48 bg-neonSalmon/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-neonCyan/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- ILUSTRACIÓN DE PEZ KOI EN LINE-ART INCLINADO -->
-            <svg class="absolute right-4 sm:right-14 top-1/2 -translate-y-1/2 -rotate-[30deg] origin-center w-[280px] sm:w-[360px] max-h-[120%] h-auto opacity-40 pointer-events-none text-neonSalmon z-0" 
+            <!-- ILUSTRACIÓN DE DOS CARPAS KOI EN LINE-ART -->
+            <svg class="absolute right-4 sm:right-14 top-1/2 -translate-y-1/2 -rotate-[30deg] origin-center w-[280px] sm:w-[360px] max-h-[120%] h-auto opacity-40 pointer-events-none koi-color z-0" 
                  viewBox="-10 0 220 290" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <g id="koi-art">
-                
-                <!-- Cuerpo principal en arco -->
-                <path d="M 100 40 C 130 60, 145 100, 130 145 C 115 190, 85 210, 95 240" stroke-width="2.2" />
-                <path d="M 100 40 C 70 65, 65 105, 85 145 C 100 180, 108 205, 95 240" stroke-width="1.8" />
-                
-                <!-- Cabeza y Hocico con Barbillas -->
-                <path d="M 100 40 C 104 32, 96 32, 100 40" stroke-width="2" />
-                <path d="M 95 36 C 88 30, 82 32, 86 38" stroke-width="1.5" />
-                <path d="M 105 36 C 112 30, 118 32, 114 38" stroke-width="1.5" />
-                <ellipse cx="88" cy="52" rx="2.5" ry="3.5" fill="currentColor" />
-                <ellipse cx="112" cy="52" rx="2.5" ry="3.5" fill="currentColor" />
-                
-                <!-- Aleta Dorsal -->
-                <path d="M 112 75 C 132 85, 142 105, 128 125 C 122 110, 116 95, 112 75 Z" stroke-width="1.5" />
-                <path d="M 115 85 L 132 98" stroke-width="1" class="opacity-70" />
-                <path d="M 118 95 L 134 108" stroke-width="1" class="opacity-70" />
-                <path d="M 120 105 L 130 116" stroke-width="1" class="opacity-70" />
-
-                <!-- Aleta Pectoral Izquierda -->
-                <path d="M 75 80 C 45 85, 25 105, 30 125 C 45 120, 65 110, 80 98" stroke-width="1.6" />
-                <path d="M 72 85 C 50 95, 38 110, 35 120" stroke-width="1" class="opacity-70" />
-                <path d="M 70 92 C 55 102, 45 112, 42 118" stroke-width="1" class="opacity-70" />
-
-                <!-- Aleta Pectoral Derecha -->
-                <path d="M 125 80 C 155 85, 175 105, 170 125 C 155 120, 135 110, 120 98" stroke-width="1.6" />
-                <path d="M 128 85 C 150 95, 162 110, 165 120" stroke-width="1" class="opacity-70" />
-                <path d="M 130 92 C 145 102, 155 112, 158 118" stroke-width="1" class="opacity-70" />
-
-                <!-- Aleta Caudal -->
-                <path d="M 95 240 C 70 220, 45 235, 35 255 C 60 258, 80 250, 95 240" stroke-width="1.6" />
-                <path d="M 95 240 C 115 220, 145 228, 160 248 C 135 255, 110 250, 95 240" stroke-width="1.6" />
-                <path d="M 95 240 C 90 260, 95 275, 100 280 C 102 265, 98 252, 95 240" stroke-width="1.4" />
-                <path d="M 90 242 C 68 232, 50 242, 42 252" stroke-width="1" class="opacity-60" />
-                <path d="M 100 242 C 122 232, 140 238, 152 246" stroke-width="1" class="opacity-60" />
-
-                <!-- Escamas -->
-                <path d="M 92 100 Q 98 106 104 100" stroke-width="1" class="opacity-50" />
-                <path d="M 88 112 Q 95 118 102 112" stroke-width="1" class="opacity-50" />
-                <path d="M 98 112 Q 105 118 112 112" stroke-width="1" class="opacity-50" />
-                <path d="M 94 124 Q 100 130 106 124" stroke-width="1" class="opacity-50" />
-                </g>
+                <g id="koi-art"><path d="M143.2 201.2C144.5 199.4 147.8 194.9 150.9 190.2C154.1 185.4 158.9 179.0 162.0 172.8C165.2 166.6 167.9 159.9 169.7 153.0C171.5 146.2 172.7 138.2 172.8 131.5C173.0 124.8 172.0 118.2 170.6 112.6C169.2 107.0 167.0 102.3 164.5 97.8C162.0 93.3 158.5 88.8 155.5 85.6C152.4 82.3 148.9 80.0 146.1 78.3C143.4 76.6 141.0 76.0 138.9 75.4C136.8 74.9 135.3 74.9 133.8 75.1C132.3 75.2 131.0 75.9 129.9 76.5C128.7 77.1 127.6 77.7 126.8 78.6C125.9 79.5 125.3 80.6 124.8 81.8C124.2 83.0 123.6 84.3 123.6 85.8C123.5 87.3 123.8 89.0 124.3 90.9C124.8 92.8 125.8 95.1 126.6 97.3C127.5 99.5 128.5 101.6 129.5 104.2C130.4 106.8 131.3 109.7 132.3 112.9C133.3 116.0 134.4 119.2 135.7 122.9C136.9 126.7 138.4 130.7 139.8 135.4C141.1 140.1 142.9 145.7 143.8 151.1C144.7 156.6 145.5 162.5 145.2 168.2C144.9 173.9 143.4 180.3 141.9 185.1C140.4 189.9 137.0 195.0 136.0 197.0" stroke-width="1.7"/><path d="M132.9 75.6C134.0 71.1 131.8 65.9 135.9 63.7M136.7 75.8Q138.8 71.7 143.3 71.8M124.1 84.9C119.6 86.0 114.3 84.0 112.3 88.3M124.5 88.7Q120.5 91.0 120.9 95.4" stroke-width="1.19"/><path d="M160.5 91.6C159.6 91.7 156.4 90.9 155.0 92.0C153.5 93.1 152.9 96.4 151.6 98.3C150.3 100.1 149.0 102.0 147.2 102.9C145.5 103.9 143.1 103.8 141.0 104.0C138.8 104.3 136.0 103.7 134.3 104.5C132.6 105.2 131.4 107.7 130.8 108.3" stroke-width="1.36"/><path d="M137.6 81.7Q144.7 85.8 146.4 92.1M130.4 89.2Q133.6 95.6 138.6 97.7" stroke-width="0.85" opacity="0.6"/><circle cx="142.9" cy="79.0" r="1.9" fill="currentColor" stroke="none"/><circle cx="132.8" cy="79.0" r="0.7" fill="currentColor" stroke="none"/><circle cx="127.6" cy="94.4" r="1.9" fill="currentColor" stroke="none"/><circle cx="127.4" cy="84.6" r="0.7" fill="currentColor" stroke="none"/><path d="M153.1 117.8C153.5 119.5 154.9 124.7 155.5 128.2C156.1 131.7 156.6 135.2 156.8 138.8C157.0 142.3 157.1 145.9 156.9 149.4C156.7 153.0 156.0 158.3 155.8 160.0Q153.9 165.1 150.9 163.2C150.6 161.6 149.5 157.4 149.1 154.0C148.7 150.6 148.3 146.7 148.4 143.0C148.5 139.3 148.9 135.9 149.7 131.7C150.5 127.5 152.6 120.1 153.1 117.8" stroke-width="1.2800000000000002"/><path d="M154.8 124.2Q151.9 128.8 150.8 130.9M155.8 129.5Q151.4 134.0 149.7 136.1M156.4 134.8Q151.3 139.1 149.2 141.1M156.9 140.1Q151.4 144.2 149.3 146.0M157.0 145.4Q151.7 149.2 149.6 150.9M156.8 150.8Q152.2 154.3 150.4 156.0M156.4 156.1Q152.9 159.6 151.5 161.3" stroke-width="0.64" opacity="0.7"/><path d="M165.2 99.2C168.4 108.2 162.9 110.1 158.7 102.1M158.7 102.1C161.5 110.6 156.0 112.5 152.2 105.1M152.2 105.1C154.6 113.0 149.1 114.9 145.7 108.0M145.7 108.0C147.8 115.3 142.3 117.2 139.2 110.9M139.2 110.9C140.9 117.7 135.4 119.6 132.7 113.8M170.8 113.4Q168.1 113.8 165.0 107.4M165.0 107.4C167.1 116.4 161.5 117.9 158.2 109.9M158.2 109.9C160.1 118.3 154.5 119.8 151.4 112.4M151.4 112.4C153.1 120.2 147.4 121.7 144.6 114.9M144.6 114.9C146.0 122.1 140.4 123.6 137.8 117.4M137.8 117.4Q138.4 122.5 135.8 123.5M170.8 113.4C171.8 123.0 166.2 124.0 163.8 115.4M163.8 115.4C164.9 124.3 159.3 125.4 156.8 117.4M142.8 121.5C144.1 128.3 138.6 129.4 135.8 123.5M172.8 128.5Q170.2 128.5 168.8 121.7M168.8 121.7C168.8 130.9 163.5 131.5 161.8 123.2M161.8 123.2C162.2 131.7 156.8 132.4 154.9 124.6M140.9 127.6Q141.6 132.7 139.1 133.3M172.8 128.5C171.9 137.8 166.9 138.1 166.1 129.4M166.1 129.4C165.6 138.2 160.6 138.5 159.3 130.4M145.9 132.3C146.7 139.4 141.7 139.8 139.1 133.3M171.8 143.3Q169.6 143.0 169.5 136.2M169.5 136.2C168.0 145.1 163.4 145.1 163.1 136.7M163.1 136.7C162.2 145.1 157.6 145.1 156.7 137.2M143.9 138.2Q144.3 143.5 142.2 143.8M171.8 143.3C169.3 152.4 165.1 152.1 165.9 143.4M165.9 143.4C164.1 152.0 159.9 151.7 159.9 143.5M148.1 143.7C148.4 150.9 144.3 150.7 142.2 143.8M168.3 157.7Q166.6 157.1 167.6 150.5M167.6 150.5C164.9 159.0 161.2 158.5 162.2 150.2M162.2 150.2C160.3 158.4 156.6 157.9 156.9 149.9M146.2 149.4Q146.2 154.8 144.4 154.9M168.3 157.7C164.7 166.0 161.5 165.4 163.5 157.1M163.5 157.1C160.7 165.2 157.5 164.6 158.7 156.5M149.2 155.4C148.7 162.8 145.5 162.2 144.4 154.9M162.9 171.0Q161.7 170.3 163.7 164.1M163.7 164.1C160.1 172.0 157.4 171.3 159.6 163.3M159.6 163.3C156.7 171.1 154.0 170.4 155.4 162.5M147.1 161.0Q146.6 166.6 145.2 166.6M162.9 171.0C158.5 178.8 156.3 178.0 159.4 170.1M159.4 170.1C155.7 177.8 153.5 177.0 155.8 169.2M155.8 169.2C152.9 176.8 150.7 176.0 152.3 168.3M152.3 168.3C150.1 175.8 147.9 175.0 148.8 167.4M148.8 167.4C147.4 174.8 145.1 174.0 145.2 166.6M155.8 183.5Q155.1 182.8 158.2 176.8M158.2 176.8C153.5 184.3 151.7 183.4 155.3 175.9M155.3 175.9C151.3 183.2 149.5 182.3 152.3 174.9M152.3 174.9C149.1 182.1 147.3 181.3 149.4 173.9M149.4 173.9C146.9 181.0 145.1 180.2 146.4 172.9M146.4 172.9Q145.1 178.2 144.2 178.1M155.8 183.5C150.6 190.3 149.2 189.5 153.5 182.4M153.5 182.4C148.8 189.3 147.4 188.4 151.1 181.3M151.1 181.3C147.0 188.2 145.6 187.4 148.8 180.2M148.8 180.2C145.2 187.2 143.8 186.4 146.5 179.2M146.5 179.2C143.4 186.2 142.0 185.4 144.2 178.1M147.9 194.4Q147.5 193.7 150.8 188.5M150.8 188.5C146.1 195.1 144.8 194.4 148.9 187.5M148.9 187.5C144.5 194.2 143.2 193.4 147.1 186.4M147.1 186.4C142.9 193.2 141.6 192.4 145.2 185.4M145.2 185.4C141.3 192.3 140.1 191.5 143.3 184.4M143.3 184.4Q140.6 189.6 139.8 189.5M147.9 194.4C143.2 200.8 142.1 200.1 146.3 193.4M146.3 193.4C141.8 199.9 140.7 199.3 144.7 192.4M144.7 192.4C140.4 199.1 139.2 198.4 143.1 191.5M143.1 191.5C138.9 198.3 137.8 197.6 141.4 190.5M141.4 190.5C137.5 197.4 136.3 196.7 139.8 189.5" stroke-width="0.75" opacity="0.7"/><path d="M161.9 94.5Q174.2 98.5 185.3 92.9C185.5 93.7 186.6 96.1 186.7 97.6C186.8 99.2 186.6 100.9 186.0 102.3C185.5 103.7 184.3 104.9 183.3 106.0C182.3 107.0 181.2 107.9 180.2 108.7C179.2 109.5 178.3 110.2 177.3 110.6C176.2 111.1 175.1 111.3 174.1 111.4C173.1 111.4 171.7 111.0 171.2 110.9Q166.6 107.4 165.8 101.6" stroke-width="1.36"/><path d="M162.6 95.5Q171.8 100.2 181.3 98.9M163.2 96.5Q172.6 103.4 183.6 102.6M163.7 97.5Q170.2 104.0 178.5 105.5M164.3 98.5Q169.7 106.1 178.3 108.3M164.8 99.5Q168.0 105.9 173.8 109.1M165.3 100.5Q167.3 107.2 172.8 110.7" stroke-width="0.68" opacity="0.65"/><path d="M171.9 139.3Q177.6 145.1 184.8 146.7C184.5 147.1 183.8 148.6 183.1 149.5C182.5 150.3 181.7 151.0 180.9 151.6C180.1 152.1 179.2 152.6 178.4 152.9C177.5 153.1 176.6 153.2 175.8 153.2C174.9 153.1 173.8 152.6 173.4 152.5Q171.1 149.2 171.1 144.7" stroke-width="1.36"/><path d="M171.8 140.4Q175.4 145.5 180.3 148.1M171.6 141.5Q174.7 147.5 179.8 150.9M171.5 142.5Q173.1 147.6 176.4 151.0M171.3 143.6Q172.1 148.8 175.1 152.4" stroke-width="0.68" opacity="0.65"/><path d="M131.9 110.1Q122.3 118.7 109.9 118.1C110.1 118.9 110.3 121.3 111.0 122.6C111.7 124.0 112.7 125.3 113.9 126.2C115.1 127.1 116.8 127.6 118.2 128.0C119.7 128.4 121.2 128.6 122.5 128.8C123.9 128.9 125.1 129.1 126.3 128.9C127.6 128.8 128.8 128.4 129.8 127.9C130.9 127.4 132.2 126.2 132.6 125.8Q135.4 120.8 133.7 115.1" stroke-width="1.36"/><path d="M132.1 110.8Q125.6 118.9 116.4 121.6M132.4 111.6Q126.6 121.7 116.3 125.4M132.7 112.3Q129.4 120.8 122.5 125.6M132.9 113.0Q131.1 122.2 124.1 127.6M133.2 113.7Q132.9 120.9 128.9 126.1M133.5 114.4Q134.3 121.3 130.7 126.7" stroke-width="0.68" opacity="0.65"/><path d="M141.8 140.9Q136.6 147.1 129.6 149.2C129.9 149.6 130.7 150.9 131.4 151.6C132.1 152.2 132.9 152.8 133.8 153.2C134.6 153.7 135.5 153.9 136.4 154.0C137.2 154.2 138.2 154.1 139.0 153.9C139.8 153.7 140.8 153.0 141.2 152.8Q143.2 149.3 142.9 144.8" stroke-width="1.36"/><path d="M142.0 141.7Q138.8 147.0 134.2 150.0M142.2 142.4Q139.7 148.7 134.9 152.5M142.5 143.2Q141.2 148.4 138.2 152.1M142.7 144.0Q142.3 149.2 139.6 153.1" stroke-width="0.68" opacity="0.65"/><path d="M136.0 197.0Q113.3 199.1 94.8 200.8C95.7 201.5 98.4 203.8 100.2 205.0C102.0 206.3 103.8 207.3 105.6 208.3C107.4 209.2 109.3 210.0 111.0 210.7C112.7 211.3 114.4 211.8 116.0 212.3C117.6 212.8 119.2 213.0 120.6 213.4C122.0 213.7 123.6 213.6 124.4 214.4C125.2 215.2 125.2 216.6 125.7 217.9C126.1 219.2 126.5 220.7 127.0 222.3C127.6 223.8 128.2 225.4 128.9 227.1C129.7 228.7 130.6 230.4 131.6 232.2C132.6 233.9 133.8 235.6 135.1 237.4C136.5 239.1 138.9 241.7 139.7 242.5Q141.2 223.9 143.2 201.2" stroke-width="1.36"/><path d="M136.6 197.4Q121.0 200.6 107.6 203.5M137.2 197.7Q121.6 203.0 108.5 207.3M137.8 198.1Q126.3 203.5 116.4 208.1M138.4 198.4Q127.3 205.3 118.1 211.0M139.0 198.8Q131.1 205.0 124.3 210.4M139.6 199.1Q132.1 206.7 125.8 213.0M140.2 199.5Q134.0 207.4 128.6 214.2M140.8 199.8Q134.0 210.9 128.3 220.2M141.4 200.2Q136.0 211.7 131.5 221.6M142.0 200.5Q136.8 216.2 132.5 229.3M142.6 200.9Q139.4 216.5 136.7 230.0" stroke-width="0.68" opacity="0.65"/><path d="M56.8 88.8C55.5 90.6 52.2 95.1 49.1 99.8C45.9 104.6 41.1 111.0 38.0 117.2C34.8 123.4 32.1 130.1 30.3 137.0C28.5 143.8 27.3 151.8 27.2 158.5C27.0 165.2 28.0 171.8 29.4 177.4C30.8 183.0 33.0 187.7 35.5 192.2C38.0 196.7 41.5 201.2 44.5 204.4C47.6 207.7 51.1 210.0 53.9 211.7C56.6 213.4 59.0 214.0 61.1 214.6C63.2 215.1 64.7 215.1 66.2 214.9C67.7 214.8 69.0 214.1 70.1 213.5C71.3 212.9 72.4 212.3 73.2 211.4C74.1 210.5 74.7 209.4 75.2 208.2C75.8 207.0 76.4 205.7 76.4 204.2C76.5 202.7 76.2 201.0 75.7 199.1C75.2 197.2 74.2 194.9 73.4 192.7C72.5 190.5 71.5 188.4 70.5 185.8C69.6 183.2 68.7 180.3 67.7 177.1C66.7 174.0 65.6 170.8 64.3 167.1C63.1 163.3 61.6 159.3 60.2 154.6C58.9 149.9 57.1 144.3 56.2 138.9C55.3 133.4 54.5 127.5 54.8 121.8C55.1 116.1 56.6 109.7 58.1 104.9C59.6 100.1 63.0 95.0 64.0 93.0" stroke-width="1.7"/><path d="M67.1 214.4C66.0 218.9 68.2 224.1 64.1 226.3M63.3 214.2Q61.2 218.3 56.7 218.2M75.9 205.1C80.4 204.0 85.7 206.0 87.7 201.7M75.5 201.3Q79.5 199.0 79.1 194.6" stroke-width="1.19"/><path d="M39.5 198.4C40.4 198.3 43.6 199.1 45.0 198.0C46.5 196.9 47.1 193.6 48.4 191.7C49.7 189.9 51.0 188.0 52.8 187.1C54.5 186.1 56.9 186.2 59.0 186.0C61.2 185.7 64.0 186.3 65.7 185.5C67.4 184.8 68.6 182.3 69.2 181.7" stroke-width="1.36"/><path d="M62.4 208.3Q55.3 204.2 53.6 197.9M69.6 200.8Q66.4 194.4 61.4 192.3" stroke-width="0.85" opacity="0.6"/><circle cx="57.1" cy="211.0" r="1.9" fill="currentColor" stroke="none"/><circle cx="67.2" cy="211.0" r="0.7" fill="currentColor" stroke="none"/><circle cx="72.4" cy="195.6" r="1.9" fill="currentColor" stroke="none"/><circle cx="72.6" cy="205.4" r="0.7" fill="currentColor" stroke="none"/><path d="M65.8 209.5C67.7 209.2 69.1 208.3 70.1 207.0C71.0 205.7 71.7 203.9 71.4 201.8C71.0 199.7 69.6 196.2 68.2 194.4C66.8 192.6 64.9 191.4 63.0 191.2C61.0 191.1 58.0 191.7 56.4 193.5C54.8 195.3 52.7 199.5 53.1 202.1C53.5 204.7 56.7 207.7 58.8 208.9C60.9 210.1 64.0 209.9 65.8 209.5Z" fill="currentColor" fill-opacity=".62" stroke="none"/><path d="M34.8 190.8C36.9 192.8 40.0 190.6 42.0 189.2C43.9 187.8 44.4 183.6 46.7 182.4C48.9 181.2 53.1 183.2 55.4 182.2C57.6 181.3 59.3 178.9 60.3 176.8C61.2 174.6 61.9 171.4 61.2 169.2C60.4 166.9 56.7 165.2 56.0 163.4C55.3 161.7 58.0 160.0 57.0 158.5C56.0 157.0 52.3 154.4 50.1 154.5C48.0 154.7 46.2 159.0 44.0 159.2C41.9 159.4 39.1 155.4 37.0 155.9C34.9 156.5 33.1 161.6 31.5 162.5C29.9 163.5 27.6 159.1 27.2 161.6C26.9 164.1 28.2 172.5 29.4 177.4C30.7 182.3 32.7 188.8 34.8 190.8Z" fill="currentColor" fill-opacity=".62" stroke="none"/><path d="M57.1 143.5C56.3 145.8 52.5 146.3 50.4 145.8C48.2 145.3 46.5 141.0 44.5 140.6C42.4 140.3 39.5 144.6 38.0 143.9C36.5 143.1 35.1 138.8 35.5 135.9C36.0 133.0 39.7 129.1 40.5 126.6C41.3 124.1 39.3 122.4 40.3 120.8C41.3 119.2 44.8 116.6 46.3 116.7C47.9 116.9 48.1 121.3 49.5 121.7C51.0 122.1 54.0 117.7 54.9 119.3C55.9 121.0 54.8 127.6 55.2 131.7C55.6 135.7 57.9 141.1 57.1 143.5Z" fill="currentColor" fill-opacity=".62" stroke="none"/><path d="M46.6 103.2C46.2 105.1 48.7 106.1 50.0 106.5C51.3 106.9 53.2 105.2 54.3 105.7C55.3 106.3 55.4 110.7 56.4 109.7C57.4 108.8 60.0 102.4 60.3 100.2C60.6 98.0 59.5 97.3 58.1 96.5C56.8 95.7 54.2 94.2 52.3 95.3C50.3 96.5 47.0 101.4 46.6 103.2Z" fill="currentColor" fill-opacity=".62" stroke="none"/><path d="M34.8 190.8C31.6 181.8 37.1 179.9 41.3 187.9M41.3 187.9C38.5 179.4 44.0 177.5 47.8 184.9M47.8 184.9C45.4 177.0 50.9 175.1 54.3 182.0M54.3 182.0C52.2 174.7 57.7 172.8 60.8 179.1M60.8 179.1C59.1 172.3 64.6 170.4 67.3 176.2M29.2 176.6Q31.9 176.2 35.0 182.6M35.0 182.6C32.9 173.6 38.5 172.1 41.8 180.1M41.8 180.1C39.9 171.7 45.5 170.2 48.6 177.6M48.6 177.6C46.9 169.8 52.6 168.3 55.4 175.1M55.4 175.1C54.0 167.9 59.6 166.4 62.2 172.6M62.2 172.6Q61.6 167.5 64.2 166.5M29.2 176.6C28.2 167.0 33.8 166.0 36.2 174.6M36.2 174.6C35.1 165.7 40.7 164.6 43.2 172.6M43.2 172.6C42.1 164.4 47.6 163.3 50.2 170.5M50.2 170.5C49.0 163.0 54.5 161.9 57.2 168.5M57.2 168.5C55.9 161.7 61.4 160.6 64.2 166.5M27.2 161.5Q29.8 161.5 31.2 168.3M31.2 168.3C31.2 159.1 36.5 158.5 38.2 166.8M38.2 166.8C37.8 158.3 43.2 157.6 45.1 165.4M45.1 165.4C44.5 157.5 49.8 156.8 52.1 163.9M52.1 163.9C51.1 156.6 56.5 155.9 59.1 162.4M59.1 162.4Q58.4 157.3 60.9 156.7M27.2 161.5C28.1 152.2 33.1 151.9 33.9 160.6M33.9 160.6C34.4 151.8 39.4 151.5 40.7 159.6M40.7 159.6C40.7 151.4 45.7 151.0 47.4 158.6M47.4 158.6C47.0 151.0 52.0 150.6 54.1 157.7M54.1 157.7C53.3 150.6 58.3 150.2 60.9 156.7M28.2 146.7Q30.4 147.0 30.5 153.8M30.5 153.8C32.0 144.9 36.6 144.9 36.9 153.3M36.9 153.3C37.8 144.9 42.4 144.9 43.3 152.8M43.3 152.8C43.6 144.8 48.2 144.8 49.7 152.3M49.7 152.3C49.4 144.8 54.0 144.8 56.1 151.8M56.1 151.8Q55.7 146.5 57.8 146.2M28.2 146.7C30.7 137.6 34.9 137.9 34.1 146.6M34.1 146.6C35.9 138.0 40.1 138.3 40.1 146.5M40.1 146.5C41.1 138.4 45.3 138.6 46.0 146.4M46.0 146.4C46.3 138.7 50.5 139.0 51.9 146.3M51.9 146.3C51.6 139.1 55.7 139.3 57.8 146.2M31.7 132.3Q33.4 132.9 32.4 139.5M32.4 139.5C35.1 131.0 38.8 131.5 37.8 139.8M37.8 139.8C39.7 131.6 43.4 132.1 43.1 140.1M43.1 140.1C44.3 132.2 48.0 132.7 48.5 140.4M48.5 140.4C48.9 132.8 52.6 133.3 53.8 140.6M53.8 140.6Q53.8 135.2 55.6 135.1M31.7 132.3C35.3 124.0 38.5 124.6 36.5 132.9M36.5 132.9C39.3 124.8 42.5 125.4 41.3 133.5M41.3 133.5C43.3 125.6 46.5 126.2 46.0 134.0M46.0 134.0C47.3 126.4 50.5 127.0 50.8 134.6M50.8 134.6C51.3 127.2 54.5 127.8 55.6 135.1M37.1 119.0Q38.3 119.7 36.3 125.9M36.3 125.9C39.9 118.0 42.6 118.7 40.4 126.7M40.4 126.7C43.3 118.9 46.0 119.6 44.6 127.5M44.6 127.5C46.7 119.8 49.4 120.5 48.8 128.2M48.8 128.2C50.1 120.7 52.8 121.4 52.9 129.0M52.9 129.0Q53.4 123.4 54.8 123.4M37.1 119.0C41.5 111.2 43.7 112.0 40.6 119.9M40.6 119.9C44.3 112.2 46.5 113.0 44.2 120.8M44.2 120.8C47.1 113.2 49.3 114.0 47.7 121.7M47.7 121.7C49.9 114.2 52.1 115.0 51.2 122.6M51.2 122.6C52.6 115.2 54.9 116.0 54.8 123.4M44.2 106.5Q44.9 107.2 41.8 113.2M41.8 113.2C46.5 105.7 48.3 106.6 44.7 114.1M44.7 114.1C48.7 106.8 50.5 107.7 47.7 115.1M47.7 115.1C50.9 107.9 52.7 108.7 50.6 116.1M50.6 116.1C53.1 109.0 54.9 109.8 53.6 117.1M53.6 117.1Q54.9 111.8 55.8 111.9M44.2 106.5C49.4 99.7 50.8 100.5 46.5 107.6M46.5 107.6C51.2 100.7 52.6 101.6 48.9 108.7M48.9 108.7C53.0 101.8 54.4 102.6 51.2 109.8M51.2 109.8C54.8 102.8 56.2 103.6 53.5 110.8M53.5 110.8C56.6 103.8 58.0 104.6 55.8 111.9M52.1 95.6Q52.5 96.3 49.2 101.5M49.2 101.5C53.9 94.9 55.2 95.6 51.1 102.5M51.1 102.5C55.5 95.8 56.8 96.6 52.9 103.6M52.9 103.6C57.1 96.8 58.4 97.6 54.8 104.6M54.8 104.6C58.7 97.7 59.9 98.5 56.7 105.6M56.7 105.6Q59.4 100.4 60.2 100.5M52.1 95.6C56.8 89.2 57.9 89.9 53.7 96.6M53.7 96.6C58.2 90.1 59.3 90.7 55.3 97.6M55.3 97.6C59.6 90.9 60.8 91.6 56.9 98.5M56.9 98.5C61.1 91.7 62.2 92.4 58.6 99.5M58.6 99.5C62.5 92.6 63.7 93.3 60.2 100.5" stroke-width="0.6" opacity="0.4"/><path d="M46.9 172.2C46.5 170.5 45.1 165.3 44.5 161.8C43.9 158.3 43.4 154.8 43.2 151.2C43.0 147.7 42.9 144.1 43.1 140.6C43.3 137.0 44.0 131.7 44.2 130.0Q46.1 124.9 49.1 126.8C48.8 128.3 47.9 132.3 47.7 135.7C47.5 139.1 47.9 143.3 47.9 147.1C47.9 151.0 47.8 154.5 47.6 158.7C47.4 162.9 47.0 170.0 46.9 172.2" stroke-width="1.2000000000000002"/><path d="M45.2 165.8Q48.1 161.2 49.2 159.1M44.2 160.5Q48.6 156.0 50.3 153.9M43.6 155.2Q48.7 150.9 50.8 148.9M43.1 149.9Q48.6 145.8 50.7 144.0M43.0 144.6Q48.3 140.8 50.4 139.1M43.2 139.2Q47.8 135.7 49.6 134.0M43.6 133.9Q47.1 130.4 48.5 128.7" stroke-width="0.6" opacity="0.7"/><path d="M38.1 195.5Q25.8 191.5 14.7 197.1C14.5 196.3 13.4 193.9 13.3 192.4C13.2 190.8 13.4 189.1 14.0 187.7C14.5 186.3 15.7 185.1 16.7 184.0C17.7 183.0 18.8 182.1 19.8 181.3C20.8 180.5 21.7 179.8 22.7 179.4C23.8 178.9 24.9 178.7 25.9 178.6C26.9 178.6 28.3 179.0 28.8 179.1Q33.4 182.6 34.2 188.4" stroke-width="1.36"/><path d="M37.4 194.5Q28.2 189.8 18.7 191.1M36.8 193.5Q27.4 186.6 16.4 187.4M36.3 192.5Q29.8 186.0 21.5 184.5M35.7 191.5Q30.3 183.9 21.7 181.7M35.2 190.5Q32.0 184.1 26.2 180.9M34.7 189.5Q32.7 182.8 27.2 179.3" stroke-width="0.68" opacity="0.65"/><path d="M28.1 150.7Q22.4 144.9 15.2 143.3C15.5 142.9 16.2 141.4 16.9 140.5C17.5 139.7 18.3 139.0 19.1 138.4C19.9 137.9 20.8 137.4 21.6 137.1C22.5 136.9 23.4 136.8 24.2 136.8C25.1 136.9 26.2 137.4 26.6 137.5Q28.9 140.8 28.9 145.3" stroke-width="1.36"/><path d="M28.2 149.6Q24.6 144.5 19.7 141.9M28.4 148.5Q25.3 142.5 20.2 139.1M28.5 147.5Q26.9 142.4 23.6 139.0M28.7 146.4Q27.9 141.2 24.9 137.6" stroke-width="0.68" opacity="0.65"/><path d="M68.1 179.9Q77.7 171.3 90.1 171.9C89.9 171.1 89.7 168.7 89.0 167.4C88.3 166.0 87.3 164.7 86.1 163.8C84.9 162.9 83.2 162.4 81.8 162.0C80.3 161.6 78.8 161.4 77.5 161.2C76.1 161.1 74.9 160.9 73.7 161.1C72.4 161.2 71.2 161.6 70.2 162.1C69.1 162.6 67.8 163.8 67.4 164.2Q64.6 169.2 66.3 174.9" stroke-width="1.36"/><path d="M67.9 179.2Q74.4 171.1 83.6 168.4M67.6 178.4Q73.4 168.3 83.7 164.6M67.3 177.7Q70.6 169.2 77.5 164.4M67.1 177.0Q68.9 167.8 75.9 162.4M66.8 176.3Q67.1 169.1 71.1 163.9M66.5 175.6Q65.7 168.7 69.3 163.3" stroke-width="0.68" opacity="0.65"/><path d="M58.2 149.1Q63.4 142.9 70.4 140.8C70.1 140.4 69.3 139.1 68.6 138.4C67.9 137.8 67.1 137.2 66.2 136.8C65.4 136.3 64.5 136.1 63.6 136.0C62.8 135.8 61.8 135.9 61.0 136.1C60.2 136.3 59.2 137.0 58.8 137.2Q56.8 140.7 57.1 145.2" stroke-width="1.36"/><path d="M58.0 148.3Q61.2 143.0 65.8 140.0M57.8 147.6Q60.3 141.3 65.1 137.5M57.5 146.8Q58.8 141.6 61.8 137.9M57.3 146.0Q57.7 140.8 60.4 136.9" stroke-width="0.68" opacity="0.65"/><path d="M64.0 93.0Q86.7 90.9 105.2 89.2C104.3 88.5 101.6 86.2 99.8 85.0C98.0 83.7 96.2 82.7 94.4 81.7C92.6 80.8 90.7 80.0 89.0 79.3C87.3 78.7 85.6 78.2 84.0 77.7C82.4 77.2 80.8 77.0 79.4 76.6C78.0 76.3 76.4 76.4 75.6 75.6C74.8 74.8 74.8 73.4 74.3 72.1C73.9 70.8 73.5 69.3 73.0 67.7C72.4 66.2 71.8 64.6 71.1 62.9C70.3 61.3 69.4 59.6 68.4 57.8C67.4 56.1 66.2 54.4 64.9 52.6C63.5 50.9 61.1 48.3 60.3 47.5Q58.8 66.1 56.8 88.8" stroke-width="1.36"/><path d="M63.4 92.6Q79.0 89.4 92.4 86.5M62.8 92.3Q78.4 87.0 91.5 82.7M62.2 91.9Q73.7 86.5 83.6 81.9M61.6 91.6Q72.7 84.7 81.9 79.0M61.0 91.2Q68.9 85.0 75.7 79.6M60.4 90.9Q67.9 83.3 74.2 77.0M59.8 90.5Q66.0 82.6 71.4 75.8M59.2 90.2Q66.0 79.1 71.7 69.8M58.6 89.8Q64.0 78.3 68.5 68.4M58.0 89.5Q63.2 73.8 67.5 60.7M57.4 89.1Q60.6 73.5 63.3 60.0" stroke-width="0.68" opacity="0.65"/></g>
             </svg>
 
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10 text-center md:text-left">
@@ -592,7 +701,7 @@
                                 <span>JoulesCod / UNLP</span>
                                 
                                 <!-- ÍCONO NÍTIDO DE FLOR DE CEREZO (SAKURA) -->
-                                <svg class="w-7 h-7 text-neonSalmon inline-block shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="w-7 h-7 koi-color inline-block shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                                     <g id="sakura-art">
                                     <circle cx="50" cy="50" r="7" stroke-width="4"/>
                                     <path d="M 44,44 C 36,26 38,14 46,9 C 48,12 50,13 50,13 C 50,13 52,12 54,9 C 62,14 64,26 56,44" stroke-width="4"/>
@@ -804,7 +913,7 @@
                     <span class="w-2.5 h-2.5 bg-neonSalmon/30 border border-neonSalmon inline-block"></span> Aprobada (Nota ≥ 4)
                 </span>
                 <span class="flex items-center gap-1.5 text-neonCyan">
-                    <span class="w-2.5 h-2.5 bg-neonCyan/30 border border-neonCyan shadow-[0_0_8px_#05d9e8] inline-block"></span> Habilitada para cursar
+                    <span class="w-2.5 h-2.5 bg-neonCyan/30 border border-neonCyan shadow-[0_0_8px_rgb(var(--cyan))] inline-block"></span> Habilitada para cursar
                 </span>
                 <span class="flex items-center gap-1.5 text-gray-500">
                     <span class="w-2.5 h-2.5 bg-gray-900 border border-gray-700 inline-block"></span> Bloqueada (Faltan correlativas)
@@ -815,12 +924,12 @@
             <div id="plan-tabs-wrapper" class="relative flex items-end border-b border-neonYellow font-mono text-xs select-none pt-1">
                 <!-- Estela fantasma (Afterimage) -->
                 <div id="tab-afterimage"
-                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow/50 bg-neonYellow/15 shadow-[0_0_14px_rgba(245,254,0,0.45)] pointer-events-none opacity-0 z-0">
+                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow/50 bg-neonYellow/15 shadow-[0_0_14px_rgb(var(--yellow)/0.45)] pointer-events-none opacity-0 z-0">
                 </div>
 
                 <!-- Caja activa que se desliza y tapa la línea inferior -->
                 <div id="tab-slider"
-                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow bg-[#0f121c] pointer-events-none z-10">
+                     class="absolute bottom-[-1px] left-0 h-[calc(100%-3px)] border border-b-0 border-neonYellow bg-[rgb(var(--card))] pointer-events-none z-10">
                 </div>
 
                 <button id="tab-2011" onclick="switchPlan('2011')"
@@ -988,6 +1097,250 @@
         updateSoundToggle();
     </script>
 
+    <!-- Fondo: cuadrillé con agua. Clic = onda; arrastrar = estela y dos carpas que siguen el mouse -->
+    <script>
+        (() => {
+            const canvas = document.getElementById('fondo');
+            const ctx = canvas.getContext('2d');
+            const CELL = 32;          // tamaño del cuadrillé
+            const STEP = 12;          // cada cuántos píxeles se curva una línea
+            const REACH = 34;         // ancho de la zona que mueve cada onda
+            const MAX_RIPPLES = 26;
+            const AMBIENT_MS = 1800;  // cada cuánto cae una gota sola
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+            const koiBody = new Path2D('M105.6 226.6C106.1 223.4 107.5 215.4 109.0 207.5C110.5 199.6 113.0 188.8 114.6 179.4C116.1 170.1 117.4 160.8 118.4 151.6C119.4 142.4 120.0 132.2 120.5 124.0C121.0 115.8 121.3 109.2 121.3 102.6C121.3 96.0 121.1 90.2 120.6 84.4C120.2 78.6 119.5 72.8 118.8 67.9C118.2 62.9 117.5 58.6 116.6 54.7C115.7 50.9 114.6 47.6 113.5 44.9C112.3 42.2 111.1 40.3 109.6 38.7C108.2 37.2 106.5 36.4 104.9 35.6C103.3 34.8 101.7 34.1 100.0 34.0C98.3 33.9 96.6 34.2 94.9 34.7C93.2 35.2 91.4 35.7 89.7 36.9C88.0 38.2 86.4 39.8 84.8 42.3C83.2 44.7 81.4 47.8 79.9 51.6C78.4 55.5 76.9 60.1 75.7 65.4C74.5 70.7 73.3 77.1 72.7 83.5C72.1 89.9 71.6 96.3 72.1 103.8C72.6 111.3 73.8 120.0 75.7 128.5C77.6 136.9 80.9 145.8 83.5 154.5C86.0 163.2 89.1 171.8 91.0 180.4C92.9 189.1 94.5 198.7 95.1 206.2C95.7 213.7 94.5 222.2 94.4 225.4Z');
+            const koiFins = new Path2D('M118.0 79.7Q139.6 92.8 163.4 87.1C162.8 88.7 161.6 93.6 160.1 96.5C158.7 99.4 156.8 102.1 154.7 104.4C152.6 106.7 150.1 108.7 147.6 110.1C145.0 111.5 142.2 112.5 139.5 113.0C136.8 113.4 133.9 113.3 131.4 112.7C128.9 112.1 125.6 109.8 124.5 109.2Q117.3 100.5 118.4 88.9M118.0 133.7Q127.8 142.5 139.6 144.1C139.3 144.7 138.5 146.7 137.8 147.8C137.0 148.9 136.1 149.9 135.2 150.8C134.3 151.6 133.2 152.4 132.1 152.9C131.0 153.5 129.8 153.8 128.7 154.0C127.5 154.2 126.4 154.3 125.3 154.1C124.2 153.9 122.6 153.2 122.1 153.0Q118.1 147.9 117.5 140.6M75.5 78.5Q53.4 90.7 29.9 83.9C30.3 85.5 31.4 90.6 32.7 93.6C34.0 96.5 35.7 99.4 37.7 101.8C39.7 104.2 42.1 106.4 44.6 107.9C47.1 109.5 49.9 110.7 52.6 111.3C55.2 111.9 58.1 112.0 60.6 111.5C63.2 111.1 66.6 109.0 67.8 108.5Q75.3 100.2 74.8 88.5M80.4 137.9Q72.7 148.6 61.6 152.8C62.0 153.3 63.2 155.0 64.1 155.9C65.1 156.8 66.2 157.7 67.3 158.3C68.4 158.9 69.6 159.4 70.8 159.7C72.0 159.9 73.2 160.1 74.4 160.0C75.5 159.9 76.7 159.7 77.7 159.2C78.7 158.8 80.1 157.8 80.5 157.5Q83.4 151.6 82.3 144.4');
+            const koiTail = new Path2D('M94.4 225.4Q71.3 247.4 52.4 265.4C54.1 265.4 59.0 265.7 62.1 265.6C65.1 265.5 68.1 265.1 70.9 264.7C73.7 264.2 76.3 263.5 78.8 262.8C81.3 262.2 83.6 261.3 85.7 260.5C87.9 259.7 89.8 258.7 91.7 257.9C93.5 257.2 95.1 255.8 96.7 256.0C98.2 256.1 99.5 257.8 101.1 259.0C102.7 260.1 104.4 261.5 106.3 262.8C108.2 264.0 110.3 265.4 112.6 266.6C114.8 267.8 117.3 269.0 119.9 270.1C122.5 271.2 125.3 272.2 128.3 273.0C131.2 273.8 136.1 274.6 137.7 274.9Q123.2 253.2 105.6 226.6');
+
+            let width = 0, height = 0, colors = {};
+            let ripples = [], koi = [];
+            let pointer = null;       // { x, y, lastX, lastY, moved } mientras se mantiene presionado el fondo
+            let running = false, lastTime = 0;
+
+            function readColors() {
+                const style = getComputedStyle(document.documentElement);
+                ['grid', 'ring', 'koi-1', 'koi-2'].forEach(name => {
+                    colors[name] = `rgb(${style.getPropertyValue(`--${name}`).trim()})`;
+                });
+            }
+
+            function resize() {
+                const scale = Math.min(window.devicePixelRatio || 1, 2);
+                width = canvas.clientWidth;
+                height = canvas.clientHeight;
+                canvas.width = Math.round(width * scale);
+                canvas.height = Math.round(height * scale);
+                ctx.setTransform(scale, 0, 0, scale, 0, 0);
+                draw();
+            }
+
+            // size: hasta dónde llega; force: cuántos píxeles mueve el cuadrillé
+            function addRipple(x, y, size, force) {
+                if (reducedMotion.matches) return;
+                if (ripples.length >= MAX_RIPPLES) ripples.shift();
+                ripples.push({ x, y, size, force, age: 0, life: size / 75 });
+                start();
+            }
+
+            /* ---- Dibujo ---- */
+            function gridLine(vertical, position) {
+                const length = vertical ? height : width;
+                const near = ripples.filter(r => Math.abs((vertical ? r.x : r.y) - position) < r.radius + REACH);
+                if (!near.length) {
+                    ctx.moveTo(vertical ? position : 0, vertical ? 0 : position);
+                    ctx.lineTo(vertical ? position : length, vertical ? length : position);
+                    return;
+                }
+                for (let along = 0; along <= length + STEP; along += STEP) {
+                    let x = vertical ? position : along, y = vertical ? along : position;
+                    const px = x, py = y;
+                    for (const r of near) {
+                        const dx = px - r.x, dy = py - r.y;
+                        const distance = Math.hypot(dx, dy) || 1;
+                        const offset = distance - r.radius;
+                        if (offset > REACH || offset < -REACH) continue;
+                        const push = r.force * r.fade * Math.sin(offset / REACH * Math.PI) * Math.min(1, distance / 20);
+                        x += dx / distance * push;
+                        y += dy / distance * push;
+                    }
+                    if (along === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+            }
+
+            function drawKoi(fish, time) {
+                const swim = Math.sin(time * 9 + fish.phase);
+                ctx.save();
+                ctx.globalAlpha = fish.alpha;
+                ctx.fillStyle = colors[fish.color];
+                ctx.translate(fish.x, fish.y);
+                ctx.rotate(fish.angle + Math.PI / 2 + swim * 0.07);
+                ctx.scale(fish.scale, fish.scale);
+                ctx.translate(-100, -60);
+                ctx.fill(koiBody);
+                ctx.globalAlpha = fish.alpha * 0.6;
+                ctx.fill(koiFins);
+                ctx.translate(100, 222);
+                ctx.rotate(-swim * 0.32);
+                ctx.translate(-100, -222);
+                ctx.fill(koiTail);
+                ctx.restore();
+            }
+
+            function draw(time = 0) {
+                ctx.clearRect(0, 0, width, height);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = colors.grid;
+                ctx.beginPath();
+                for (let x = 0.5; x < width; x += CELL) gridLine(true, x);
+                for (let y = 0.5; y < height; y += CELL) gridLine(false, y);
+                ctx.stroke();
+
+                ctx.strokeStyle = colors.ring;
+                ctx.lineWidth = 1.5;
+                ripples.forEach(r => {
+                    [0, 16, 34].forEach((gap, i) => {
+                        if (r.radius <= gap) return;
+                        ctx.globalAlpha = r.fade * (1 - i * 0.28);
+                        ctx.beginPath();
+                        ctx.arc(r.x, r.y, r.radius - gap, 0, Math.PI * 2);
+                        ctx.stroke();
+                    });
+                });
+                ctx.globalAlpha = 1;
+                koi.forEach(fish => drawKoi(fish, time));
+            }
+
+            /* ---- Movimiento ---- */
+            function moveKoi(dt) {
+                koi.forEach((fish, i) => {
+                    let speed = 240;
+                    if (!fish.leaving) {
+                        // La primera sigue al mouse; la segunda, a la cola de la primera
+                        const lead = koi[0];
+                        const goal = i === 0 ? pointer : {
+                            x: lead.x - Math.cos(lead.angle) * 62 - Math.sin(lead.angle) * 26,
+                            y: lead.y - Math.sin(lead.angle) * 62 + Math.cos(lead.angle) * 26
+                        };
+                        const dx = goal.x - fish.x, dy = goal.y - fish.y;
+                        const distance = Math.hypot(dx, dy);
+                        speed = Math.min(distance * 5, 1100);
+                        if (distance > 10) {
+                            const turn = Math.atan2(dy, dx) - fish.angle;
+                            fish.angle += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 8);
+                        }
+                    }
+                    fish.x += Math.cos(fish.angle) * speed * dt;
+                    fish.y += Math.sin(fish.angle) * speed * dt;
+                    fish.alpha = fish.leaving ? fish.alpha - dt / 1.6 : Math.min(1, fish.alpha + dt * 4);
+                });
+                koi = koi.filter(fish => fish.alpha > 0);
+            }
+
+            function frame(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                ripples.forEach(r => {
+                    r.age += dt;
+                    const progress = Math.min(1, r.age / r.life);
+                    r.radius = r.size * (1 - (1 - progress) ** 1.6);
+                    r.fade = (1 - progress) ** 1.3;
+                });
+                ripples = ripples.filter(r => r.age < r.life);
+                moveKoi(dt);
+                draw(now / 1000);
+                if (ripples.length || koi.length) requestAnimationFrame(frame);
+                else running = false;
+            }
+
+            function start() {
+                ripples.forEach(r => { r.radius ??= 0; r.fade ??= 1; });
+                if (running) return;
+                running = true;
+                lastTime = performance.now();
+                requestAnimationFrame(frame);
+            }
+
+            /* ---- Mouse y dedo ---- */
+            const isBackground = (el) => el instanceof Element && !el.closest('a, button, input, label, dialog, .bg-cyberCard');
+
+            document.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 || !isBackground(e.target) || reducedMotion.matches) return;
+                if (e.clientX >= document.documentElement.clientWidth) return; // barra de desplazamiento
+                addRipple(e.clientX, e.clientY, 190, 9);
+                setTimeout(() => addRipple(e.clientX, e.clientY, 120, 5), 170);
+                if (e.pointerType !== 'mouse') return;
+                pointer = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, following: false };
+                document.documentElement.classList.add('jugando-fondo');
+            });
+
+            document.addEventListener('pointermove', (e) => {
+                if (!pointer) return;
+                if (!(e.buttons & 1)) return release();
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                const dx = pointer.x - pointer.lastX, dy = pointer.y - pointer.lastY;
+                if (Math.hypot(dx, dy) < 48) return;
+                if (!pointer.following) {
+                    pointer.following = true;
+                    const angle = Math.atan2(dy, dx);
+                    const newKoi = (color, scale, back) => ({
+                        color, scale, angle, alpha: 0, phase: back, leaving: false,
+                        x: pointer.lastX - Math.cos(angle) * back, y: pointer.lastY - Math.sin(angle) * back
+                    });
+                    koi = [newKoi('koi-1', 0.4, 0), newKoi('koi-2', 0.28, 50)];
+                }
+                pointer.lastX = pointer.x;
+                pointer.lastY = pointer.y;
+                addRipple(pointer.x, pointer.y, 75, 5);
+            });
+
+            function release() {
+                if (!pointer) return;
+                pointer = null;
+                koi.forEach(fish => { fish.leaving = true; });
+                document.documentElement.classList.remove('jugando-fondo');
+            }
+            ['pointerup', 'pointercancel'].forEach(type => document.addEventListener(type, release));
+            window.addEventListener('blur', release);
+
+            /* ---- Gotas solas, sobre todo a los costados, donde se ve el fondo ---- */
+            setInterval(() => {
+                if (document.hidden || (width < 1000 && Math.random() < 0.6)) return; // menos gotas en el celular
+                const margin = (width - 896) / 2;
+                const x = margin > 60 ? (Math.random() < 0.5 ? 0 : width - margin) + Math.random() * margin : Math.random() * width;
+                addRipple(x, Math.random() * height, 100 + Math.random() * 50, 5);
+            }, AMBIENT_MS);
+
+            // Al cambiar de modo, se vuelven a leer los colores
+            new MutationObserver(() => { readColors(); if (!running) draw(); })
+                .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+            window.addEventListener('resize', resize);
+            readColors();
+            resize();
+        })();
+    </script>
+
+    <!-- Modo claro / oscuro -->
+    <script>
+        const THEME_KEY = 'joulescod_unlp_theme';
+        const themeToggle = document.getElementById('theme-toggle');
+        function updateThemeToggle() {
+            const isLight = document.documentElement.classList.contains('light');
+            themeToggle.querySelector('.theme-dark').classList.toggle('hidden', isLight);
+            themeToggle.querySelector('.theme-light').classList.toggle('hidden', !isLight);
+            themeToggle.title = isLight ? 'Pasar a modo oscuro' : 'Pasar a modo claro';
+            themeToggle.setAttribute('aria-label', themeToggle.title);
+        }
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+            document.documentElement.classList.remove('light', 'dark');
+            document.documentElement.classList.add(theme);
+            try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* sin almacenamiento */ }
+            updateThemeToggle();
+        });
+        updateThemeToggle();
+    </script>
+
     <!-- Jugador, cartel de inicio y carteles del juego -->
     <script>
         const PLAYER_KEY = 'joulescod_unlp_player';
@@ -1128,7 +1481,7 @@
             showDialog({
                 label: 'ABANDONAR JUEGO',
                 title: `¿${withNick(byGender('Estás segura', 'Estás seguro', 'Estás seguro/a'))}?`,
-                text: 'Estás por dejar la carrera.',
+                text: 'Estás por dejar la carrera. Es una decisión importante: tomate tu tiempo, pensala con calma y, si podés, charlala con alguien de confianza.',
                 actions: [{ label: 'SÍ', style: 'primary', run: askQuitAgain }, keepPlaying]
             });
         }
@@ -1148,7 +1501,8 @@
                 text: 'Se borran tus notas de los dos planes, tu apodo y tu género. No se puede deshacer.',
                 actions: [
                     { label: 'SÍ, BORRAR', style: 'primary', run: () => sayGoodbye(true) },
-                    { label: 'NO, GUARDAR', run: () => sayGoodbye(false) }
+                    { label: 'NO, GUARDAR', run: () => sayGoodbye(false) },
+                    { ...keepPlaying, label: 'ME ARREPENTÍ, SIGO JUGANDO' }
                 ]
             });
         }
@@ -1342,12 +1696,12 @@
 
         // ESTILOS POR AÑO
         const yearStyles = {
-            0: { card: 'approved-y0', text: 'text-[#ffd60a]', badge: 'border-[#ffd60a]/40 bg-[#ffd60a]/10 text-[#ffd60a]', inputBorder: 'border-[#ffd60a]/60' },
-            1: { card: 'approved-y1', text: 'text-[#ff7a7a]', badge: 'border-[#ff7a7a]/40 bg-[#ff7a7a]/10 text-[#ff7a7a]', inputBorder: 'border-[#ff7a7a]/60' },
-            2: { card: 'approved-y2', text: 'text-[#c084fc]', badge: 'border-[#a855f7]/40 bg-[#a855f7]/15 text-[#c084fc]', inputBorder: 'border-[#a855f7]/60' },
-            3: { card: 'approved-y3', text: 'text-[#34d399]', badge: 'border-[#10b981]/40 bg-[#10b981]/10 text-[#34d399]', inputBorder: 'border-[#10b981]/60' },
-            4: { card: 'approved-y4', text: 'text-[#fb923c]', badge: 'border-[#fb923c]/40 bg-[#fb923c]/10 text-[#fb923c]', inputBorder: 'border-[#fb923c]/60' },
-            5: { card: 'approved-y5', text: 'text-[#ff2a6d]', badge: 'border-[#ff2a6d]/40 bg-[#ff2a6d]/10 text-[#ff2a6d]', inputBorder: 'border-[#ff2a6d]/60' }
+            0: { card: 'approved-y0', text: 'text-year0', badge: 'border-year0/40 bg-year0/10 text-year0', inputBorder: 'border-year0/60' },
+            1: { card: 'approved-y1', text: 'text-neonSalmon', badge: 'border-neonSalmon/40 bg-neonSalmon/10 text-neonSalmon', inputBorder: 'border-neonSalmon/60' },
+            2: { card: 'approved-y2', text: 'text-year2', badge: 'border-year2Line/40 bg-year2Line/15 text-year2', inputBorder: 'border-year2Line/60' },
+            3: { card: 'approved-y3', text: 'text-year3', badge: 'border-year3Line/40 bg-year3Line/10 text-year3', inputBorder: 'border-year3Line/60' },
+            4: { card: 'approved-y4', text: 'text-year4', badge: 'border-year4/40 bg-year4/10 text-year4', inputBorder: 'border-year4/60' },
+            5: { card: 'approved-y5', text: 'text-neonPink', badge: 'border-neonPink/40 bg-neonPink/10 text-neonPink', inputBorder: 'border-neonPink/60' }
         };
         
         // PLANES DE ESTUDIOS (2024 Y 2011)
@@ -1815,7 +2169,7 @@
             return !isNaN(num) && num >= 4;
         }
 
-        const yearColors = ['#ffd60a', '#ff7a7a', '#c084fc', '#34d399', '#fb923c', '#ff2a6d'];
+        const yearColors = ['y0', 'salmon', 'y2', 'y3', 'y4', 'pink'].map(name => `rgb(var(--${name}))`);
 
         // Para cada año del plan activo (0 = curso introductorio), si está completo o no
         function getCompletedYears() {
